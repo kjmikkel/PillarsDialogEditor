@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -234,7 +235,9 @@ public partial class ConversationView : UserControl
         if (vm.FocusedLink is { } link && LinkControl(link) is { IsKeyboardFocusWithin: true } linkControl
             && linkControl.ContextMenu is { } linkMenu)
         {
-            linkMenu.Open(linkControl);
+            // At the link's label: the link control itself covers the whole box between its two nodes.
+            var label = link.LinkPositionLabelPoint;
+            OpenAt(linkMenu, linkControl, new Rect(label.X, label.Y, 1, 1));
             return true;
         }
         if (vm.SelectedNode is null) return false;
@@ -247,8 +250,41 @@ public partial class ConversationView : UserControl
             .FirstOrDefault(c => c.ContextMenu is not null);
         if (owner?.ContextMenu is not { } menu) return false;
 
-        menu.Open(owner);
+        OpenAt(menu, owner, new Rect(owner.Bounds.Size));
         return true;
+    }
+
+    /// Opens a menu just below <paramref name="area"/> of a canvas element. ContextMenu's own
+    /// placement is the mouse pointer, which is right for a right-click but can be anywhere when the
+    /// menu comes from the keyboard (GitHub issue 366). Put back on close, so a right-click still
+    /// opens at the pointer.
+    ///
+    /// Placed relative to the canvas, not the element: Avalonia clips the area to its target's bounds,
+    /// and a link is drawn outside its own (always above them for the label, and wherever its nodes
+    /// have negative positions).
+    private void OpenAt(ContextMenu menu, Control owner, Rect area)
+    {
+        if (owner.TransformToVisual(Editor) is { } toEditor)
+        {
+            menu.Placement       = PlacementMode.BottomEdgeAlignedLeft;
+            menu.PlacementTarget = Editor;
+            var at = area.TransformToAABB(toEditor);
+            // An area wholly outside the canvas would be clipped to nothing: use the nearest edge.
+            menu.PlacementRect   = new Rect(
+                Math.Clamp(at.X, 0, Math.Max(0, Editor.Bounds.Width  - 1)),
+                Math.Clamp(at.Y, 0, Math.Max(0, Editor.Bounds.Height - 1)),
+                Math.Max(1, at.Width), Math.Max(1, at.Height));
+        }
+        menu.Closed += Reset;
+        menu.Open(owner);
+
+        void Reset(object? sender, RoutedEventArgs e)
+        {
+            menu.Closed -= Reset;
+            menu.ClearValue(ContextMenu.PlacementProperty);
+            menu.ClearValue(ContextMenu.PlacementTargetProperty);
+            menu.ClearValue(ContextMenu.PlacementRectProperty);
+        }
     }
 
     // Keep the selected node on screen after every keyboard move, and put focus on it so a
@@ -380,7 +416,7 @@ public partial class ConversationView : UserControl
         var reserved = Minimap.IsVisible ? Minimap.Bounds.Width + Minimap.Margin.Left + Minimap.Margin.Right : 0;
         var usable = Math.Max(1, Editor.Bounds.Width - reserved);
         var widened = extent.Width * Editor.Bounds.Width / usable;
-        Editor.FitToScreen(new global::Avalonia.Rect(extent.X, extent.Y, widened, extent.Height));
+        Editor.FitToScreen(new Rect(extent.X, extent.Y, widened, extent.Height));
     }
 
     /// The lowest zoom (before font scale) a conversation opens at: below it card text is too
@@ -501,7 +537,16 @@ public partial class ConversationView : UserControl
     // Delete, which reading mode hides, so it would pop up empty: it is suppressed too.
     private void Editor_ContextRequested(object? sender, ContextRequestedEventArgs e)
     {
-        if (DataContext is not ConversationViewModel { IsReadingMode: true }) return;
+        if (DataContext is not ConversationViewModel vm) return;
+        if (!vm.IsReadingMode)
+        {
+            // Issue 366: a focused link holds its menu itself, so Avalonia opens it before the key
+            // reaches Editor_KeyUp, at the middle of the box around the link. No pointer position
+            // means the keyboard asked: open it on the link instead.
+            if (e.Source is CanvasConnection && !e.TryGetPosition(null, out _))
+                e.Handled = OpenSelectedNodeContextMenu(vm);
+            return;
+        }
         if (e.Source is global::Avalonia.Visual source
             && source.FindAncestorOfType<Nodify.ItemContainer>(includeSelf: true) is not null)
             return;
