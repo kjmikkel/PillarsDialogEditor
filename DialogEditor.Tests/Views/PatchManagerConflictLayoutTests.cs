@@ -30,20 +30,21 @@ public class PatchManagerConflictLayoutTests
 
     private sealed record Shown(Window Window, PatchManagerView View, PatchManagerViewModel Vm);
 
-    private static DialogProject Mod(string name) =>
+    private static DialogProject Mod(string name, int conflicts) =>
         DialogProject.Empty(name).WithPatch(
             new ConversationPatch("companion_eder_hub", ConversationPatch.CurrentSchemaVersion, [], [],
-                [.. Enumerable.Range(1, ConflictCount).Select(id => new NodeModification(id,
+                [.. Enumerable.Range(1, conflicts).Select(id => new NodeModification(id,
                     new Dictionary<string, FieldChange> { ["DefaultText"] = new("old", name) }, [], []))]));
 
-    private static void WithPatchManager(bool standalone, double scale, Action<Shown> check)
+    private static void WithPatchManager(bool standalone, double scale, Action<Shown> check,
+                                         int conflicts = ConflictCount)
     {
         Loc.Configure(new AvaloniaStringProvider());
         var vm = new PatchManagerViewModel(new StubFolderPicker(), new StubFilePicker());
-        vm.Entries.Add(new PatchEntryViewModel("first.dialogpack", Mod("First mod")));
-        vm.Entries.Add(new PatchEntryViewModel("second.dialogpack", Mod("Second mod")));
+        vm.Entries.Add(new PatchEntryViewModel("first.dialogpack", Mod("First mod", conflicts)));
+        vm.Entries.Add(new PatchEntryViewModel("second.dialogpack", Mod("Second mod", conflicts)));
         vm.BackupStatusText = Loc.Get("PatchManager_NoModsInstalled");
-        Assert.Equal(ConflictCount, vm.Conflicts.Count);
+        Assert.Equal(conflicts, vm.Conflicts.Count);
 
         Window window = standalone ? new DialogEditor.PatchManager.MainWindow() : new PatchManagerWindow();
         window.DataContext = vm;
@@ -115,6 +116,38 @@ public class PatchManagerConflictLayoutTests
             Assert.True(needed.Height > 0 && seen.Bottom >= needed.Bottom,
                         $"the mod list ends at {seen.Bottom}, but should show down to {needed.Bottom}");
         });
+
+    // A ScrollViewer leaves its own Padding out of the height it asks for and scrolls through, so with
+    // padding on it a short list lost its last row and a long one could never be scrolled to its end.
+    [AvaloniaTheory]
+    [InlineData(false, 1)]
+    [InlineData(false, 4)]
+    [InlineData(true, 1)]
+    [InlineData(true, 4)]
+    public void FewConflicts_AreAllReadableWithoutScrolling(bool standalone, int conflicts) =>
+        WithPatchManager(standalone, 1.0, AssertLastOverlapIsInView, conflicts);
+
+    [AvaloniaTheory]
+    [InlineData(false, 1.0)]
+    [InlineData(false, 2.0)]
+    [InlineData(true, 1.0)]
+    [InlineData(true, 2.0)]
+    public void ManyConflicts_TheLastOneCanBeScrolledIntoView(bool standalone, double scale) =>
+        WithPatchManager(standalone, scale, s =>
+        {
+            FocusedConflictScroller(s);
+            Press(s, PhysicalKey.End);
+            AssertLastOverlapIsInView(s);
+        });
+
+    private static void AssertLastOverlapIsInView(Shown s)
+    {
+        var list = ListOf(s, s.Vm.Conflicts);
+        var last = InWindow(s, list.ContainerFromIndex(s.Vm.Conflicts.Count - 1)!);
+        var seen = InWindow(s, ConflictScroller(s)!);
+        Assert.True(last.Height > 0 && seen.Top <= last.Top && last.Bottom <= seen.Bottom,
+                    $"the last overlap is at {last}, but the list shows {seen}");
+    }
 
     [AvaloniaTheory]
     [InlineData(1.0, PhysicalKey.PageDown)]

@@ -191,15 +191,17 @@
                 <!-- ── Conflict summary ─────────────────────────────────────
                      The heading scrolls with the rows: at 200% it is two lines, and fixed above them
                      it would leave the rows no height. The code-behind scrolls back to it when the
-                     status changes. Focusable so the keyboard can scroll it (the rows are plain text). -->
+                     status changes. Focusable so the keyboard can scroll it (the rows are plain text).
+                     The inset is a margin on the content, not Padding on the ScrollViewer, which leaves its
+                     own Padding out of its height and cuts off the last rows. -->
                 <Border Background="{DynamicResource Brush.Surface.Card}" CornerRadius="3"
                         Margin="0,8,0,0"
                         IsVisible="{Binding HasConflicts}">
-                    <ScrollViewer x:Name="ConflictScroller" Focusable="True" Padding="10,6"
+                    <ScrollViewer x:Name="ConflictScroller" Focusable="True"
                                   ToolTip.Tip="{DynamicResource ToolTip_PatchConflicts}"
                                   AutomationProperties.HelpText="{DynamicResource ToolTip_PatchConflicts}"
                                   AutomationProperties.Name="{DynamicResource AutomationName_PatchConflicts}">
-                        <StackPanel Spacing="4">
+                        <StackPanel Spacing="4" Margin="10,6">
                             <TextBlock x:Name="ConflictStatus" Text="{Binding StatusText}" TextWrapping="Wrap"
                                        Foreground="{DynamicResource Brush.Severity.Warning}" FontSize="{DynamicResource FontSize.Label}" FontWeight="SemiBold"/>
                             <ItemsControl x:Name="ConflictList" ItemsSource="{Binding Conflicts}">
