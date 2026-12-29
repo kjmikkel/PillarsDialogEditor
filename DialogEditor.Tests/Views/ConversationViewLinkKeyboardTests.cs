@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -115,6 +116,71 @@ public class ConversationViewLinkKeyboardTests
             Dispatcher.UIThread.RunJobs();
 
             Assert.True(LinkControl(view, first).ContextMenu!.IsOpen);
+        }
+        finally { window.Close(); }
+    }
+
+    // Issue 366: from the keyboard the node menu opened at the mouse pointer, wherever that was, and
+    // the link menu at the middle of the box around the link rather than on the link.
+    [AvaloniaTheory]
+    [InlineData(false, 0)]
+    [InlineData(true, 0)]
+    [InlineData(true, -900)]   // a link's control starts at the canvas origin, wherever its line is
+    public void MenuKey_OpensTheMenuAtTheElement_NotAtThePointer(bool onLink, double shift)
+    {
+        var (window, view, vm, root, first, _) = Setup();
+        try
+        {
+            foreach (var n in vm.Nodes) n.Location = new(n.Location.X + shift, n.Location.Y + shift);
+            view.FindControl<Nodify.NodifyEditor>("Editor")!.ViewportLocation = new Point(shift, shift);
+            Dispatcher.UIThread.RunJobs();
+            window.MouseMove(new Point(880, 580));   // far from both
+            if (onLink) Press(view, Key.L);
+            WaitForTheViewportToSettle(view);
+            Press(view, Key.Apps);
+
+            var node  = view.GetVisualDescendants().OfType<Nodify.Node>().First(n => n.DataContext == root);
+            var link  = LinkControl(view, first);
+            var label = first.LinkPositionLabelPoint;
+            var expected = onLink
+                ? link.PointToScreen(new Point(label.X, label.Y))
+                : node.PointToScreen(new Point(0, node.Bounds.Height));
+            var actual = (onLink ? link : (Control)node).ContextMenu!.PointToScreen(default);
+
+            Assert.True(Math.Abs(actual.X - expected.X) <= 12 && Math.Abs(actual.Y - expected.Y) <= 12,
+                $"menu at {actual}, expected near {expected}");
+        }
+        finally { window.Close(); }
+    }
+
+    // Moving to a link or node glides the canvas there, in real time.
+    private static void WaitForTheViewportToSettle(ConversationView view)
+    {
+        var editor = view.FindControl<Nodify.NodifyEditor>("Editor")!;
+        for (int still = 0, tries = 0; still < 5 && tries < 200; tries++)
+        {
+            var before = editor.ViewportLocation;
+            Thread.Sleep(10);
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Dispatcher.UIThread.RunJobs();
+            still = editor.ViewportLocation == before ? still + 1 : 0;
+        }
+    }
+
+    // The placement above must not stick: a right-click opens at the pointer.
+    [AvaloniaFact]
+    public void MenuKey_ThenClosed_LeavesTheMenuAtThePointerForRightClick()
+    {
+        var (window, view, _, root, _, _) = Setup();
+        try
+        {
+            Press(view, Key.Apps);
+            var menu = view.GetVisualDescendants().OfType<Nodify.Node>().First(n => n.DataContext == root).ContextMenu!;
+            menu.Close();
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(PlacementMode.Pointer, menu.Placement);
+            Assert.Null(menu.PlacementRect);
         }
         finally { window.Close(); }
     }
