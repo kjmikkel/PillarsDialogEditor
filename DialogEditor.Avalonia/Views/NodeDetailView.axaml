@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:DialogEditor.ViewModels;assembly=DialogEditor.ViewModels"
              xmlns:types="clr-namespace:DialogEditor.ViewModels.Services;assembly=DialogEditor.ViewModels"
+             xmlns:ctrl="clr-namespace:DialogEditor.Avalonia.Controls"
              xmlns:beh="clr-namespace:DialogEditor.Avalonia.Behaviors;assembly=DialogEditor.Avalonia"
              x:Class="DialogEditor.Avalonia.Views.NodeDetailView"
              x:CompileBindings="False">
@@ -235,7 +236,10 @@
                                                     AutomationProperties.HelpText="{DynamicResource ToolTip_DeleteLink}"/>
                                         </Grid>
                                         <!-- Row 1: labelled controls -->
-                                        <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="0,3,0,0">
+                                        <!-- Issue 384: the weight moves to a second row when the Display box would be
+                                             too narrow for its value, as it is at large text sizes. -->
+                                        <ctrl:FillRowPanel Margin="0,3,0,0" RowSpacing="3">
+                                        <Grid ctrl:FillRowPanel.IsFill="True" ColumnDefinitions="Auto,Auto,*">
                                             <!-- Condition editor button — dim when no conditions, accent when present -->
                                             <!-- Issue 234: reading mode swaps the editor button for plain text with the same face,
                                                  so a reader still sees which links are conditional. The wrapper carries the mode,
@@ -286,11 +290,13 @@
                                                     </DataTemplate>
                                                 </ComboBox.ItemTemplate>
                                             </ComboBox>
-                                            <TextBlock Grid.Column="3"
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock
                                                        Text="{DynamicResource Label_LinkWeight}"
                                                        Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Caption}"
                                                        VerticalAlignment="Center" Margin="6,0,4,0"/>
-                                            <NumericUpDown Grid.Column="4"
+                                            <NumericUpDown
                                                            IsEnabled="{Binding $parent[ItemsControl].DataContext.IsEditable}"
                                                            Value="{Binding RandomWeight, Mode=TwoWay, Converter={StaticResource WeightDecimal}}"
                                                            Minimum="0" Maximum="100"
@@ -303,7 +309,8 @@
                                                            ToolTip.Tip="{DynamicResource ToolTip_LinkWeight}"
                                                            AutomationProperties.HelpText="{DynamicResource ToolTip_LinkWeight}"
                                                            AutomationProperties.Name="{DynamicResource Label_LinkWeight}"/>
-                                        </Grid>
+                                        </StackPanel>
+                                        </ctrl:FillRowPanel>
                                         <TextBlock Classes="verdict" Classes.pass="{Binding ConditionVerdictPasses}" Classes.fail="{Binding ConditionVerdictFails}"
                                                    Text="{Binding ConditionVerdictText}"
                                                    IsVisible="{Binding ShowConditionVerdict}"

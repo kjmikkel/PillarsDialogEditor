@@ -12,7 +12,7 @@
                 <!-- Min, not fixed, sizes (issue 177): the text follows the font scale. -->
                 <TextBox x:Name="FilterBox" Grid.Column="0"
                          Text="{Binding FilterText}"
-                         Watermark="{DynamicResource Placeholder_FilterConversations}"
+                         Watermark="{DynamicResource Placeholder_Filter}"
                          Background="{DynamicResource Brush.Surface.Header}" Foreground="{DynamicResource Brush.Text.Secondary}" CaretBrush="{DynamicResource Brush.Text.Secondary}"
                          BorderBrush="{DynamicResource Brush.Border.Muted}" BorderThickness="1"
                          Padding="6,3,24,3" FontSize="{DynamicResource FontSize.Body}" MinHeight="26"
@@ -164,7 +164,7 @@
         <!-- Game name footer -->
         <Border Grid.Row="3" Background="{DynamicResource Brush.Surface.Card}" Padding="8,5">
             <!-- Small, not Caption (issue 85): 9 px was the smallest text in the app. -->
-            <TextBlock Text="{Binding GameName}" Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"/>
+            <TextBlock Text="{Binding GameName}" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"/>
         </Border>
     </Grid>
 </UserControl>

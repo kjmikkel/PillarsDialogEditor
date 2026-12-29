@@ -174,7 +174,7 @@ function Open-BrowserConversation {
         [Parameter(Mandatory)][string]$Conversation,
         [int]$TimeoutSeconds = 10
     )
-    # The filter box's UIA name is its localised placeholder (Placeholder_FilterConversations).
+    # The filter box's UIA name is Placeholder_FilterConversations; the visible hint is shorter (Placeholder_Filter).
     $filter = (Find-EditorElements -Window $Window -Name 'Filter conversations…' -ControlType ([System.Windows.Automation.ControlType]::Edit)) | Select-Object -First 1
     if (-not $filter) { throw "Open-BrowserConversation: filter box not found." }
     Invoke-ElementCenterClick $filter

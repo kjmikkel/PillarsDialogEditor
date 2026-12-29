@@ -97,10 +97,39 @@
         <!-- Toolbar. Bottom divider so the toolbar/canvas edge reads in every theme — a faint
              hairline in Dark/Light, a bright separator in High-Contrast (where panel and canvas
              are both dark and tone alone wouldn't separate them). -->
-        <Border Grid.Row="0" Background="{DynamicResource Brush.Surface.Panel}" Padding="8,4"
+        <Border x:Name="Toolbar" Grid.Row="0" Background="{DynamicResource Brush.Surface.Panel}" Padding="8,4"
                 BorderBrush="{DynamicResource Brush.Border.Default}" BorderThickness="0,0,0,1">
-            <DockPanel>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <!-- Issue 384: in one row while the search box has room; at large text sizes or in a narrow
+                 canvas the count, then the buttons, get a row of their own instead of covering it. -->
+            <ctrl:FillRowPanel FillMinWidth="{DynamicResource ColumnWidth.CanvasSearch}"
+                               ColumnSpacing="8" RowSpacing="4">
+                <TextBlock x:Name="StatisticsLabel"
+                           Text="{Binding StatisticsText}"
+                           Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}" VerticalAlignment="Center" TextWrapping="Wrap"
+                           ToolTip.Tip="{Binding StatisticsTooltip}"/>
+                <Grid ctrl:FillRowPanel.IsFill="True" VerticalAlignment="Center">
+                    <!-- Min, not fixed, sizes (issue 177): the text follows the font scale. -->
+                    <TextBox x:Name="SearchBox"
+                             Text="{Binding SearchQuery}"
+                             Watermark="{DynamicResource Placeholder_SearchNodes}"
+                             AutomationProperties.Name="{DynamicResource Placeholder_SearchNodes}"
+                             Background="{DynamicResource Brush.Surface.Header}" Foreground="{DynamicResource Brush.Text.Secondary}" CaretBrush="{DynamicResource Brush.Text.Secondary}"
+                             BorderBrush="{DynamicResource Brush.Border.Muted}" BorderThickness="1"
+                             Padding="6,2,24,2" FontSize="{DynamicResource FontSize.Body}" MinHeight="26"
+                             VerticalContentAlignment="Center"
+                             KeyDown="SearchBox_KeyDown"
+                             ToolTip.Tip="{DynamicResource ToolTip_SearchNodes}"
+                             AutomationProperties.HelpText="{DynamicResource ToolTip_SearchNodes}"/>
+                    <Button Command="{Binding ClearSearchCommand}"
+                            HorizontalAlignment="Right" MinWidth="24" MinHeight="24"
+                            Content="✕" VerticalAlignment="Center"
+                            Background="Transparent" BorderThickness="0"
+                            Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}" Cursor="Hand"
+                            ToolTip.Tip="{DynamicResource ToolTip_ClearSearch}"
+                            AutomationProperties.HelpText="{DynamicResource ToolTip_ClearSearch}"
+                            AutomationProperties.Name="{DynamicResource AutomationName_ClearSearch}"/>
+                </Grid>
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Classes="secondary" Content="{DynamicResource Legend_Control_Fit}"
                             Click="FitToScreen_Click"
                             Padding="8,2"
@@ -131,34 +160,8 @@
                             ToolTip.Tip="{DynamicResource ToolTip_JumpToRoot}"
                             AutomationProperties.HelpText="{DynamicResource ToolTip_JumpToRoot}"
                             AutomationProperties.Name="{DynamicResource AutomationName_JumpToRoot}"/>
-                </StackPanel>
-                <TextBlock DockPanel.Dock="Left"
-                           Text="{Binding StatisticsText}"
-                           Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}" VerticalAlignment="Center" Margin="0,0,8,0"
-                           ToolTip.Tip="{Binding StatisticsTooltip}"/>
-                <Grid VerticalAlignment="Center" Margin="0,0,8,0">
-                    <!-- Min, not fixed, sizes (issue 177): the text follows the font scale. -->
-                    <TextBox x:Name="SearchBox"
-                             Text="{Binding SearchQuery}"
-                             Watermark="{DynamicResource Placeholder_SearchNodes}"
-                             AutomationProperties.Name="{DynamicResource Placeholder_SearchNodes}"
-                             Background="{DynamicResource Brush.Surface.Header}" Foreground="{DynamicResource Brush.Text.Secondary}" CaretBrush="{DynamicResource Brush.Text.Secondary}"
-                             BorderBrush="{DynamicResource Brush.Border.Muted}" BorderThickness="1"
-                             Padding="6,2,24,2" FontSize="{DynamicResource FontSize.Body}" MinHeight="26"
-                             VerticalContentAlignment="Center"
-                             KeyDown="SearchBox_KeyDown"
-                             ToolTip.Tip="{DynamicResource ToolTip_SearchNodes}"
-                             AutomationProperties.HelpText="{DynamicResource ToolTip_SearchNodes}"/>
-                    <Button Command="{Binding ClearSearchCommand}"
-                            HorizontalAlignment="Right" MinWidth="24" MinHeight="24"
-                            Content="✕" VerticalAlignment="Center"
-                            Background="Transparent" BorderThickness="0"
-                            Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}" Cursor="Hand"
-                            ToolTip.Tip="{DynamicResource ToolTip_ClearSearch}"
-                            AutomationProperties.HelpText="{DynamicResource ToolTip_ClearSearch}"
-                            AutomationProperties.Name="{DynamicResource AutomationName_ClearSearch}"/>
-                </Grid>
-            </DockPanel>
+                </WrapPanel>
+            </ctrl:FillRowPanel>
         </Border>
 
         <!-- Issue 172: the game starts every conversation at node 0. Shown while this one has

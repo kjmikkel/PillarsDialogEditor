@@ -43,6 +43,10 @@ public static class ColumnWidthTokens
         ["ColumnWidth.BatchVo.FileMin"]      = 150,
         // The Flow Analytics severity badge is square: this is its width and its height.
         ["ColumnWidth.SeverityBadge"]        = 16,
+        // GitHub issue 384: the least width of the canvas search box beside the toolbar's buttons, and
+        // of a Game State field beside its name. Below it the row splits instead of squeezing them.
+        ["ColumnWidth.CanvasSearch"]         = 140,
+        ["ColumnWidth.GameStateField"]       = 104,
         // GitHub issue 261: Dock.Avalonia's pane buttons (Pane options, Pin, Close). Not column
         // widths, but sizes that must grow with the text in the same way.
         ["DockChromeButtonWidth"]            = 18,

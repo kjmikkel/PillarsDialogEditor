@@ -179,7 +179,7 @@ public class NoClippedTextTests : IDisposable
         }
     }
 
-    private static IEnumerable<(string Text, string Why)> Clipped(Window w)
+    internal static IEnumerable<(string Text, string Why)> Clipped(Window w)
     {
         foreach (var tb in w.GetVisualDescendants().OfType<TextBlock>())
         {

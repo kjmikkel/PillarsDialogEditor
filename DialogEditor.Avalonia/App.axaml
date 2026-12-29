@@ -60,6 +60,28 @@
             <Setter Property="ToolTip.Tip" Value="{DynamicResource ToolTip_PaneClose}"/>
             <Setter Property="AutomationProperties.HelpText" Value="{DynamicResource ToolTip_PaneClose}"/>
         </Style>
+
+        <!-- GitHub issue 384: panes don't widen with the text size, so at 200 % a long title pushed the
+             Close button out of the left pane, and the second tab ran off its edge. The title now ends
+             in an ellipsis (its tab and tooltip have it in full) and the tabs wrap onto a second row. -->
+        <Style Selector="dock|ToolChromeControl /template/ TextBlock#PART_Title">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip.Tip" Value="{Binding $self.Text}"/>
+            <Setter Property="MaxWidth">
+                <MultiBinding Converter="{x:Static converters:PaneTitleWidthConverter.Instance}">
+                    <Binding Path="Bounds.Width" RelativeSource="{RelativeSource TemplatedParent}"/>
+                    <DynamicResource ResourceKey="DockChromeButtonWidth"/>
+                </MultiBinding>
+            </Setter>
+        </Style>
+        <Style Selector="dock|ToolTabStrip">
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="dock|ToolTabStrip /template/ ScrollViewer#PART_ScrollViewer">
+            <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        </Style>
     </Application.Styles>
 
     <Application.Resources>
