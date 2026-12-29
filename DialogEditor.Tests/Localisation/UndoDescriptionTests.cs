@@ -182,6 +182,6 @@ public class UndoDescriptionResourceEndToEndTests
         node.UndoStack   = stack;
         node.DefaultText = "changed";
 
-        Assert.Equal("Edit dialog text", stack.UndoDescription);
+        Assert.Equal("Edit dialogue text", stack.UndoDescription);
     }
 }

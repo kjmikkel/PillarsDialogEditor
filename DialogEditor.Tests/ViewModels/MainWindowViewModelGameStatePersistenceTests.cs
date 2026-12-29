@@ -125,4 +125,20 @@ public class MainWindowViewModelGameStatePersistenceTests : IDisposable
         vm.GameState.NoCompanionsInParty = true;
         Assert.False(vm.IsModified);
     }
+
+    [Fact]
+    public async Task UndoClear_IsGone_AfterAnotherProjectIsOpened()
+    {
+        var vm = MakeVm();
+        await Load(vm, Write(WithGlobal("n_first", 7)));
+        vm.GameState.ClearAllCommand.Execute(null);
+        Assert.True(vm.IsModified);
+        Assert.True(vm.GameState.UndoClearCommand.CanExecute(null));
+
+        await Load(vm, Write(WithGlobal("n_second", 1)));
+
+        // The cleared values belong to the first project: undoing here would write them into this one.
+        Assert.False(vm.GameState.UndoClearCommand.CanExecute(null));
+        Assert.Equal(1, vm.GameState.State.Globals["n_second"]);
+    }
 }

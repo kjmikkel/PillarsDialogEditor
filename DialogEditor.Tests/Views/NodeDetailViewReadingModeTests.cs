@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
@@ -24,6 +25,7 @@ public class NodeDetailViewReadingModeTests
 
     // Reading mode with a project open: the canvas is not editable, the pane is told the mode.
     private static NodeDetailView Show(bool reading, string externalVo = "", bool voStatus = false,
+                                       string speaker = "", string listener = "",
                                        params ConnectionViewModel[] links)
     {
         var canvas = new ConversationViewModel(new StubDispatcher()) { IsEditable = !reading };
@@ -33,7 +35,7 @@ public class NodeDetailViewReadingModeTests
         // "<b>" is never closed and "{zzz}" is no known token, so the text warnings have something to show.
         vm.Load(new NodeViewModel(new ConversationNode(
                 NodeId: 1, IsPlayerChoice: false, SpeakerCategory: SpeakerCategory.Npc,
-                SpeakerGuid: "", ListenerGuid: "", Links: [], Conditions: [], Scripts: [],
+                SpeakerGuid: speaker, ListenerGuid: listener, Links: [], Conditions: [], Scripts: [],
                 DisplayType: "Conversation", Persistence: "None", ActorDirection: "",
                 Comments: "", ExternalVO: externalVo, HasVO: false, HideSpeaker: false),
             new StringEntry(1, "<b>Hello {zzz}", "")));
@@ -176,5 +178,89 @@ public class NodeDetailViewReadingModeTests
         var editing = VoButtons(Show(reading: false, externalVo: alias, voStatus: true));
         Assert.Equal(shown.Count, editing.Count(b => b.IsEffectivelyVisible));
         Assert.All(editing.Where(b => shown.Contains(b.Content)), b => Assert.True(b.IsEffectivelyVisible, $"{b.Content}"));
+    }
+
+    private static Control Field<T>(NodeDetailView view, string nameKey) where T : Control =>
+        view.GetLogicalDescendants().OfType<T>()
+            .Single(c => Equals(global::Avalonia.Automation.AutomationProperties.GetName(c), R(nameKey)));
+
+    private static bool LabelShows(NodeDetailView view, string text) =>
+        view.GetLogicalDescendants().OfType<TextBlock>().Any(t => t.Text == text && t.IsEffectivelyVisible);
+
+    // GUIDs, persistence, actor direction and translator notes mean nothing to someone reading the
+    // games' conversations; developer comments stay, they are often the most interesting part.
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AuthoringFields_ShowOnlyInEditingMode(bool reading)
+    {
+        SpeakerNameService.Register(new Dictionary<string, string> { ["aaaa"] = "Serafen" });
+        try
+        {
+            var view = Show(reading, speaker: "aaaa", listener: "aaaa");
+            var vm = (NodeDetailViewModel)view.DataContext!;
+            vm.ShowSpeakerGuidBox = vm.ShowListenerGuidBox = true;   // left on from an editing session
+            Dispatcher.UIThread.RunJobs();
+
+            foreach (var field in new[]
+                     {
+                         Field<TextBox>(view, "PropertyRow_SpeakerGuid"), Field<TextBox>(view, "PropertyRow_ListenerGuid"),
+                         Field<ToggleButton>(view, "AutomationName_GuidToggle_Speaker"),
+                         Field<ToggleButton>(view, "AutomationName_GuidToggle_Listener"),
+                         Field<ComboBox>(view, "PropertyRow_Persistence"), Field<TextBox>(view, "PropertyRow_ActorDirection"),
+                         Field<TextBox>(view, "NodeDetail_TranslatorNote"),
+                     })
+                Assert.Equal(!reading, field.IsEffectivelyVisible);
+            foreach (var key in new[] { "PropertyRow_Persistence", "PropertyRow_ActorDirection", "NodeDetail_TranslatorNote" })
+                Assert.Equal(!reading, LabelShows(view, (string)R(key)!));
+
+            Assert.True(Field<TextBox>(view, "PropertyRow_Comments").IsEffectivelyVisible);
+            Assert.True(Field<ComboBox>(view, "PropertyRow_DisplayType").IsEffectivelyVisible);
+        }
+        finally { SpeakerNameService.Register(new Dictionary<string, string>()); }
+    }
+
+    // The picker's label says "Speaker GUID", which is wrong once only the name shows; and a row with
+    // no name to show would be an empty box, so it goes too.
+    [AvaloniaFact]
+    public void Speaker_ShowsByName_AndARowWithNoKnownNameIsLeftOut_InReadingMode()
+    {
+        SpeakerNameService.Register(new Dictionary<string, string> { ["aaaa"] = "Serafen" });
+        try
+        {
+            var view = Show(reading: true, speaker: "aaaa", listener: "c0a1c0a1-0000-4000-8000-000000000000");
+
+            var shown = Assert.Single(view.GetLogicalDescendants().OfType<AutoCompleteBox>(), b => b.IsEffectivelyVisible);
+            Assert.Equal("Serafen", (shown.SelectedItem as SpeakerEntry)?.Name);
+            Assert.Equal(R("PropertyRow_Speaker"), global::Avalonia.Automation.AutomationProperties.GetName(shown));
+            Assert.True(LabelShows(view, (string)R("PropertyRow_Speaker")!));
+            Assert.False(LabelShows(view, (string)R("PropertyRow_Listener")!));
+        }
+        finally { SpeakerNameService.Register(new Dictionary<string, string>()); }
+    }
+
+    // Found by running the app: "Player" and "Narrator" are known even when the game supplies no
+    // names, so the row showed, but its picker was still waiting for the game's own names.
+    [AvaloniaFact]
+    public void ABuiltInName_ShowsUnderItsLabel_InReadingMode_WhenTheGameSuppliesNoNames()
+    {
+        SpeakerNameService.Register(new Dictionary<string, string>());
+        const string player = "b1a8e901-0000-0000-0000-000000000000";
+
+        var view = Show(reading: true, speaker: player, listener: player);
+
+        var shown = view.GetLogicalDescendants().OfType<AutoCompleteBox>().Where(b => b.IsEffectivelyVisible).ToList();
+        Assert.Equal(["Player", "Player"], shown.Select(b => (b.SelectedItem as SpeakerEntry)?.Name));
+        // Editing mode still offers only the GUID box here: there is no list worth picking from.
+        Assert.DoesNotContain(Show(reading: false, speaker: player).GetLogicalDescendants().OfType<AutoCompleteBox>(),
+                              b => b.IsEffectivelyVisible);
+    }
+
+    [AvaloniaFact]
+    public void SpeakerRows_KeepTheirEditingLabels_InEditingMode()
+    {
+        var view = Show(reading: false);
+        Assert.True(LabelShows(view, (string)R("PropertyRow_SpeakerGuid")!));
+        Assert.True(LabelShows(view, (string)R("PropertyRow_ListenerGuid")!));
     }
 }

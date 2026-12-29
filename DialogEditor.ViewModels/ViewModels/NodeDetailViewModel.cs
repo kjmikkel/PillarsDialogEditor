@@ -212,6 +212,14 @@ public partial class NodeDetailViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowImportVoMenuItem))]
     [NotifyPropertyChangedFor(nameof(ShowNoProjectHint))]
     [NotifyPropertyChangedFor(nameof(FemaleTextPlaceholder))]
+    [NotifyPropertyChangedFor(nameof(ShowGuidToggles))]
+    [NotifyPropertyChangedFor(nameof(ShowSpeakerPickers))]
+    [NotifyPropertyChangedFor(nameof(IsSpeakerGuidBoxVisible))]
+    [NotifyPropertyChangedFor(nameof(IsListenerGuidBoxVisible))]
+    [NotifyPropertyChangedFor(nameof(ShowSpeakerRow))]
+    [NotifyPropertyChangedFor(nameof(ShowListenerRow))]
+    [NotifyPropertyChangedFor(nameof(DisplaySummary))]
+    [NotifyPropertyChangedFor(nameof(NotesSummary))]
     private bool _isReadingMode;
 
     /// The "open or create a project" line under the header: only in Editing mode, since in
@@ -870,8 +878,19 @@ public partial class NodeDetailViewModel : ObservableObject
     }
 
     // An unknown speaker leaves the picker blank, so its full GUID shows without the toggle (GitHub issue 257).
-    public bool IsSpeakerGuidBoxVisible  => !HasSpeakerData || ShowSpeakerGuidBox || IsUnknownGuid(_node?.SpeakerGuid);
-    public bool IsListenerGuidBoxVisible => !HasSpeakerData || ShowListenerGuidBox || IsUnknownGuid(_node?.ListenerGuid);
+    // Never in Reading mode, where a GUID means nothing to the reader.
+    public bool IsSpeakerGuidBoxVisible  => !IsReadingMode && (!HasSpeakerData || ShowSpeakerGuidBox || IsUnknownGuid(_node?.SpeakerGuid));
+    public bool IsListenerGuidBoxVisible => !IsReadingMode && (!HasSpeakerData || ShowListenerGuidBox || IsUnknownGuid(_node?.ListenerGuid));
+    public bool ShowGuidToggles => HasSpeakerData && !IsReadingMode;
+
+    // Editing without the game's names, the GUID box does the job. Reading mode has no GUID box, so the
+    // picker shows whatever name is known, which always includes the built-in Player and Narrator.
+    public bool ShowSpeakerPickers => HasSpeakerData || IsReadingMode;
+
+    // Reading mode shows a speaker by name or not at all: without its GUID box, a row with no known
+    // name would be an empty search field. The header still gives the speaker category.
+    public bool ShowSpeakerRow  => !IsReadingMode || SpeakerNameService.FindByGuid(_node?.SpeakerGuid) is not null;
+    public bool ShowListenerRow => !IsReadingMode || SpeakerNameService.FindByGuid(_node?.ListenerGuid) is not null;
 
     private static bool IsUnknownGuid(string? guid) =>
         !string.IsNullOrWhiteSpace(guid) && !SpeakerNameService.IsKnown(guid);
@@ -893,9 +912,11 @@ public partial class NodeDetailViewModel : ObservableObject
         }
     }
 
-    /// e.g. "Conversation · persists: None".
+    /// e.g. "Conversation · persists: None"; Reading mode hides persistence, so it isn't summed up either.
     public string DisplaySummary => _node is null
         ? string.Empty
+        : IsReadingMode
+        ? DisplayType
         : $"{DisplayType}{Loc.Get("NodeDetail_HeaderSeparator")}{Loc.Get("NodeDetail_PersistsPrefix")} {Persistence}";
 
     /// e.g. "✓ found · M+F" / "✗ missing" / "—" (VO not applicable).
@@ -914,14 +935,15 @@ public partial class NodeDetailViewModel : ObservableObject
           + Loc.Get("NodeDetail_HeaderSeparator")
           + Loc.FormatCount("NodeDetail_ScriptsCount", _node.Scripts.Count);
 
-    /// e.g. "1 note(s)" counting non-empty comment + translator note, "—" when none.
+    /// e.g. "1 note(s)" counting non-empty comment + translator note, "—" when none. The
+    /// translator note is hidden in Reading mode, where counting it would point at nothing.
     public string NotesSummary
     {
         get
         {
             if (_node is null) return string.Empty;
             var n = (string.IsNullOrWhiteSpace(Comments) ? 0 : 1)
-                  + (string.IsNullOrWhiteSpace(TranslatorNote) ? 0 : 1);
+                  + (IsReadingMode || string.IsNullOrWhiteSpace(TranslatorNote) ? 0 : 1);
             return n == 0
                 ? Loc.Get("NodeDetail_NoneShort")
                 : Loc.FormatCount("NodeDetail_NotesCount", n);
@@ -1149,6 +1171,8 @@ public partial class NodeDetailViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedListenerEntry));
         OnPropertyChanged(nameof(IsSpeakerGuidBoxVisible));
         OnPropertyChanged(nameof(IsListenerGuidBoxVisible));
+        OnPropertyChanged(nameof(ShowSpeakerRow));
+        OnPropertyChanged(nameof(ShowListenerRow));
         OnPropertyChanged(nameof(BarkWarnings));
         OnPropertyChanged(nameof(TokenWarnings));
         RefreshSpelling();

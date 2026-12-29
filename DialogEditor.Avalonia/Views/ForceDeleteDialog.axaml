@@ -12,6 +12,12 @@
                Foreground="{DynamicResource Brush.Text.Primary}" FontSize="{DynamicResource FontSize.Body}"
                TextWrapping="Wrap"/>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
+      <Button x:Name="ConfirmButton"
+              Content="{DynamicResource ForceDelete_Confirm}"
+              Background="{DynamicResource Brush.Button.Destructive.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
+              Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
+              ToolTip.Tip="{DynamicResource ForceDelete_Confirm}"
+              AutomationProperties.HelpText="{DynamicResource ForceDelete_Confirm}"/>
       <Button Classes="secondary" x:Name="CancelButton"
               Content="{DynamicResource ForceDelete_Cancel}"
               Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
@@ -19,12 +25,6 @@
               IsDefault="True"
               ToolTip.Tip="{DynamicResource ForceDelete_Cancel}"
               AutomationProperties.HelpText="{DynamicResource ForceDelete_Cancel}"/>
-      <Button x:Name="ConfirmButton"
-              Content="{DynamicResource ForceDelete_Confirm}"
-              Background="{DynamicResource Brush.Button.Destructive.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
-              Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
-              ToolTip.Tip="{DynamicResource ForceDelete_Confirm}"
-              AutomationProperties.HelpText="{DynamicResource ForceDelete_Confirm}"/>
     </StackPanel>
   </StackPanel>
 </Window>

@@ -99,7 +99,7 @@ public sealed class FakeUiaTree : IUiaTree
         AddPaneChrome(t, rootDock.Id);
         var toolTabs = t.Add(right.Id, "Tool tabs", "Tab", "RightPane", "ToolTabStrip");
         t.Add(toolTabs.Id, "Node Details", "TabItem", "Details");
-        t.Add(toolTabs.Id, "Condition search", "TabItem", "ConditionSearch");
+        t.Add(toolTabs.Id, "Condition Search", "TabItem", "ConditionSearch");
 
         t.Add(win.Id, "Opened project 'AuditScratch' (0 patches)", "Text", "StatusLiveRegion");
         return t;

@@ -113,8 +113,8 @@
     "description": "A leading bracket names the in-world language of the quoted line, usually paired with a neutralvalue:// hover translation. Seen for Vailian, Huana, Rauataian, Engwithan, Ixamitl, Eld Aedyran, Ordhjóma, Lembur.",
     "example": "[Vailian] \"Perla Vailian, fentre?\"", "count": 0 },
   { "name": "VO / chatter annotations", "kind": "Convention", "games": ["poe1"], "category": "Convention",
-    "description": "PoE1 companion chatter describes non-verbal audio in brackets — subtitle placeholders for barks, not dialog options.",
+    "description": "PoE1 companion chatter describes non-verbal audio in brackets — subtitle placeholders for barks, not dialogue options.",
     "example": "[Pained grunt]", "count": 0 },
   { "name": "Skill & disposition labels", "kind": "Convention", "games": ["poe1", "poe2"], "category": "Convention",
-    "description": "Option labels like [Diplomacy] or [Honest] shown in-game are built by the engine from the node's check data — they are never written in dialog text. Don't type them.", "count": 0 }
+    "description": "Option labels like [Diplomacy] or [Honest] shown in-game are built by the engine from the node's check data — they are never written in dialogue text. Don't type them.", "count": 0 }
 ]

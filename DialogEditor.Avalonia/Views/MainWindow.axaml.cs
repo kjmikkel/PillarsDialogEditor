@@ -645,7 +645,7 @@ public partial class MainWindow : Window
         }
     }
 
-    /// View > Reading mode. Node Details text boxes commit on LostFocus, so a half-typed edit is
+    /// View > Reading Mode. Node Details text boxes commit on LostFocus, so a half-typed edit is
     /// committed first (public so the mode badge can do the same): otherwise switching to reading
     /// would not see it and the unsaved-changes guard would let it be lost.
     public void CommitFocusedTextEdit()
@@ -669,7 +669,7 @@ public partial class MainWindow : Window
     // The badge uses a handler, not a Command binding, so it shares the menu item's path.
     private async void ModeBadge_Click(object? sender, RoutedEventArgs e) => await SwitchModeAsync();
 
-    /// Shared by View > Reading mode and the toolbar mode badge (issue 234): commit a half-typed
+    /// Shared by View > Reading Mode and the toolbar mode badge (issue 234): commit a half-typed
     /// Node Details edit first so the unsaved-changes guard sees it, then switch (which may be refused).
     private async Task SwitchModeAsync()
     {

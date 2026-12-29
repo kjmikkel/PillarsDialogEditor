@@ -86,5 +86,5 @@ public class SchemaVersionMessageResourceEndToEndTests
 
     [AvaloniaFact]
     public void Title_RendersFromSharedStrings()
-        => Assert.Equal("Newer file format", SchemaVersionMessages.Title);
+        => Assert.Equal("Newer File Format", SchemaVersionMessages.Title);
 }

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DialogEditor.Core.Conditions;
 using DialogEditor.Core.Models;
+using DialogEditor.Patch;
 using DialogEditor.ViewModels.Resources;
 
 namespace DialogEditor.ViewModels;
@@ -123,8 +124,7 @@ public sealed partial class GameStateViewModel : ObservableObject
             }
         }
         TestsCombat = combat;
-        _combatChoice = State.InCombat switch { true => TriState.Yes, false => TriState.No, _ => TriState.NotSet };
-        OnPropertyChanged(nameof(CombatChoice));
+        ReloadCombat();
         OnPropertyChanged(nameof(NoCompanionsInParty));
         OnPropertyChanged(nameof(HasGlobals));
         OnPropertyChanged(nameof(HasCompanions));
@@ -147,8 +147,8 @@ public sealed partial class GameStateViewModel : ObservableObject
 
     /// <summary>
     /// Fills every global row that is still "not set" with the game's start-of-game value.
-    /// Values the writer typed are kept: the panel has no undo, so the fill only ever adds
-    /// facts, and "Clear all" then this gives a full reset to the start of the game. Rows whose
+    /// Values the writer typed are kept: only "Clear all" can be undone here, so the fill only
+    /// ever adds facts, and "Clear all" then this gives a full reset to the start of the game. Rows whose
     /// global has no known start value stay unset ("can't tell"), as do globals the open
     /// conversation does not test.
     /// </summary>
@@ -171,17 +171,59 @@ public sealed partial class GameStateViewModel : ObservableObject
 
     private string Name(string kind, string id) => _nameLookup(kind, id) is { Length: > 0 } n ? n : id;
 
+    // What the last "Clear all" removed, until it is undone or another project is opened.
+    private GameStateSnapshot? _cleared;
+
     [RelayCommand]
     private void ClearAll()
     {
+        // From is null for an empty state: clearing twice must not make the first clear final.
+        SetCleared(GameStateSnapshot.From(State) ?? _cleared);
         State.Clear();   // raises Changed, which refreshes the summary
+        ReloadRows();
+    }
+
+    /// <summary>
+    /// Puts back exactly what "Clear all" removed. It lives here and not on the canvas's undo
+    /// stack because that stack belongs to the open conversation: it is emptied when another one
+    /// opens and is off in Reading mode, while these values are game-wide and the panel works in
+    /// both. The whole state is replaced, so values set since the clear go: merged, the two could
+    /// contradict each other ("no companions in party" beside a companion who is in it).
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanUndoClear))]
+    private void UndoClear()
+    {
+        GameStateSnapshot.ApplyTo(_cleared, State);
+        SetCleared(null);
+        ReloadRows();
+    }
+
+    private bool CanUndoClear() => _cleared is not null;
+
+    /// Drops the pending undo. Called when another project's state is loaded, which the cleared
+    /// values have nothing to do with.
+    public void ForgetCleared() => SetCleared(null);
+
+    private void SetCleared(GameStateSnapshot? cleared)
+    {
+        _cleared = cleared;
+        UndoClearCommand.NotifyCanExecuteChanged();
+    }
+
+    private void ReloadRows()
+    {
         foreach (var r in Globals) r.Reload();
         foreach (var r in Companions) r.Reload();
         foreach (var r in PlayedNodes) r.Reload();
         foreach (var r in Quests) r.Reload();
-        _combatChoice = TriState.NotSet;
-        OnPropertyChanged(nameof(CombatChoice));
+        ReloadCombat();
         OnPropertyChanged(nameof(NoCompanionsInParty));
+    }
+
+    private void ReloadCombat()
+    {
+        _combatChoice = State.InCombat switch { true => TriState.Yes, false => TriState.No, _ => TriState.NotSet };
+        OnPropertyChanged(nameof(CombatChoice));
     }
 
     private void RefreshSummary() => Summary = BuildSummary();
@@ -211,7 +253,7 @@ public abstract class GameStateRowViewModel : ObservableObject
     protected GameStateRowViewModel(GameState state) { State = state; }
     protected GameState State { get; }
 
-    /// Re-reads the row from the state (after "Clear all").
+    /// Re-reads the row from the state (after "Clear all" or its undo).
     public abstract void Reload();
 
     protected void Changed() => State.NotifyChanged();

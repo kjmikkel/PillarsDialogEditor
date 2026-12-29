@@ -31,7 +31,7 @@
                            TextAlignment="Center"
                            MaxWidth="380"/>
 
-                <Button Content="{DynamicResource TestMode_Restore}"
+                <Button Content="{DynamicResource TestMode_RestoreButton}"
                         Command="{Binding RestoreConversationCommand}"
                         HorizontalAlignment="Center"
                         Background="{DynamicResource Brush.Severity.Error}" Foreground="{DynamicResource Brush.Text.OnAccent}"

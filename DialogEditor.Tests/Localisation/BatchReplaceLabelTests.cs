@@ -118,8 +118,8 @@ public class BatchReplaceLabelResourceEndToEndTests
     [AvaloniaFact]
     public void PlainFieldLabels_UseRealResources()
     {
-        Assert.Equal("Default Text",  Match(new BatchField(BatchFieldKind.DefaultText)).FieldLabel);
-        Assert.Equal("Female Text",   Match(new BatchField(BatchFieldKind.FemaleText)).FieldLabel);
+        Assert.Equal("Default text",  Match(new BatchField(BatchFieldKind.DefaultText)).FieldLabel);
+        Assert.Equal("Female text",   Match(new BatchField(BatchFieldKind.FemaleText)).FieldLabel);
         Assert.Equal("Speaker GUID",  Match(new BatchField(BatchFieldKind.SpeakerGuid)).FieldLabel);
         Assert.Equal("Listener GUID", Match(new BatchField(BatchFieldKind.ListenerGuid)).FieldLabel);
     }
@@ -141,7 +141,7 @@ public class BatchReplaceLabelResourceEndToEndTests
     [AvaloniaFact]
     public void RowLabel_CombinesNodeIdAndFieldLabel()
     {
-        Assert.Equal("Node 7 \u2014 Default Text",
+        Assert.Equal("Node 7 \u2014 Default text",
             Match(new BatchField(BatchFieldKind.DefaultText)).RowLabel);
     }
 }

@@ -296,4 +296,86 @@ public class GameStateViewModelTests
         vm.Load(Lists([Leaf("Boolean HasConversationNodeBeenPlayed(String, Int32)", "conv", "3")]), "poe2");
         Assert.Equal("GameState_PlayedNode_Label", vm.PlayedNodes[0].Label);   // stub echoes the key
     }
+
+    // ── Undo clear ───────────────────────────────────────────────────────
+
+    private GameStateViewModel MakeWithOneOfEverything()
+    {
+        var vm = Make();
+        vm.Load(Lists([Global("g", "EqualTo", "1"), Companion("guid-x"),
+            Leaf("Boolean HasConversationNodeBeenPlayed(String, Int32)", "conv", "3"),
+            Leaf("Boolean IsQuestActive(String)", "quest-a"), Leaf("Boolean IsInCombat()")]), "poe2");
+        vm.Globals[0].ValueText = "7";
+        vm.Companions[0].Choice = TriState.Yes;
+        vm.PlayedNodes[0].Choice = TriState.No;
+        vm.Quests[0].Choice = QuestChoice.Completed;
+        vm.CombatChoice = TriState.Yes;
+        return vm;
+    }
+
+    [Fact]
+    public void UndoClear_BringsBackEveryValue_InTheStateAndInTheRows()
+    {
+        var vm = MakeWithOneOfEverything();
+        vm.NoCompanionsInParty = true;
+        vm.ClearAllCommand.Execute(null);
+        var changes = 0;
+        _state.Changed += (_, _) => changes++;
+
+        vm.UndoClearCommand.Execute(null);
+
+        Assert.Equal("7", vm.Globals[0].ValueText);
+        Assert.Equal(7, _state.Globals["g"]);
+        Assert.Equal(TriState.Yes, vm.Companions[0].Choice);
+        Assert.Equal(TriState.No, vm.PlayedNodes[0].Choice);
+        Assert.Equal(QuestChoice.Completed, vm.Quests[0].Choice);
+        Assert.Equal(TriState.Yes, vm.CombatChoice);
+        Assert.True(vm.NoCompanionsInParty);
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
+    public void UndoClear_IsOfferedOnlyBetweenAClearAndItsUndo()
+    {
+        var vm = MakeWithOneOfEverything();
+        var raised = 0;
+        vm.UndoClearCommand.CanExecuteChanged += (_, _) => raised++;
+        Assert.False(vm.UndoClearCommand.CanExecute(null));
+
+        vm.ClearAllCommand.Execute(null);
+        Assert.True(vm.UndoClearCommand.CanExecute(null));
+        Assert.True(raised > 0);
+
+        vm.UndoClearCommand.Execute(null);
+        Assert.False(vm.UndoClearCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public void ClearingAnEmptyPanel_NeitherOffersAnUndo_NorLosesTheEarlierOne()
+    {
+        var vm = Make();
+        vm.Load(Lists([Global("g", "EqualTo", "1")]), "poe2");
+        vm.ClearAllCommand.Execute(null);
+        Assert.False(vm.UndoClearCommand.CanExecute(null));
+
+        vm.Globals[0].ValueText = "7";
+        vm.ClearAllCommand.Execute(null);
+        vm.ClearAllCommand.Execute(null);   // a second click must not make the first one final
+        vm.UndoClearCommand.Execute(null);
+        Assert.Equal("7", vm.Globals[0].ValueText);
+    }
+
+    [Fact]
+    public void UndoClear_StillWorks_AfterAnotherConversationIsOpened()
+    {
+        var vm = MakeWithOneOfEverything();
+        vm.ClearAllCommand.Execute(null);
+        vm.Load(Lists([Global("g", "EqualTo", "2"), Global("other", "EqualTo", "1")]), "poe2");
+
+        vm.UndoClearCommand.Execute(null);
+
+        Assert.Equal("7", vm.Globals.Single(r => r.Name == "g").ValueText);
+        Assert.Equal(TriState.Yes, vm.CombatChoice);
+        Assert.True(_state.CompanionsInParty["guid-x"]);   // not tested here, restored all the same
+    }
 }

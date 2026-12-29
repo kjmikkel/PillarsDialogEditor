@@ -95,7 +95,7 @@ public partial class PatchManagerViewModel : ObservableObject
     private async Task AddEntries()
     {
         var paths = await _filePicker.PickOpenFilesAsync(
-            Loc.Get("PatchManager_AddProjects"),
+            Loc.Get("PatchManager_AddProjects_PickerTitle"),
             [".dialogpack", ".dialogproject"],
             Loc.Get("FileType_DialogProjectOrPack"));
 
@@ -241,7 +241,7 @@ public partial class PatchManagerViewModel : ObservableObject
     private async Task SaveLoadOrder()
     {
         var path = await _filePicker.PickSaveFileAsync(
-            Loc.Get("PatchManager_SaveLoadOrder"),
+            Loc.Get("PatchManager_SaveLoadOrder_PickerTitle"),
             "my_loadorder",
             ".patchlist",
             Loc.Get("FileType_PatchList"));
@@ -265,7 +265,7 @@ public partial class PatchManagerViewModel : ObservableObject
     private async Task LoadLoadOrder()
     {
         var path = await _filePicker.PickOpenFileAsync(
-            Loc.Get("PatchManager_LoadLoadOrder"),
+            Loc.Get("PatchManager_LoadLoadOrder_PickerTitle"),
             ".patchlist",
             Loc.Get("FileType_PatchList"));
         if (path is null) return;

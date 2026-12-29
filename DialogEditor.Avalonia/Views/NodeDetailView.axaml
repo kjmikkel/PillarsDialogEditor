@@ -373,26 +373,34 @@
                           AutomationProperties.Name="{DynamicResource PropertyRow_SpeakerCategory}"/>
 
                 <!-- Speaker: friendly picker; raw GUID box behind a {} toggle when picker data exists -->
-                <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_SpeakerGuid}"/>
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowSpeakerRow}">
+                    <!-- Two labels, not one from the view model: view-model text does not follow a change
+                         of the app's language. -->
+                    <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_SpeakerGuid}"
+                               IsVisible="{Binding !IsReadingMode}"/>
+                    <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_Speaker}"
+                               IsVisible="{Binding IsReadingMode}"/>
                     <ToggleButton Grid.Column="1"
                                   Content="{DynamicResource NodeDetail_GuidToggleGlyph}"
                                   IsChecked="{Binding ShowSpeakerGuidBox, Mode=TwoWay}"
-                                  IsVisible="{Binding HasSpeakerData}"
+                                  IsVisible="{Binding ShowGuidToggles}"
                                   FontSize="{DynamicResource FontSize.Caption}" Padding="4,0"
                                   ToolTip.Tip="{DynamicResource ToolTip_GuidToggle}"
                                   AutomationProperties.Name="{DynamicResource AutomationName_GuidToggle_Speaker}"
                                   AutomationProperties.HelpText="{DynamicResource ToolTip_GuidToggle}"/>
                 </Grid>
+                <!-- In a panel of its own because the box already binds IsVisible to ShowSpeakerPickers. -->
+                <StackPanel IsVisible="{Binding ShowSpeakerRow}">
                 <AutoCompleteBox Classes="detail-field" IsEnabled="{Binding IsEditable}"
                                  ItemsSource="{Binding AvailableSpeakers}"
                                  SelectedItem="{Binding SelectedSpeakerEntry, Mode=TwoWay}"
                                  Watermark="{DynamicResource Placeholder_SpeakerSearch}"
                                  FilterMode="Contains"
-                                 IsVisible="{Binding HasSpeakerData}"
+                                 IsVisible="{Binding ShowSpeakerPickers}"
                                  ToolTip.Tip="{DynamicResource ToolTip_SpeakerPicker}"
                                  AutomationProperties.HelpText="{DynamicResource ToolTip_SpeakerPicker}"
-                                 AutomationProperties.Name="{DynamicResource PropertyRow_SpeakerGuid}"/>
+                                 AutomationProperties.Name="{DynamicResource PropertyRow_Speaker}"/>
+                </StackPanel>
                 <TextBox Classes="detail-field" IsReadOnly="{Binding IsReadOnly}"
                          Text="{Binding SpeakerGuid, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                          FontFamily="Consolas,Courier New,monospace"
@@ -402,26 +410,32 @@
                          AutomationProperties.Name="{DynamicResource PropertyRow_SpeakerGuid}"/>
 
                 <!-- Listener: same pattern -->
-                <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_ListenerGuid}"/>
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowListenerRow}">
+                    <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_ListenerGuid}"
+                               IsVisible="{Binding !IsReadingMode}"/>
+                    <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_Listener}"
+                               IsVisible="{Binding IsReadingMode}"/>
                     <ToggleButton Grid.Column="1"
                                   Content="{DynamicResource NodeDetail_GuidToggleGlyph}"
                                   IsChecked="{Binding ShowListenerGuidBox, Mode=TwoWay}"
-                                  IsVisible="{Binding HasSpeakerData}"
+                                  IsVisible="{Binding ShowGuidToggles}"
                                   FontSize="{DynamicResource FontSize.Caption}" Padding="4,0"
                                   ToolTip.Tip="{DynamicResource ToolTip_GuidToggle}"
                                   AutomationProperties.Name="{DynamicResource AutomationName_GuidToggle_Listener}"
                                   AutomationProperties.HelpText="{DynamicResource ToolTip_GuidToggle}"/>
                 </Grid>
+                <!-- In a panel of its own because the box already binds IsVisible to ShowSpeakerPickers. -->
+                <StackPanel IsVisible="{Binding ShowListenerRow}">
                 <AutoCompleteBox Classes="detail-field" IsEnabled="{Binding IsEditable}"
                                  ItemsSource="{Binding AvailableSpeakers}"
                                  SelectedItem="{Binding SelectedListenerEntry, Mode=TwoWay}"
                                  Watermark="{DynamicResource Placeholder_SpeakerSearch}"
                                  FilterMode="Contains"
-                                 IsVisible="{Binding HasSpeakerData}"
+                                 IsVisible="{Binding ShowSpeakerPickers}"
                                  ToolTip.Tip="{DynamicResource ToolTip_SpeakerPicker}"
                                  AutomationProperties.HelpText="{DynamicResource ToolTip_SpeakerPicker}"
-                                 AutomationProperties.Name="{DynamicResource PropertyRow_ListenerGuid}"/>
+                                 AutomationProperties.Name="{DynamicResource PropertyRow_Listener}"/>
+                </StackPanel>
                 <TextBox Classes="detail-field" IsReadOnly="{Binding IsReadOnly}"
                          Text="{Binding ListenerGuid, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                          FontFamily="Consolas,Courier New,monospace"
@@ -503,6 +517,9 @@
                     </ItemsControl>
                 </Border>
 
+                <!-- Persistence and actor direction, and the translator note further down, are for
+                     whoever writes or ships the line. Reading mode leaves them out. -->
+                <StackPanel IsVisible="{Binding !IsReadingMode}">
                 <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_Persistence}"/>
                 <ComboBox Classes="detail-combo" IsEnabled="{Binding IsEditable}"
                           ItemsSource="{x:Static vm:NodeDetailViewModel.PersistenceOptions}"
@@ -525,6 +542,7 @@
                          ToolTip.Tip="{DynamicResource ToolTip_ActorDirection}"
                          AutomationProperties.HelpText="{DynamicResource ToolTip_ActorDirection}"
                          AutomationProperties.Name="{DynamicResource PropertyRow_ActorDirection}"/>
+                </StackPanel>
 
                 <CheckBox Classes="detail-check" IsEnabled="{Binding IsEditable}"
                           IsChecked="{Binding HideSpeaker, Mode=TwoWay}"
@@ -741,6 +759,7 @@
                          AutomationProperties.HelpText="{DynamicResource ToolTip_Comments}"
                          AutomationProperties.Name="{DynamicResource PropertyRow_Comments}"/>
 
+                <StackPanel IsVisible="{Binding !IsReadingMode}">
                 <TextBlock Classes="field-label" Text="{DynamicResource NodeDetail_TranslatorNote}"/>
                 <TextBox Classes="detail-field" IsReadOnly="{Binding IsReadOnly}"
                          Text="{Binding TranslatorNote, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -748,6 +767,7 @@
                          ToolTip.Tip="{DynamicResource ToolTip_NodeDetail_TranslatorNote}"
                          AutomationProperties.HelpText="{DynamicResource ToolTip_NodeDetail_TranslatorNote}"
                          AutomationProperties.Name="{DynamicResource NodeDetail_TranslatorNote}"/>
+                </StackPanel>
                     </StackPanel>
                 </Expander>
 

@@ -107,7 +107,9 @@ Double-click on empty space does not add a node. Nodes cannot be dragged into ne
 type and the links as a followable list. Conditions, scripts and developer comments show
 as read-only text for the Curious. Hidden: add/delete link, the Edit Conditions and Edit
 Scripts buttons, the dictionary buttons, spelling and text-tag warnings, and the VO
-alias/reuse controls.
+alias/reuse controls. Also hidden (decided 2026-12-29): speaker and listener GUIDs, translator
+notes, actor direction and persistence, which only matter to whoever writes or ships a line.
+The speaker and listener show by name; a row with no known name is left out.
 
 **Condition search pane:** available (it never writes), closed by default in reading mode.
 

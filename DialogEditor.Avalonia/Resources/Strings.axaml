@@ -84,8 +84,8 @@
 
     <!-- ─── Detail panel — values ──────────────────────────────────────── -->
     <!-- Node type shown in the NODE row of the detail panel -->
-    <sys:String x:Key="NodeDetail_PlayerChoice">Player Choice</sys:String>
-    <sys:String x:Key="NodeDetail_NpcLine">NPC Line</sys:String>
+    <sys:String x:Key="NodeDetail_PlayerChoice">Player choice</sys:String>
+    <sys:String x:Key="NodeDetail_NpcLine">NPC line</sys:String>
     <!-- Shown in the FEMALE TEXT row when the node has no separate female variant -->
     <sys:String x:Key="NodeDetail_SameAsDefault">(same as default)</sys:String>
     <!-- Placeholder shown when a list is empty (conditions, scripts, links) -->
@@ -99,7 +99,7 @@
 
     <!-- ─── Dialogs ────────────────────────────────────────────────────── -->
     <!-- Title bar of the OS folder-picker dialog -->
-    <sys:String x:Key="Dialog_SelectFolder">Select game root folder</sys:String>
+    <sys:String x:Key="Dialog_SelectFolder">Select Game Root Folder</sys:String>
 
     <!-- ─── Conversation browser ──────────────────────────────────────── -->
     <!-- PoE1's White March folders (px1_*, px2_*) are grouped under these in the
@@ -155,6 +155,9 @@
     <!-- ─── Toolbar ────────────────────────────────────────────────────── -->
     <!-- Label / content of the "open folder" button -->
     <sys:String x:Key="Button_OpenFolder">Open Game Folder…</sys:String>
+    <!-- The welcome screen's button for the same command. Its own key because menu items are in
+         Title Case and buttons in sentence case (LabelCasingTests). Same for Welcome_StartGuidedTour and TestMode_RestoreButton. -->
+    <sys:String x:Key="Welcome_OpenFolder">Open game folder…</sys:String>
     <!-- Label preceding the language selector drop-down -->
     <sys:String x:Key="Label_Language">Text language:</sys:String>
 
@@ -182,14 +185,14 @@
     <sys:String x:Key="ToolTip_SpeakerCategory">The speaker category controls the node colour on the canvas and which speaker slot the line occupies (NPC, Player, Narrator, or Script)</sys:String>
     <sys:String x:Key="PropertyRow_SpeakerGuid">Speaker GUID</sys:String>
     <sys:String x:Key="PropertyRow_Listener">Listener</sys:String>
-    <sys:String x:Key="PropertyRow_DisplayType">Display Type</sys:String>
+    <sys:String x:Key="PropertyRow_DisplayType">Display type</sys:String>
     <sys:String x:Key="PropertyRow_Persistence">Persistence</sys:String>
-    <sys:String x:Key="PropertyRow_ActorDirection">Actor Direction</sys:String>
+    <sys:String x:Key="PropertyRow_ActorDirection">Actor direction</sys:String>
     <sys:String x:Key="PropertyRow_Conditions">Conditions</sys:String>
     <sys:String x:Key="PropertyRow_Scripts">Scripts</sys:String>
     <sys:String x:Key="PropertyRow_Comments">Comments</sys:String>
     <sys:String x:Key="PropertyRow_HasVO">Has VO</sys:String>
-    <sys:String x:Key="PropertyRow_HideSpeaker">Hide Speaker</sys:String>
+    <sys:String x:Key="PropertyRow_HideSpeaker">Hide speaker</sys:String>
 
     <!-- ─── Legend panel — section headers ────────────────────────────── -->
     <!-- Title bar of the legend overlay (all-caps panel header) -->
@@ -342,7 +345,7 @@
     <sys:String x:Key="Canvas_CancelChooseStartNode">Cancel</sys:String>
     <sys:String x:Key="ToolTip_CancelChooseStartNode">Stop choosing a start node without changing anything (Esc does the same).</sys:String>
     <sys:String x:Key="ToolTip_StartNodeWarning">Both games start a conversation at node 0 unless a script names another node. Without a node 0 the conversation can't be started from its first line.</sys:String>
-    <sys:String x:Key="Menu_MakeStartNode">Make this the start node</sys:String>
+    <sys:String x:Key="Menu_MakeStartNode">Make This the Start Node</sys:String>
     <sys:String x:Key="ToolTip_MakeStartNode">Renumber this node to node 0, where the game starts the conversation. Links, text, the node comment and staged voice-over follow it. Undo reverses it.</sys:String>
 
     <!-- ─── Tooltips — toolbar ─────────────────────────────────────────── -->
@@ -360,12 +363,12 @@
     <sys:String x:Key="ToolTip_SearchNodes">Search nodes by ID, dialogue text, or speaker name (Ctrl+F)</sys:String>
     <sys:String x:Key="ToolTip_ClearSearch">Clear search</sys:String>
     <!-- Toolbar label and tooltip for the "add annotation" button -->
-    <sys:String x:Key="Label_AddAnnotation">+ Note / Region</sys:String>
+    <sys:String x:Key="Label_AddAnnotation">+ Note / region</sys:String>
     <sys:String x:Key="ToolTip_AddAnnotation">Add annotation — places a sticky note or region box at the centre of the viewport. Click ✏ to edit; drag the title bar to move; drag the corner handle to resize. Right-click the canvas to add one at the cursor instead.</sys:String>
     <!-- Canvas right-click context menu -->
-    <sys:String x:Key="Menu_Canvas_AddNodeHere">Add node here</sys:String>
+    <sys:String x:Key="Menu_Canvas_AddNodeHere">Add Node Here</sys:String>
     <sys:String x:Key="ToolTip_Menu_Canvas_AddNodeHere">Create a new dialogue node at the right-clicked position (same as double-clicking the canvas background)</sys:String>
-    <sys:String x:Key="Menu_Canvas_AddAnnotationHere">Add note / region here</sys:String>
+    <sys:String x:Key="Menu_Canvas_AddAnnotationHere">Add Note / Region Here</sys:String>
     <sys:String x:Key="ToolTip_Menu_Canvas_AddAnnotationHere">Place a sticky-note or region box at the right-clicked position. Make it small for a reminder, large to label an area of the canvas.</sys:String>
     <!-- AnnotationView: title field placeholder and tooltip -->
     <sys:String x:Key="Placeholder_AnnotationTitle">Title (optional)</sys:String>
@@ -443,10 +446,10 @@
     <sys:String x:Key="ToolTip_RestoreBackup">Undo the editor's changes to the game's conversation and text files, using the backup taken the first time you opened this game folder. Files a game update, "verify files" or the Patch Manager changed are left alone and listed in the log.</sys:String>
 
     <!-- ─── Editing — canvas context menus ──────────────────────────────── -->
-    <sys:String x:Key="Menu_DeleteNode">Delete node</sys:String>
-    <sys:String x:Key="Menu_AddConnectedNode">Add connected node</sys:String>
-    <sys:String x:Key="Menu_ConnectToNode">Connect to…</sys:String>
-    <sys:String x:Key="Menu_DeleteConnection">Delete connection</sys:String>
+    <sys:String x:Key="Menu_DeleteNode">Delete Node</sys:String>
+    <sys:String x:Key="Menu_AddConnectedNode">Add Connected Node</sys:String>
+    <sys:String x:Key="Menu_ConnectToNode">Connect To…</sys:String>
+    <sys:String x:Key="Menu_DeleteConnection">Delete Connection</sys:String>
     <sys:String x:Key="Menu_MoveLinkEarlier">Move Link Earlier</sys:String>
     <sys:String x:Key="Menu_MoveLinkLater">Move Link Later</sys:String>
 
@@ -475,7 +478,7 @@
     <sys:String x:Key="Status_NoBackupFound">No backup found for this game folder.</sys:String>
 
     <!-- ─── Editing — dialogs ────────────────────────────────────────────── -->
-    <sys:String x:Key="Dialog_SelectBackupFolder">Select backup destination folder</sys:String>
+    <sys:String x:Key="Dialog_SelectBackupFolder">Select Backup Destination Folder</sys:String>
 
     <!-- ─── Editing — unsaved-changes prompt ────────────────────────────── -->
     <!-- {0} = conversation name -->
@@ -483,17 +486,17 @@
     <sys:String x:Key="UnsavedChanges_Message">'{0}' has unsaved changes.
 
 Saving records your edits to the open project — game files are not touched until you run Test Patch (F5).</sys:String>
-    <sys:String x:Key="UnsavedChanges_Save">Save to Project</sys:String>
-    <sys:String x:Key="UnsavedChanges_Discard">Discard Changes</sys:String>
-    <sys:String x:Key="UnsavedChanges_Cancel">Stay Here</sys:String>
+    <sys:String x:Key="UnsavedChanges_Save">Save to project</sys:String>
+    <sys:String x:Key="UnsavedChanges_Discard">Discard changes</sys:String>
+    <sys:String x:Key="UnsavedChanges_Cancel">Stay here</sys:String>
 
     <!-- ─── Detail panel — editable field labels ────────────────────────── -->
     <sys:String x:Key="PropertyRow_ListenerGuid">Listener GUID</sys:String>
 
     <!-- ─── Detail panel — combobox option values ───────────────────────── -->
     <sys:String x:Key="Option_QTD_Default">(default)</sys:String>
-    <sys:String x:Key="Option_NpcLine">NPC Line</sys:String>
-    <sys:String x:Key="Option_PlayerChoice">Player Choice</sys:String>
+    <sys:String x:Key="Option_NpcLine">NPC line</sys:String>
+    <sys:String x:Key="Option_PlayerChoice">Player choice</sys:String>
     <!-- Display Type / Persistence options (issue 132). The dropdown items are the game's
          enum names; these are their labels ("Option_Display" + name) and per-item tooltips
          ("ToolTip_Option_Display" + name). "NotSet" = the property is absent on the node;
@@ -572,7 +575,7 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="ToolTip_PickCondition">Select a condition from the catalogue to add to this node</sys:String>
     <sys:String x:Key="ToolTip_ConditionNot">Negate this condition — it must evaluate to FALSE for the check to pass</sys:String>
     <sys:String x:Key="ToolTip_ConditionBranch">Grouped condition block — click Edit group… to modify its contents</sys:String>
-    <sys:String x:Key="Label_BranchGroupTitle">Condition Group</sys:String>
+    <sys:String x:Key="Label_BranchGroupTitle">Condition group</sys:String>
     <sys:String x:Key="Button_EditBranchGroup">Edit group…</sys:String>
     <sys:String x:Key="Button_NewGroup">+ New group</sys:String>
     <sys:String x:Key="ToolTip_NewGroup">Add a new empty condition group. Use 'Edit group…' to add conditions inside it, and And/Or + NOT to control how it combines with other conditions.</sys:String>
@@ -653,7 +656,7 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Settings_PatchDirectoryTooltip">Folder where .patch files are written when you save a conversation</sys:String>
     <sys:String x:Key="Settings_Browse">Browse…</sys:String>
     <sys:String x:Key="Settings_PathNotSet">(not set)</sys:String>
-    <sys:String x:Key="Settings_BackupDirectoryTitle">Select backup destination folder</sys:String>
+    <sys:String x:Key="Settings_BackupDirectoryTitle">Select Backup Destination Folder</sys:String>
     <sys:String x:Key="Settings_PatchDirectoryTitle">Select patch output folder</sys:String>
     <sys:String x:Key="ToolTip_Settings">Open Settings: where backups go, text size, autosave, spelling dictionaries, app language and colour theme. (Ctrl+,)</sys:String>
 
@@ -730,7 +733,7 @@ Saving records your edits to the open project — game files are not touched unt
     <!-- ─── Speaker Line Browser ─────────────────────────────────────────── -->
     <sys:String x:Key="Menu_BrowseSpeakerLines">Browse Speaker Lines…</sys:String>
     <sys:String x:Key="ToolTip_BrowseSpeakerLines">Open a read-only window listing every line the chosen character speaks across the whole game, with your project's edits applied — for checking that new lines match the character's established voice. Requires an open project and a game folder.</sys:String>
-    <sys:String x:Key="Menu_Canvas_BrowseSpeakerLinesForNode">Show all lines by this speaker</sys:String>
+    <sys:String x:Key="Menu_Canvas_BrowseSpeakerLinesForNode">Show All Lines by This Speaker</sys:String>
     <sys:String x:Key="ToolTip_Canvas_BrowseSpeakerLinesForNode">Open the Speaker Line Browser pre-filtered to this node's speaker.</sys:String>
     <sys:String x:Key="SpeakerLines_Title">Speaker Lines</sys:String>
     <sys:String x:Key="SpeakerLines_CharacterLabel">Character:</sys:String>
@@ -936,7 +939,7 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Undo_EditSpeakerCategory">Edit speaker category</sys:String>
     <sys:String x:Key="Undo_EditSpeakerGuid">Edit speaker GUID</sys:String>
     <sys:String x:Key="Undo_EditListenerGuid">Edit listener GUID</sys:String>
-    <sys:String x:Key="Undo_EditDialogText">Edit dialog text</sys:String>
+    <sys:String x:Key="Undo_EditDialogText">Edit dialogue text</sys:String>
     <sys:String x:Key="Undo_EditFemaleText">Edit female text</sys:String>
     <sys:String x:Key="Undo_EditDisplayType">Edit display type</sys:String>
     <sys:String x:Key="Undo_EditPersistence">Edit persistence</sys:String>
@@ -952,7 +955,7 @@ Saving records your edits to the open project — game files are not touched unt
     <!-- Annotations are the user's own sticky notes on the canvas -->
     <sys:String x:Key="Undo_EditAnnotationTitle">Edit annotation title</sys:String>
     <sys:String x:Key="Undo_EditAnnotationBody">Edit annotation body</sys:String>
-    <sys:String x:Key="Undo_ChangeAnnotationColor">Change annotation color</sys:String>
+    <sys:String x:Key="Undo_ChangeAnnotationColor">Change annotation colour</sys:String>
     <!-- A "link" is one connection between two dialogue nodes -->
     <sys:String x:Key="Undo_EditLinkDisplay">Edit link display</sys:String>
     <sys:String x:Key="Undo_EditLinkWeight">Edit link weight</sys:String>
@@ -975,9 +978,9 @@ Saving records your edits to the open project — game files are not touched unt
         (DialogEditor.Core.Editing.BatchField), so translating these cannot break
         Apply. Keep them short — they head each preview row.
     -->
-    <sys:String x:Key="BatchReplace_Field_DefaultText">Default Text</sys:String>
+    <sys:String x:Key="BatchReplace_Field_DefaultText">Default text</sys:String>
     <!-- The female-variant line, used when the player character is female -->
-    <sys:String x:Key="BatchReplace_Field_FemaleText">Female Text</sys:String>
+    <sys:String x:Key="BatchReplace_Field_FemaleText">Female text</sys:String>
     <!-- "GUID" is a technical identifier and is conventionally left untranslated -->
     <sys:String x:Key="BatchReplace_Field_SpeakerGuid">Speaker GUID</sys:String>
     <sys:String x:Key="BatchReplace_Field_ListenerGuid">Listener GUID</sys:String>
@@ -1014,7 +1017,7 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="ToolTip_BatchReplace_Find">Text to search for across all conversations</sys:String>
     <sys:String x:Key="ToolTip_BatchReplace_Replace">Replacement text</sys:String>
     <sys:String x:Key="ToolTip_BatchReplace_CaseSensitive">Match exact capitalisation</sys:String>
-    <sys:String x:Key="ToolTip_BatchReplace_InNodeText">Search in node body text (Default Text and Female Text)</sys:String>
+    <sys:String x:Key="ToolTip_BatchReplace_InNodeText">Search in node body text (default text and female text)</sys:String>
     <sys:String x:Key="ToolTip_BatchReplace_InSpeakerGuids">Search in Speaker GUID and Listener GUID fields</sys:String>
     <sys:String x:Key="ToolTip_BatchReplace_InScriptParams">Search in script call parameter values</sys:String>
     <sys:String x:Key="ToolTip_BatchReplace_InConditionParams">Search in condition parameter values</sys:String>
@@ -1085,7 +1088,7 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Diff_UndoBringIn">Undo bring-in</sys:String>
     <sys:String x:Key="ToolTip_Diff_Help">Open a short guide explaining how comparing versions and bringing in changes works.</sys:String>
     <sys:String x:Key="ToolTip_Diff_UndoBringIn">Reverses the last set of changes you brought in, restoring your copy to how it was just before.</sys:String>
-    <sys:String x:Key="DiffHelp_Title">Comparing versions — help</sys:String>
+    <sys:String x:Key="DiffHelp_Title">Comparing Versions — Help</sys:String>
     <sys:String x:Key="DiffHelp_ColourKeyHeader">What the colours mean</sys:String>
     <sys:String x:Key="DiffHelp_Added">Green — a line that was added.</sys:String>
     <sys:String x:Key="DiffHelp_Changed">Orange — a line that was changed.</sys:String>
@@ -1244,10 +1247,11 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="ToolTip_TestPatch">Write the project's changes into the game files so you can try them in the game. The originals are kept, and Test › End Test and Restore Game Files (Shift+F5) puts them back. (F5)</sys:String>
 
     <!-- ─── Test mode overlay ─────────────────────────────────────────────── -->
-    <sys:String x:Key="TestMode_Message">Game files have been patched for testing. Launch the game and test your changes, then choose End Test and Restore Game Files (Shift+F5) when you are done.</sys:String>
+    <sys:String x:Key="TestMode_Message">Game files have been patched for testing. Launch the game and test your changes, then choose "End test and restore game files" (Shift+F5) when you are done.</sys:String>
     <!-- One name for this action everywhere (GitHub issue 247): it restores every file the test
          patched, not one conversation. Messages that point here quote this text. -->
     <sys:String x:Key="TestMode_Restore">End Test and Restore Game Files</sys:String>
+    <sys:String x:Key="TestMode_RestoreButton">End test and restore game files</sys:String>
     <sys:String x:Key="ToolTip_TestMode_Restore">End the test: put back every game file the test patch changed, as it was before you pressed Test Patch, and return to editing. Your project is not changed. (Shift+F5)</sys:String>
 
     <!-- ─── Patch — status messages ──────────────────────────────────────── -->
@@ -1284,8 +1288,8 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="ConflictDialog_FieldLabel">Field:</sys:String>
     <sys:String x:Key="ConflictDialog_ExpectedLabel">Patch expects:</sys:String>
     <sys:String x:Key="ConflictDialog_ActualLabel">File currently has:</sys:String>
-    <sys:String x:Key="ConflictDialog_Force">Force Apply</sys:String>
-    <sys:String x:Key="ConflictDialog_Cancel">Cancel Test</sys:String>
+    <sys:String x:Key="ConflictDialog_Force">Force apply</sys:String>
+    <sys:String x:Key="ConflictDialog_Cancel">Cancel test</sys:String>
     <sys:String x:Key="ConflictDialog_ForceTooltip">Apply the patch anyway, ignoring the mismatch. The patch's target value will overwrite whatever is currently in the file.</sys:String>
     <sys:String x:Key="ConflictDialog_CancelTooltip">Cancel the test and leave game files unchanged.</sys:String>
     <!-- Shown after End Test and Restore Game Files succeeds -->
@@ -1295,7 +1299,7 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Status_RestoreBackupsMissing_Other">Still in test mode: the temporary backups of {0} files are gone, so they keep the test's changes (first: {1}). Everything else was restored. Test › Restore Backup or your storefront's "verify files" can repair them.</sys:String>
     <sys:String x:Key="Status_RestoreLeftUnrestored_One">Left test mode, but one file still has the test's changes: {1}. Use Test › Restore Backup or your storefront's "verify files" to repair it.</sys:String>
     <sys:String x:Key="Status_RestoreLeftUnrestored_Other">Left test mode, but {0} files still have the test's changes (first: {1}). Use Test › Restore Backup or your storefront's "verify files" to repair them.</sys:String>
-    <sys:String x:Key="RestoreUnrestored_Title">Some files can't be restored</sys:String>
+    <sys:String x:Key="RestoreUnrestored_Title">Some Files Can't Be Restored</sys:String>
     <sys:String x:Key="RestoreUnrestored_Message_One">The temporary backup of one file was deleted while the game was in test mode — usually by Windows or a cleanup tool. Everything else has been restored; the file listed below still has the test's changes. Leave test mode anyway? You can then use Test › Restore Backup, or your storefront's "verify files", to repair it. Cancel stays in test mode.</sys:String>
     <sys:String x:Key="RestoreUnrestored_Message_Other">The temporary backups of {0} files were deleted while the game was in test mode — usually by Windows or a cleanup tool. Everything else has been restored; the files listed below still have the test's changes. Leave test mode anyway? You can then use Test › Restore Backup, or your storefront's "verify files", to repair them. Cancel stays in test mode.</sys:String>
     <sys:String x:Key="RestoreUnrestored_Continue">Leave test mode</sys:String>
@@ -1322,7 +1326,7 @@ Saving records your edits to the open project — game files are not touched unt
     <!-- Test Patch over patcher-installed mods (issue #76). {0} is a file count. -->
     <sys:String x:Key="Status_TestPatchAlreadyActive">A test is already in the game folder. Use End Test and Restore Game Files (Shift+F5) to put the original files back before testing again.</sys:String>
     <sys:String x:Key="Status_TestPatchCancelledPatcherMods">Test cancelled — nothing was changed. Remove the installed mods in the Patch Manager first, then test again.</sys:String>
-    <sys:String x:Key="TestOverPatcher_Title">Mods are installed over these files</sys:String>
+    <sys:String x:Key="TestOverPatcher_Title">Mods Are Installed Over These Files</sys:String>
     <sys:String x:Key="TestOverPatcher_Message">{0} of the files this test writes are managed by mods installed with the Patch Manager or dialog-patcher. Testing now patches the modded versions, and the Patch Manager will ask about these files on its next apply. For a clean test, cancel and use "Remove all mods" in the Patch Manager first.</sys:String>
     <sys:String x:Key="TestOverPatcher_Continue">Test anyway</sys:String>
     <!-- {0} = path, {1} = error message -->
@@ -1431,16 +1435,16 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="NodeDetail_LastEditedTooltip">Last committed change to this node: "{0}" (commit {1}).</sys:String>
 
     <!-- ─── Project — file picker dialogs ────────────────────────────────── -->
-    <sys:String x:Key="Dialog_NewProject">Create new project</sys:String>
+    <sys:String x:Key="Dialog_NewProject">Create New Project</sys:String>
     <sys:String x:Key="Dialog_NewProjectDefault">MyMod</sys:String>
-    <sys:String x:Key="Dialog_OpenProject">Open project</sys:String>
-    <sys:String x:Key="Dialog_SaveProjectAs">Save project as</sys:String>
+    <sys:String x:Key="Dialog_OpenProject">Open Project</sys:String>
+    <sys:String x:Key="Dialog_SaveProjectAs">Save Project As</sys:String>
     <sys:String x:Key="FileType_DialogProject">Dialog Project (*.dialogproject)</sys:String>
     <sys:String x:Key="Menu_MergeProjects">Merge Projects…</sys:String>
     <sys:String x:Key="ToolTip_MergeProjects">Merge one or more other .dialogproject files into the current project. Later projects win on conflict.</sys:String>
     <sys:String x:Key="Menu_CloseProject">Close Project</sys:String>
     <sys:String x:Key="ToolTip_CloseProject">Close the current project and return to browse mode. Game conversations stay browsable read-only. If the canvas has unsaved edits you will be asked to save or discard them first. The project will not reopen automatically on next launch; use File &gt; Open Project to return to it.</sys:String>
-    <sys:String x:Key="Dialog_MergeProjects">Select projects to merge into the current project</sys:String>
+    <sys:String x:Key="Dialog_MergeProjects">Select Projects to Merge Into the Current Project</sys:String>
     <sys:String x:Key="Status_MergeComplete_One">Merged 1 project into '{1}'</sys:String>
     <sys:String x:Key="Status_MergeComplete_Other">Merged {0} projects into '{1}'</sys:String>
     <sys:String x:Key="Status_MergeError">Merge failed: {0}</sys:String>
@@ -1449,8 +1453,8 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Menu_ImportConversation">Import Conversation…</sys:String>
     <sys:String x:Key="ToolTip_ImportConversation">Import a conversation from an external file (CSV, JSON, Articy Draft XML, or Yarn Spinner) and add it to the current project.</sys:String>
     <sys:String x:Key="Dialog_ImportConversation">Import Conversation</sys:String>
-    <sys:String x:Key="FileType_CsvDialog">CSV Dialog</sys:String>
-    <sys:String x:Key="FileType_JsonDialog">JSON Dialog</sys:String>
+    <sys:String x:Key="FileType_CsvDialog">CSV dialogue</sys:String>
+    <sys:String x:Key="FileType_JsonDialog">JSON dialogue</sys:String>
     <sys:String x:Key="FileType_ArticyXml">Articy Draft XML</sys:String>
     <sys:String x:Key="FileType_YarnSpinner">Yarn Spinner</sys:String>
     <!-- {0} = file name -->
@@ -1474,8 +1478,8 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Menu_ExportConversation">Export Conversation…</sys:String>
     <sys:String x:Key="ToolTip_ExportConversation">Export selected conversations to CSV, JSON, or Yarn Spinner. This exports conversation structure (nodes, links, speaker categories), not translated text.</sys:String>
     <sys:String x:Key="ExportConversations_Title">Export Conversations</sys:String>
-    <sys:String x:Key="ExportConversations_SelectAll">Select All</sys:String>
-    <sys:String x:Key="ExportConversations_SelectNone">Select None</sys:String>
+    <sys:String x:Key="ExportConversations_SelectAll">Select all</sys:String>
+    <sys:String x:Key="ExportConversations_SelectNone">Select none</sys:String>
     <sys:String x:Key="ExportConversations_Format">Format</sys:String>
     <sys:String x:Key="ExportConversations_ArticyNote">Articy Draft XML export is not supported. Articy's format requires proprietary internal IDs and template definitions that the editor does not store.</sys:String>
     <sys:String x:Key="ExportConversations_Export">Export…</sys:String>
@@ -1513,9 +1517,9 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Localization_StatusImported">{0} translations imported for {1}</sys:String>
     <sys:String x:Key="Localization_StatusImportNoEntries">No translated entries found in file</sys:String>
 
-    <!-- ─── Settings — localization format ────────────────────────────── -->
-    <sys:String x:Key="Settings_LocalizationFormat">Default localization format</sys:String>
-    <sys:String x:Key="Settings_LocalizationFormatTooltip">The file format used when exporting or importing localization entries (CSV, JSON, or XLIFF).</sys:String>
+    <!-- ─── Settings — localisation format ────────────────────────────── -->
+    <sys:String x:Key="Settings_LocalizationFormat">Default localisation format</sys:String>
+    <sys:String x:Key="Settings_LocalizationFormatTooltip">The file format used when exporting or importing localisation entries (CSV, JSON, or XLIFF).</sys:String>
 
     <!-- ─── Settings — font scale (Gaps item 6 part B) ────────────────────── -->
     <sys:String x:Key="Settings_FontScale">Font scale</sys:String>
@@ -1565,24 +1569,24 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Branches_StatusBlockedUntracked">Some new files in the project folder would be overwritten by switching to this branch. A developer may need to move or remove them first.</sys:String>
     <sys:String x:Key="Branches_StatusNameInvalid">That isn't a valid branch name.</sys:String>
     <sys:String x:Key="Branches_StatusNameExists">A branch with that name already exists.</sys:String>
-    <sys:String x:Key="Branches_DefaultCommitMessage">Save dialog edits before switching branches</sys:String>
+    <sys:String x:Key="Branches_DefaultCommitMessage">Save dialogue edits before switching branches</sys:String>
 
     <!-- Commit-consent dialog -->
-    <sys:String x:Key="CommitConsent_Title">Commit changes before switching</sys:String>
+    <sys:String x:Key="CommitConsent_Title">Commit Changes Before Switching</sys:String>
     <sys:String x:Key="CommitConsent_Intro">These files will be committed before switching:</sys:String>
     <sys:String x:Key="CommitConsent_MessageLabel">Message</sys:String>
-    <sys:String x:Key="CommitConsent_Commit">Commit &amp; Switch</sys:String>
+    <sys:String x:Key="CommitConsent_Commit">Commit &amp; switch</sys:String>
     <sys:String x:Key="CommitConsent_Cancel">Cancel</sys:String>
 
     <!-- Branch-name dialog -->
-    <sys:String x:Key="BranchName_NewTitle">New branch</sys:String>
-    <sys:String x:Key="BranchName_RenameTitle">Rename branch</sys:String>
+    <sys:String x:Key="BranchName_NewTitle">New Branch</sys:String>
+    <sys:String x:Key="BranchName_RenameTitle">Rename Branch</sys:String>
     <sys:String x:Key="BranchName_Label">Branch name</sys:String>
     <sys:String x:Key="BranchName_Ok">OK</sys:String>
     <sys:String x:Key="BranchName_Cancel">Cancel</sys:String>
 
     <!-- Force-delete dialog. {0} = branch name -->
-    <sys:String x:Key="ForceDelete_Title">Delete unmerged branch?</sys:String>
+    <sys:String x:Key="ForceDelete_Title">Delete Unmerged Branch?</sys:String>
     <sys:String x:Key="ForceDelete_Message">Branch "{0}" has commits that aren't merged anywhere else. Deleting it will lose those commits permanently. Delete anyway?</sys:String>
     <sys:String x:Key="ForceDelete_Confirm">Delete permanently</sys:String>
     <sys:String x:Key="ForceDelete_Cancel">Cancel</sys:String>
@@ -1625,8 +1629,8 @@ Remove it from the recent list?</sys:String>
 
     <!-- Dialog text tag reference (Help menu) — entries themselves are data from tags.json -->
     <sys:String x:Key="Menu_TagReference">Text Tag Reference…</sys:String>
-    <sys:String x:Key="ToolTip_Menu_TagReference">Open a searchable reference of the tags used in dialog text: substitution tokens like [Player Name], text markup like &lt;i&gt;, and the bracket writing conventions.</sys:String>
-    <sys:String x:Key="TagRef_Title">Dialog Text Tag Reference</sys:String>
+    <sys:String x:Key="ToolTip_Menu_TagReference">Open a searchable reference of the tags used in dialogue text: substitution tokens like [Player Name], text markup like &lt;i&gt;, and the bracket writing conventions.</sys:String>
+    <sys:String x:Key="TagRef_Title">Dialogue Text Tag Reference</sys:String>
     <sys:String x:Key="TagRef_SearchWatermark">Search tags…</sys:String>
     <sys:String x:Key="ToolTip_TagRef_Search">Filter the reference by tag name or description text.</sys:String>
     <sys:String x:Key="ToolTip_TagRef_GameSelector">Choose which game's tag vocabulary to show. The two games differ: ship-duel tokens and text markup are Deadfire-only.</sys:String>
@@ -1642,7 +1646,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="TagCategory_CharacterReference">Character references</sys:String>
     <sys:String x:Key="TagCategory_ShipDuel">Ship duels</sys:String>
     <sys:String x:Key="TagCategory_Other">Other</sys:String>
-    <sys:String x:Key="TagRef_EngineOnly">engine-supported, unused in shipped dialog</sys:String>
+    <sys:String x:Key="TagRef_EngineOnly">engine-supported, unused in shipped dialogue</sys:String>
     <sys:String x:Key="TagRef_NoResults">No tags match your search.</sys:String>
     <sys:String x:Key="Menu_About">About…</sys:String>
     <sys:String x:Key="Menu_AboutTip">Show the application version, licence, credits, and links to the project's repository and online documentation.</sys:String>
@@ -1664,7 +1668,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="About_OpenFailed">Couldn't open the link. Please check your internet connection or browser.</sys:String>
     <sys:String x:Key="About_Close">Close</sys:String>
 
-    <sys:String x:Key="Sample_SelectFolder">Choose an empty folder for the sample project</sys:String>
+    <sys:String x:Key="Sample_SelectFolder">Choose an Empty Folder for the Sample Project</sys:String>
     <sys:String x:Key="Sample_FolderNotEmpty">Please choose an empty folder — the sample needs its own folder so it doesn't disturb existing files.</sys:String>
     <!-- ─── Sample project contents ────────────────────────────────────── -->
     <!--
@@ -1736,9 +1740,9 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="AutomationName_ConversationName">New conversation file name</sys:String>
 
     <!-- ─── UI string translation workflow ──────────────────────────────── -->
-    <sys:String x:Key="Menu_ExportUiStrings">Export UI strings for translation…</sys:String>
+    <sys:String x:Key="Menu_ExportUiStrings">Export UI Strings for Translation…</sys:String>
     <sys:String x:Key="Menu_ExportUiStringsTip">Export all user-visible UI strings to a CSV file that a translator can fill in.</sys:String>
-    <sys:String x:Key="Menu_ImportUiStrings">Import translated UI strings…</sys:String>
+    <sys:String x:Key="Menu_ImportUiStrings">Import Translated UI Strings…</sys:String>
     <sys:String x:Key="Menu_ImportUiStringsTip">Import a completed translation CSV and write the AXAML overlay files for a language.</sys:String>
     <!-- {0} = output file path -->
     <sys:String x:Key="UiExport_Success">UI strings exported to {0}</sys:String>
@@ -1747,7 +1751,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="UiImport_Success">Imported translation for "{0}" into {1}</sys:String>
     <sys:String x:Key="UiImport_Cancelled">Import cancelled.</sys:String>
     <sys:String x:Key="UiImport_LanguagePrompt">Enter the BCP-47 language code for this translation (e.g. de, fr, pl):</sys:String>
-    <sys:String x:Key="UiImport_FolderTitle">Select the folder where overlay files will be written</sys:String>
+    <sys:String x:Key="UiImport_FolderTitle">Select the Folder Where Overlay Files Will Be Written</sys:String>
 
     <!-- ─── Exception Report Window ──────────────────────────────────────── -->
     <sys:String x:Key="ExceptionReport_WindowTitle">Unhandled Error</sys:String>
@@ -1775,7 +1779,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="VoValidation_Cancelled">Cancelled. Checked {0} nodes — {1} missing so far.</sys:String>
     <sys:String x:Key="Menu_ValidateVO">Validate Voice-Over…</sys:String>
     <sys:String x:Key="ToolTip_ValidateVO">Scan the open conversation for nodes that are flagged as voiced (HasVO or ExternalVO set) but whose audio file could not be found on disk. Only available for Pillars of Eternity II with a game folder open.</sys:String>
-    <sys:String x:Key="Button_RunAgain">Run Again</sys:String>
+    <sys:String x:Key="Button_RunAgain">Run again</sys:String>
     <sys:String x:Key="Button_Cancel">Cancel</sys:String>
     <sys:String x:Key="VoValidation_NodeRow">Node {0}</sys:String>
     <sys:String x:Key="VoValidation_MissingBadge">✗ Missing</sys:String>
@@ -1821,7 +1825,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="Menu_ValidateTextTags">Validate Text…</sys:String>
     <sys:String x:Key="ToolTip_ValidateTextTags">Scan every patched conversation in the saved project (all languages) for unknown substitution tokens, unbalanced markup, and misspellings. Requires an open project.</sys:String>
     <sys:String x:Key="ToolTip_TextTagValidation_Refresh">Re-scan the saved project for text issues</sys:String>
-    <sys:String x:Key="SaveBeforeScan_Title">Unsaved changes</sys:String>
+    <sys:String x:Key="SaveBeforeScan_Title">Unsaved Changes</sys:String>
     <sys:String x:Key="SaveBeforeScan_Message">The scan reads the saved project. Unsaved changes will not be included.</sys:String>
     <sys:String x:Key="SaveBeforeScan_SaveAndScan">Save and scan</sys:String>
     <sys:String x:Key="SaveBeforeScan_ScanSavedOnly">Scan saved state only</sys:String>
@@ -1860,7 +1864,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="ToolTip_StaleData_CancelCleanUp">Cancel — leave the stale entries in place and don't remove anything.</sys:String>
 
     <!-- ── Autosave / crash recovery ─────────────────────────────────────── -->
-    <sys:String x:Key="AutosaveRestore_Title">Unsaved changes found</sys:String>
+    <sys:String x:Key="AutosaveRestore_Title">Unsaved Changes Found</sys:String>
     <sys:String x:Key="AutosaveRestore_Message">The editor closed without saving. Automatically saved changes from {0} were found for this project. Restore them?</sys:String>
     <sys:String x:Key="AutosaveRestore_Restore">Restore unsaved changes</sys:String>
     <sys:String x:Key="AutosaveRestore_Discard">Discard…</sys:String>
@@ -1898,6 +1902,7 @@ Remove it from the recent list?</sys:String>
 
     <!-- ── Guided tour ────────────────────────────────────────────────── -->
     <sys:String x:Key="Menu_StartGuidedTour">Start Guided Tour</sys:String>
+    <sys:String x:Key="Welcome_StartGuidedTour">Start guided tour</sys:String>
     <sys:String x:Key="ToolTip_Menu_StartGuidedTour">Start the in-app guided tour, which highlights the main panels of the editor one at a time.</sys:String>
 
     <sys:String x:Key="Tour_Counter">Step {0} of {1}</sys:String>
@@ -1919,7 +1924,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="Tour_Reader_Step1_Text">Conversations: find a conversation by name or area and open it.</sys:String>
     <sys:String x:Key="Tour_Reader_Step2_Text">Canvas: each box is a line. Follow the arrows, or use the arrow keys, to walk a branch.</sys:String>
     <sys:String x:Key="Tour_Reader_Step3_Text">Node Details: the full line, who says it, and where it can lead next.</sys:String>
-    <sys:String x:Key="Tour_Reader_Step4_Text">The mode badge: this shows whether you are reading or editing. Click it, or use View › Reading mode, when you want to change something.</sys:String>
+    <sys:String x:Key="Tour_Reader_Step4_Text">The mode badge: this shows whether you are reading or editing. Click it, or use View › Reading Mode, when you want to change something.</sys:String>
 
     <!-- ── Diff window first-run intro banner ───────────────────────────── -->
     <sys:String x:Key="DiffIntro_Text">This window shows what's different between two versions of your dialogue. Use the list on the left to see changed conversations — tick what you want to keep, then press Bring in. Nothing in your file changes until you press that button.</sys:String>
@@ -2008,8 +2013,8 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="ToolTip_BatchPlayPrimary">Play or stop the selected primary source file.</sys:String>
     <sys:String x:Key="ToolTip_BatchPlayFem">Play or stop the selected female source file.</sys:String>
     <sys:String x:Key="ToolTip_BatchShowOnlyMissing">When checked, hides rows that already have a VO file present in the game folder.</sys:String>
-    <sys:String x:Key="Menu_BatchImportVo">Batch import VO…</sys:String>
-    <sys:String x:Key="Menu_BatchImportVoAll">Batch import VO (all conversations)…</sys:String>
+    <sys:String x:Key="Menu_BatchImportVo">Batch Import VO…</sys:String>
+    <sys:String x:Key="Menu_BatchImportVoAll">Batch Import VO (All Conversations)…</sys:String>
     <sys:String x:Key="ToolTip_Menu_BatchImportVo">Open the batch voice-over import dialog for this conversation.</sys:String>
     <!-- The all-conversations Test-menu item disables (rather than hides), so its
          tooltip must explain the enablement conditions. -->
@@ -2049,7 +2054,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="ToolTip_LinkCannotFire">This link cannot fire under the game state assumed in View ▸ Game State: its conditions, or those on the line it leads to, definitely fail.</sys:String>
     <sys:String x:Key="ToolTip_LinkConditionsReading_Other">This link has {0} conditions, so the choice only applies when they are met. Switch to editing mode to see or change them.</sys:String>
 
-    <sys:String x:Key="Menu_ImportVo">Import voice-over…</sys:String>
+    <sys:String x:Key="Menu_ImportVo">Import Voice-Over…</sys:String>
     <sys:String x:Key="ToolTip_Menu_ImportVo">Import a .wem or .wav voice-over file for the selected node.</sys:String>
     <sys:String x:Key="Menu_ExportModBundle">Export Mod Bundle…</sys:String>
     <sys:String x:Key="ToolTip_Menu_ExportModBundle">Package this project into a single distributable .dialogpack file. Voice-over files (the _vo folder) are bundled when the project has them.</sys:String>
@@ -2062,7 +2067,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="Status_VoImportSuccess">Voice-over imported: {0}</sys:String>
     <!-- {0} = error message -->
     <sys:String x:Key="Status_VoImportFailed">Voice-over import failed: {0}</sys:String>
-    <sys:String x:Key="VoImport_PickerTitle">Pick voice-over file</sys:String>
+    <sys:String x:Key="VoImport_PickerTitle">Pick Voice-Over File</sys:String>
     <sys:String x:Key="VoImport_FileType_All">WEM or WAV</sys:String>
     <sys:String x:Key="VoImport_FileType_Wem">Pre-encoded WEM</sys:String>
     <sys:String x:Key="VoImport_FileType_Wav">WAV (requires Wwise)</sys:String>
@@ -2143,7 +2148,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="RepBalance_Scope_Label">Scope:</sys:String>
     <sys:String x:Key="RepBalance_Scope_Current">Current conversation</sys:String>
     <sys:String x:Key="RepBalance_Scope_All">All conversations</sys:String>
-    <sys:String x:Key="RepBalance_Refresh">Analyze</sys:String>
+    <sys:String x:Key="RepBalance_Refresh">Analyse</sys:String>
     <sys:String x:Key="RepBalance_Cancel">Cancel</sys:String>
     <sys:String x:Key="RepBalance_DispositionsHeader">Dispositions</sys:String>
     <sys:String x:Key="RepBalance_ReputationsHeader">Reputations</sys:String>
@@ -2159,7 +2164,7 @@ Remove it from the recent list?</sys:String>
     <!-- Screen-reader name of a table row (issue 325): value, count, share, and the flag if any. -->
     <sys:String x:Key="RepBalance_RowAutomationName">{0}: count {1}, share {2}</sys:String>
     <sys:String x:Key="RepBalance_RowAutomationNameFlagged">{0}: count {1}, share {2}, {3}</sys:String>
-    <sys:String x:Key="RepBalance_Analyzing">Analyzing…</sys:String>
+    <sys:String x:Key="RepBalance_Analyzing">Analysing…</sys:String>
     <!-- Label-form counts (avoids count-dependent plural noun forms): {0} conversations,
          {1} disposition checks, {2} reputation checks -->
     <sys:String x:Key="RepBalance_Summary">Conversations: {0} · Disposition checks: {1} · Reputation checks: {2}</sys:String>
@@ -2175,7 +2180,7 @@ Remove it from the recent list?</sys:String>
     <!-- Docking shell — titles for the dockable tool/document tabs (Docking Shell Phase 1) -->
     <sys:String x:Key="Dock_Tool_Browser">Conversations</sys:String>
     <sys:String x:Key="Dock_Tool_Details">Node Details</sys:String>
-    <sys:String x:Key="Dock_Tool_ConditionSearch">Condition search</sys:String>
+    <sys:String x:Key="Dock_Tool_ConditionSearch">Condition Search</sys:String>
     <sys:String x:Key="Dock_Tool_GameState">Game State</sys:String>
     <sys:String x:Key="Dock_Doc_Canvas">Canvas</sys:String>
 
@@ -2184,15 +2189,15 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="Menu_View">View</sys:String>
     <sys:String x:Key="Menu_View_Conversations">Conversations</sys:String>
     <sys:String x:Key="Menu_View_Details">Node Details</sys:String>
-    <sys:String x:Key="Menu_View_ConditionSearch">Condition search</sys:String>
+    <sys:String x:Key="Menu_View_ConditionSearch">Condition Search</sys:String>
     <sys:String x:Key="Menu_View_GameState">Game State</sys:String>
-    <sys:String x:Key="Menu_View_ReadingMode">Reading mode</sys:String>
+    <sys:String x:Key="Menu_View_ReadingMode">Reading Mode</sys:String>
     <sys:String x:Key="ToolTip_Menu_View_ReadingMode">Checked while the editor is in Reading mode: a read-only view for reading conversations and following their branches, with every editing tool hidden. Click it to switch to Editing mode, or to switch back to Reading mode. If you have unsaved changes the editor asks what to do with them before switching to Reading mode.</sys:String>
-    <sys:String x:Key="Menu_View_PrivacyMode">Hide private paths</sys:String>
+    <sys:String x:Key="Menu_View_PrivacyMode">Hide Private Paths</sys:String>
     <sys:String x:Key="ToolTip_View_PrivacyMode">Hides your user name and folder locations wherever the editor shows a file path, so screenshots and screen shares don't reveal them. Only the display changes; your files and settings keep their real paths. Stays checked for the whole session if the editor was started with --privacy-mode.</sys:String>
     <sys:String x:Key="Menu_View_ResetLayout">Reset Layout</sys:String>
     <sys:String x:Key="ToolTip_View_ShowTool">Shows and focuses this panel, reopening it first if you closed its tab.</sys:String>
-    <sys:String x:Key="ToolTip_View_ResetLayout">Restores the default panel arrangement — Conversations, Canvas, Node Details, and Condition search back in their original positions and sizes.</sys:String>
+    <sys:String x:Key="ToolTip_View_ResetLayout">Restores the default panel arrangement — Conversations, Canvas, Node Details, and Condition Search back in their original positions and sizes.</sys:String>
 
     <!-- Docking shell menus (issue 8). These override Dock.Avalonia's own ControlStrings.axaml
          (Dock 11.3.12.1): app resources are found before the Dock theme's, so a UI translation
@@ -2204,14 +2209,14 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="DragPreviewControlFloatString">Float</sys:String>
     <sys:String x:Key="DragPreviewControlNoneString">None</sys:String>
     <sys:String x:Key="DocumentTabStripItemFloatString">_Float</sys:String>
-    <sys:String x:Key="DocumentTabStripItemFloatAllString">Float all</sys:String>
+    <sys:String x:Key="DocumentTabStripItemFloatAllString">Float All</sys:String>
     <sys:String x:Key="DocumentTabStripItemCloseString">_Close</sys:String>
-    <sys:String x:Key="DocumentTabStripItemCloseOtherTabsString">Close other tabs</sys:String>
-    <sys:String x:Key="DocumentTabStripItemCloseAllTabsString">Close all tabs</sys:String>
-    <sys:String x:Key="DocumentTabStripItemCloseTabsLeftString">_Close tabs to the left</sys:String>
-    <sys:String x:Key="DocumentTabStripItemCloseTabsRightString">_Close tabs to the right</sys:String>
-    <sys:String x:Key="DocumentTabStripItemCloseTabsAboveString">_Close all tabs above</sys:String>
-    <sys:String x:Key="DocumentTabStripItemCloseTabsBelowString">_Close all tabs below</sys:String>
+    <sys:String x:Key="DocumentTabStripItemCloseOtherTabsString">Close Other Tabs</sys:String>
+    <sys:String x:Key="DocumentTabStripItemCloseAllTabsString">Close All Tabs</sys:String>
+    <sys:String x:Key="DocumentTabStripItemCloseTabsLeftString">_Close Tabs to the Left</sys:String>
+    <sys:String x:Key="DocumentTabStripItemCloseTabsRightString">_Close Tabs to the Right</sys:String>
+    <sys:String x:Key="DocumentTabStripItemCloseTabsAboveString">_Close All Tabs Above</sys:String>
+    <sys:String x:Key="DocumentTabStripItemCloseTabsBelowString">_Close All Tabs Below</sys:String>
     <sys:String x:Key="DocumentTabStripItemNewHorizontalDockString">New Horizontal Document Dock</sys:String>
     <sys:String x:Key="DocumentTabStripItemNewVerticalDockString">New Vertical Document Dock</sys:String>
     <sys:String x:Key="DocumentTabStripItemTabLayoutString">Tab Layout</sys:String>
@@ -2231,7 +2236,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="ToolChromeControlDockAsDocumentString">Dock as Tabbed Document</sys:String>
     <sys:String x:Key="ToolChromeControlCloseString">_Close</sys:String>
     <sys:String x:Key="ToolTabStripItemFloatString">_Float</sys:String>
-    <sys:String x:Key="ToolTabStripItemFloatAllString">Float all</sys:String>
+    <sys:String x:Key="ToolTabStripItemFloatAllString">Float All</sys:String>
     <sys:String x:Key="ToolTabStripItemDockString">_Dock</sys:String>
     <sys:String x:Key="ToolTabStripItemAutoHideString">_Auto Hide</sys:String>
     <sys:String x:Key="ToolTabStripItemDockAsDocumentString">Dock as Tabbed Document</sys:String>
@@ -2258,8 +2263,8 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="EmptyState_BatchReplace_AppliedHint">Press Preview to search again. The game files change only when you test the patch (F5).</sys:String>
     <sys:String x:Key="EmptyState_RepBalance_NoDispositions">No disposition checks or changes found</sys:String>
     <sys:String x:Key="EmptyState_RepBalance_NoReputations">No reputation checks or changes found</sys:String>
-    <sys:String x:Key="EmptyState_RepBalance_Hint">To look further, set Scope to All conversations or Source to On disk + changes, then press Analyze.</sys:String>
-    <sys:String x:Key="EmptyState_RepBalance_Hint_NoProject">To look further, set Scope to All conversations, then press Analyze.</sys:String>
+    <sys:String x:Key="EmptyState_RepBalance_Hint">To look further, set Scope to All conversations or Source to On disk + changes, then press Analyse.</sys:String>
+    <sys:String x:Key="EmptyState_RepBalance_Hint_NoProject">To look further, set Scope to All conversations, then press Analyse.</sys:String>
     <sys:String x:Key="EmptyState_VoAlias_NoConversation">No conversation chosen</sys:String>
     <sys:String x:Key="EmptyState_VoAlias_NoConversationHint">Pick a conversation in the list on the left. Its lines appear here, and you choose the one whose voice-over to use.</sys:String>
     <sys:String x:Key="EmptyState_VoAlias_NoLines">This conversation has no lines</sys:String>
@@ -2289,7 +2294,7 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="ModeChooser_Reading_Bullet2">Read it and follow its branches</sys:String>
     <sys:String x:Key="ModeChooser_Reading_Bullet3">Nothing can be changed, so you can't break your game</sys:String>
     <sys:String x:Key="ModeChooser_Reading_Button">Start reading</sys:String>
-    <sys:String x:Key="ToolTip_ModeChooser_Reading">Start in Reading mode: a read-only view for reading the games' conversations and following their branches. Nothing can be edited or saved, so your game files and projects stay safe. You can switch to Editing mode later from View › Reading mode.</sys:String>
+    <sys:String x:Key="ToolTip_ModeChooser_Reading">Start in Reading mode: a read-only view for reading the games' conversations and following their branches. Nothing can be edited or saved, so your game files and projects stay safe. You can switch to Editing mode later from View › Reading Mode.</sys:String>
     <sys:String x:Key="ModeChooser_Editing_Glyph">✎</sys:String>
     <sys:String x:Key="ModeChooser_Editing_Title">Editing mode</sys:String>
     <sys:String x:Key="ModeChooser_Editing_Body">For fixing lines and making mods: every editing tool, projects and packaging.</sys:String>
@@ -2297,8 +2302,8 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="ModeChooser_Editing_Bullet2">Write new conversations in a project</sys:String>
     <sys:String x:Key="ModeChooser_Editing_Bullet3">Package your changes as a mod</sys:String>
     <sys:String x:Key="ModeChooser_Editing_Button">Start editing</sys:String>
-    <sys:String x:Key="ToolTip_ModeChooser_Editing">Start in Editing mode: the full editor, with every editing tool, projects and mod packaging. You can switch to Reading mode later from View › Reading mode.</sys:String>
-    <sys:String x:Key="ModeChooser_Footer">This window only appears once. Closing it starts Reading mode. You can switch modes later from View › Reading mode.</sys:String>
+    <sys:String x:Key="ToolTip_ModeChooser_Editing">Start in Editing mode: the full editor, with every editing tool, projects and mod packaging. You can switch to Reading mode later from View › Reading Mode.</sys:String>
+    <sys:String x:Key="ModeChooser_Footer">This window only appears once. Closing it starts Reading mode. You can switch modes later from View › Reading Mode.</sys:String>
 
     <!-- Mode badge (issue 234): right end of the main toolbar. Glyph and word are both shown so the mode never relies on colour alone. -->
     <sys:String x:Key="ModeBadge_Reading">Reading</sys:String>
@@ -2313,7 +2318,9 @@ Remove it from the recent list?</sys:String>
     <!-- Game State panel (issue 305): the assumed game state the condition verdicts are worked out under. -->
     <sys:String x:Key="GameState_Explanation">Set what you assume about the game and the editor shows which conditions in this conversation would pass. Anything left unset stays unknown.</sys:String>
     <sys:String x:Key="GameState_ClearAll">Clear all</sys:String>
-    <sys:String x:Key="GameState_Tip_ClearAll">Forgets every value you have set in this panel, so every condition goes back to "can't be told".</sys:String>
+    <sys:String x:Key="GameState_Tip_ClearAll">Forgets every value you have set in this panel, so every condition goes back to "can't be told". Use "Undo clear" to get the values back.</sys:String>
+    <sys:String x:Key="GameState_UndoClear">Undo clear</sys:String>
+    <sys:String x:Key="GameState_Tip_UndoClear">Brings back the values the last "Clear all" removed, in place of any you have set since. Ctrl+Z doesn't do this: it undoes changes to the conversation. Unavailable until you clear some values, and once you open another project.</sys:String>
     <sys:String x:Key="GameState_FillStartOfGame">Fill start-of-game values</sys:String>
     <sys:String x:Key="GameState_Tip_FillStartOfGame">Fills every global variable row that is still empty with the value the game gives that variable when a new game starts. Values you have typed are kept, and variables the game declares no start value for stay empty. To reset everything to the start of the game, use "Clear all" first. Unavailable when no game folder is open or there is nothing left to fill.</sys:String>
     <sys:String x:Key="GameState_Heading_Globals">Global variables</sys:String>
