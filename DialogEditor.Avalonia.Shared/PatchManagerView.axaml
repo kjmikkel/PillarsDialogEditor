@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:DialogEditor.ViewModels;assembly=DialogEditor.ViewModels"
+             xmlns:shared="clr-namespace:DialogEditor.Avalonia.Shared"
              x:Class="DialogEditor.Avalonia.Shared.PatchManagerView"
              Background="{DynamicResource Brush.Surface.Window}"
              x:CompileBindings="False">
@@ -38,44 +39,46 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" Margin="14,12,14,12">
+    <!-- The footer has the outer Auto row and everything else shares the star row, so whatever
+         grows above it (many overlaps, a large text size) can never push Install mods out of the
+         window (UI/UX pass 2026-12-29, F-1). -->
+    <Grid RowDefinitions="*,Auto" Margin="14,12,14,12">
+        <Grid Grid.Row="0" RowDefinitions="Auto,Auto,Auto,*,Auto" ClipToBounds="True">
 
-        <!-- ── Game folder ─────────────────────────────────────────── -->
-        <TextBlock Grid.Row="0" Classes="section-label"
-                   Text="{DynamicResource PatchManager_GameFolder}"/>
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
-            <!-- Privacy mode (issue 270): while on, the editable box (bound TwoWay to the real
-                 GameFolder) is hidden and a read-only twin shows the masked GameFolderDisplay,
-                 so masked text can never be typed or written back into GameFolder. -->
-            <TextBox Grid.Column="0" Classes="path-box"
-                     IsVisible="{Binding !IsPrivacyMode}"
-                     Text="{Binding GameFolder}"
-                     Watermark="{DynamicResource PatchManager_GameFolderWatermark}"
-                     ToolTip.Tip="{DynamicResource ToolTip_BrowseGameFolder}"
-                     AutomationProperties.HelpText="{DynamicResource ToolTip_BrowseGameFolder}"
-                     AutomationProperties.Name="{DynamicResource PatchManager_GameFolder}"/>
-            <TextBox Grid.Column="0" Classes="path-box"
-                     IsVisible="{Binding IsPrivacyMode}"
-                     IsReadOnly="True"
-                     Text="{Binding GameFolderDisplay, Mode=OneWay}"
-                     Watermark="{DynamicResource PatchManager_GameFolderWatermark}"
-                     ToolTip.Tip="{DynamicResource ToolTip_BrowseGameFolder}"
-                     AutomationProperties.HelpText="{DynamicResource ToolTip_BrowseGameFolder}"
-                     AutomationProperties.Name="{DynamicResource PatchManager_GameFolder}"/>
-            <Button Grid.Column="1" Classes="action-btn"
-                    Content="{DynamicResource PatchManager_BrowseGame}"
-                    Command="{Binding BrowseGameFolderCommand}"
-                    Margin="6,0,0,0"
-                    ToolTip.Tip="{DynamicResource ToolTip_BrowseGameFolder}"
-                    AutomationProperties.HelpText="{DynamicResource ToolTip_BrowseGameFolder}"/>
-        </Grid>
+            <!-- ── Game folder ─────────────────────────────────────────── -->
+            <TextBlock Grid.Row="0" Classes="section-label"
+                       Text="{DynamicResource PatchManager_GameFolder}"/>
+            <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                <!-- Privacy mode (issue 270): while on, the editable box (bound TwoWay to the real
+                     GameFolder) is hidden and a read-only twin shows the masked GameFolderDisplay,
+                     so masked text can never be typed or written back into GameFolder. -->
+                <TextBox Grid.Column="0" Classes="path-box"
+                         IsVisible="{Binding !IsPrivacyMode}"
+                         Text="{Binding GameFolder}"
+                         Watermark="{DynamicResource PatchManager_GameFolderWatermark}"
+                         ToolTip.Tip="{DynamicResource ToolTip_BrowseGameFolder}"
+                         AutomationProperties.HelpText="{DynamicResource ToolTip_BrowseGameFolder}"
+                         AutomationProperties.Name="{DynamicResource PatchManager_GameFolder}"/>
+                <TextBox Grid.Column="0" Classes="path-box"
+                         IsVisible="{Binding IsPrivacyMode}"
+                         IsReadOnly="True"
+                         Text="{Binding GameFolderDisplay, Mode=OneWay}"
+                         Watermark="{DynamicResource PatchManager_GameFolderWatermark}"
+                         ToolTip.Tip="{DynamicResource ToolTip_BrowseGameFolder}"
+                         AutomationProperties.HelpText="{DynamicResource ToolTip_BrowseGameFolder}"
+                         AutomationProperties.Name="{DynamicResource PatchManager_GameFolder}"/>
+                <Button Grid.Column="1" Classes="action-btn"
+                        Content="{DynamicResource PatchManager_BrowseGame}"
+                        Command="{Binding BrowseGameFolderCommand}"
+                        Margin="6,0,0,0"
+                        ToolTip.Tip="{DynamicResource ToolTip_BrowseGameFolder}"
+                        AutomationProperties.HelpText="{DynamicResource ToolTip_BrowseGameFolder}"/>
+            </Grid>
 
-        <!-- ── Load Order ──────────────────────────────────────────── -->
-        <Grid Grid.Row="2" RowDefinitions="Auto,*,Auto">
-
+            <!-- ── Load Order ──────────────────────────────────────────── -->
             <!-- The buttons wrap below the heading when they don't fit beside it (GitHub issue 264):
                  at 200% in the 640 px Patcher, a DockPanel ran them into "Load Order". -->
-            <Grid Grid.Row="0" Margin="0,0,0,6" ColumnDefinitions="Auto,*">
+            <Grid Grid.Row="2" Margin="0,0,0,6" ColumnDefinitions="Auto,*">
                 <TextBlock Grid.Column="0" Classes="section-label" Margin="0,0,12,0"
                            VerticalAlignment="Center"
                            Text="{DynamicResource PatchManager_LoadOrder}"/>
@@ -98,128 +101,143 @@
                 </WrapPanel>
             </Grid>
 
-            <!-- Entry list -->
-            <Grid Grid.Row="1">
-                <ScrollViewer Background="{DynamicResource Brush.Surface.Panel}">
-                    <ItemsControl ItemsSource="{Binding Entries}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="vm:PatchEntryViewModel">
-                                <Border Background="{DynamicResource Brush.Surface.Subtle}" CornerRadius="4"
-                                        Margin="4,2,4,2" Padding="10,8"
-                                        AutomationProperties.Name="{Binding ProjectName}"
-                                        AutomationProperties.HelpText="{Binding StatusText}">
-                                    <Grid ColumnDefinitions="*,28,28,28">
-                                        <StackPanel Grid.Column="0" Spacing="2">
-                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <TextBlock Text="{Binding ProjectName}"
-                                                           Foreground="{DynamicResource Brush.Text.Primary}" FontSize="{DynamicResource FontSize.Body}"
-                                                           FontWeight="SemiBold"/>
-                                                <TextBlock Text="⚠"
-                                                           Foreground="{DynamicResource Brush.Severity.Warning}" FontSize="{DynamicResource FontSize.Body}"
-                                                           VerticalAlignment="Center"
-                                                           IsVisible="{Binding HasConflict}"
-                                                           ToolTip.Tip="{DynamicResource PatchManager_EntryConflictDetail}"/>
-                                                <TextBlock Text="⚠"
-                                                           Foreground="{DynamicResource Brush.Severity.Error}" FontSize="{DynamicResource FontSize.Body}"
-                                                           VerticalAlignment="Center"
-                                                           IsVisible="{Binding LoadError,
-                                                                       Converter={StaticResource NullOrEmptyToVis}}"
-                                                           ToolTip.Tip="{Binding LoadError}"/>
-                                            </StackPanel>
-                                            <TextBlock Text="{Binding DisplayPath}"
-                                                       Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"/>
-                                            <!-- GitHub issue 259: the reason, as text. The ⚠ glyphs' tooltips were
-                                                 hover-only, and the two glyphs differed only by colour. -->
-                                            <TextBlock Text="{Binding StatusText}"
-                                                       IsVisible="{Binding HasStatus}"
-                                                       TextWrapping="Wrap"
-                                                       Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Small}"/>
-                                        </StackPanel>
-                                        <Button Grid.Column="1" Content="↑"
-                                                Command="{Binding DataContext.MoveUpCommand,
-                                                          RelativeSource={RelativeSource AncestorType=Window}}"
-                                                CommandParameter="{Binding}"
-                                                Background="Transparent" BorderThickness="0"
-                                                Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Medium}" Padding="4"
-                                                ToolTip.Tip="{DynamicResource ToolTip_MoveEntryUp}"
-                                                AutomationProperties.HelpText="{DynamicResource ToolTip_MoveEntryUp}"
-                                                AutomationProperties.Name="{DynamicResource AutomationName_MovePatchUp}"/>
-                                        <Button Grid.Column="2" Content="↓"
-                                                Command="{Binding DataContext.MoveDownCommand,
-                                                          RelativeSource={RelativeSource AncestorType=Window}}"
-                                                CommandParameter="{Binding}"
-                                                Background="Transparent" BorderThickness="0"
-                                                Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Medium}" Padding="4"
-                                                ToolTip.Tip="{DynamicResource ToolTip_MoveEntryDown}"
-                                                AutomationProperties.HelpText="{DynamicResource ToolTip_MoveEntryDown}"
-                                                AutomationProperties.Name="{DynamicResource AutomationName_MovePatchDown}"/>
-                                        <Button Grid.Column="3" Content="✕"
-                                                Command="{Binding DataContext.RemoveEntryCommand,
-                                                          RelativeSource={RelativeSource AncestorType=Window}}"
-                                                CommandParameter="{Binding}"
-                                                Background="Transparent" BorderThickness="0"
-                                                Foreground="{DynamicResource Brush.Severity.Error}" FontSize="{DynamicResource FontSize.Medium}" Padding="4"
-                                                ToolTip.Tip="{DynamicResource ToolTip_RemoveEntry}"
-                                                AutomationProperties.HelpText="{DynamicResource ToolTip_RemoveEntry}"
-                                                AutomationProperties.Name="{DynamicResource AutomationName_RemovePatch}"/>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
-                <!-- Wraps: the hint is a full sentence in the Player's words (GitHub issue 267). -->
-                <TextBlock Text="{DynamicResource PatchManager_EmptyHint}"
-                           TextWrapping="Wrap" TextAlignment="Center" Margin="12,0"
-                           Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Label}"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           IsVisible="{Binding HasEntries,
-                                       Converter={StaticResource InverseBoolToVis}}"/>
-            </Grid>
+            <!-- The mod list, its order hint and the conflict summary share the height that is left. -->
+            <shared:ListWithSummaryPanel Grid.Row="3">
 
-            <TextBlock Grid.Row="2"
-                       Text="{DynamicResource PatchManager_OrderHint}"
-                       TextWrapping="Wrap" TextAlignment="Center"
-                       Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Caption}"
-                       HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                <!-- Entry list. 72 = one whole mod at 100% text size, and its name and file at 200%. -->
+                <Grid MinHeight="72">
+                    <ScrollViewer Background="{DynamicResource Brush.Surface.Panel}">
+                        <ItemsControl ItemsSource="{Binding Entries}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:PatchEntryViewModel">
+                                    <Border Background="{DynamicResource Brush.Surface.Subtle}" CornerRadius="4"
+                                            Margin="4,2,4,2" Padding="10,8"
+                                            AutomationProperties.Name="{Binding ProjectName}"
+                                            AutomationProperties.HelpText="{Binding StatusText}">
+                                        <Grid ColumnDefinitions="*,28,28,28">
+                                            <StackPanel Grid.Column="0" Spacing="2">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <TextBlock Text="{Binding ProjectName}"
+                                                               Foreground="{DynamicResource Brush.Text.Primary}" FontSize="{DynamicResource FontSize.Body}"
+                                                               FontWeight="SemiBold"/>
+                                                    <TextBlock Text="⚠"
+                                                               Foreground="{DynamicResource Brush.Severity.Warning}" FontSize="{DynamicResource FontSize.Body}"
+                                                               VerticalAlignment="Center"
+                                                               IsVisible="{Binding HasConflict}"
+                                                               ToolTip.Tip="{DynamicResource PatchManager_EntryConflictDetail}"/>
+                                                    <TextBlock Text="⚠"
+                                                               Foreground="{DynamicResource Brush.Severity.Error}" FontSize="{DynamicResource FontSize.Body}"
+                                                               VerticalAlignment="Center"
+                                                               IsVisible="{Binding LoadError,
+                                                                           Converter={StaticResource NullOrEmptyToVis}}"
+                                                               ToolTip.Tip="{Binding LoadError}"/>
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding DisplayPath}"
+                                                           Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"/>
+                                                <!-- GitHub issue 259: the reason, as text. The ⚠ glyphs' tooltips were
+                                                     hover-only, and the two glyphs differed only by colour. -->
+                                                <TextBlock Text="{Binding StatusText}"
+                                                           IsVisible="{Binding HasStatus}"
+                                                           TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Small}"/>
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Content="↑"
+                                                    Command="{Binding DataContext.MoveUpCommand,
+                                                              RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"
+                                                    Background="Transparent" BorderThickness="0"
+                                                    Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Medium}" Padding="4"
+                                                    ToolTip.Tip="{DynamicResource ToolTip_MoveEntryUp}"
+                                                    AutomationProperties.HelpText="{DynamicResource ToolTip_MoveEntryUp}"
+                                                    AutomationProperties.Name="{DynamicResource AutomationName_MovePatchUp}"/>
+                                            <Button Grid.Column="2" Content="↓"
+                                                    Command="{Binding DataContext.MoveDownCommand,
+                                                              RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"
+                                                    Background="Transparent" BorderThickness="0"
+                                                    Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Medium}" Padding="4"
+                                                    ToolTip.Tip="{DynamicResource ToolTip_MoveEntryDown}"
+                                                    AutomationProperties.HelpText="{DynamicResource ToolTip_MoveEntryDown}"
+                                                    AutomationProperties.Name="{DynamicResource AutomationName_MovePatchDown}"/>
+                                            <Button Grid.Column="3" Content="✕"
+                                                    Command="{Binding DataContext.RemoveEntryCommand,
+                                                              RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"
+                                                    Background="Transparent" BorderThickness="0"
+                                                    Foreground="{DynamicResource Brush.Severity.Error}" FontSize="{DynamicResource FontSize.Medium}" Padding="4"
+                                                    ToolTip.Tip="{DynamicResource ToolTip_RemoveEntry}"
+                                                    AutomationProperties.HelpText="{DynamicResource ToolTip_RemoveEntry}"
+                                                    AutomationProperties.Name="{DynamicResource AutomationName_RemovePatch}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <!-- Wraps: the hint is a full sentence in the Player's words (GitHub issue 267). -->
+                    <TextBlock Text="{DynamicResource PatchManager_EmptyHint}"
+                               TextWrapping="Wrap" TextAlignment="Center" Margin="12,0"
+                               Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Label}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               IsVisible="{Binding HasEntries,
+                                           Converter={StaticResource InverseBoolToVis}}"/>
+                </Grid>
+
+                <TextBlock Text="{DynamicResource PatchManager_OrderHint}"
+                           TextWrapping="Wrap" TextAlignment="Center"
+                           Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Caption}"
+                           HorizontalAlignment="Center" Margin="0,4,0,0"/>
+
+                <!-- ── Conflict summary ─────────────────────────────────────
+                     The heading scrolls with the rows: at 200% it is two lines, and fixed above them
+                     it would leave the rows no height. The code-behind scrolls back to it when the
+                     status changes. Focusable so the keyboard can scroll it (the rows are plain text).
+                     The inset is a margin on the content, not Padding on the ScrollViewer, which leaves its
+                     own Padding out of its height and cuts off the last rows. -->
+                <Border Background="{DynamicResource Brush.Surface.Card}" CornerRadius="3"
+                        Margin="0,8,0,0"
+                        IsVisible="{Binding HasConflicts}">
+                    <ScrollViewer x:Name="ConflictScroller" Focusable="True"
+                                  ToolTip.Tip="{DynamicResource ToolTip_PatchConflicts}"
+                                  AutomationProperties.HelpText="{DynamicResource ToolTip_PatchConflicts}"
+                                  AutomationProperties.Name="{DynamicResource AutomationName_PatchConflicts}">
+                        <StackPanel Spacing="4" Margin="10,6">
+                            <TextBlock x:Name="ConflictStatus" Text="{Binding StatusText}" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource Brush.Severity.Warning}" FontSize="{DynamicResource FontSize.Label}" FontWeight="SemiBold"/>
+                            <ItemsControl x:Name="ConflictList" ItemsSource="{Binding Conflicts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <!-- One resource, not a MultiBinding StringFormat: the whole
+                                             line is prose a translator must be able to reorder, and
+                                             the field slot is a localised marker for a delete-vs-
+                                             modify conflict. See PatchConflictRowViewModel. -->
+                                        <TextBlock Text="{Binding Description}" Margin="10,0,0,0" TextWrapping="Wrap"
+                                                   FontSize="{DynamicResource FontSize.Small}" Foreground="{DynamicResource Brush.Text.Muted.Light}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </shared:ListWithSummaryPanel>
+
+            <!-- ── Backup status (issue #76) ─────────────────────────────
+                 Tells the player whether mods are installed in this game folder, i.e. whether
+                 "Remove all mods" has anything to undo. -->
+            <TextBlock Grid.Row="4" Margin="0,8,0,0"
+                       Text="{Binding BackupStatusText}"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource Brush.Text.Muted}"
+                       FontSize="{DynamicResource FontSize.Small}"/>
         </Grid>
 
-        <!-- ── Conflict summary ─────────────────────────────────────── -->
-        <Border Grid.Row="3" Background="{DynamicResource Brush.Surface.Card}" CornerRadius="3" Padding="10,6"
-                Margin="0,8,0,0"
-                IsVisible="{Binding HasConflicts}">
-            <StackPanel Spacing="4">
-                <TextBlock Text="{Binding StatusText}"
-                           Foreground="{DynamicResource Brush.Severity.Warning}" FontSize="{DynamicResource FontSize.Label}" FontWeight="SemiBold"/>
-                <ItemsControl x:Name="ConflictList" ItemsSource="{Binding Conflicts}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <!-- One resource, not a MultiBinding StringFormat: the whole
-                                 line is prose a translator must be able to reorder, and
-                                 the field slot is a localised marker for a delete-vs-
-                                 modify conflict. See PatchConflictRowViewModel. -->
-                            <TextBlock Text="{Binding Description}" Margin="10,0,0,0"
-                                       FontSize="{DynamicResource FontSize.Small}" Foreground="{DynamicResource Brush.Text.Muted.Light}"/>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </StackPanel>
-        </Border>
-
-        <!-- ── Backup status (issue #76) ─────────────────────────────
-             Tells the player whether mods are installed in this game folder, i.e. whether
-             "Remove all mods" has anything to undo. -->
-        <TextBlock Grid.Row="4" Margin="0,8,0,0"
-                   Text="{Binding BackupStatusText}"
-                   TextWrapping="Wrap"
-                   Foreground="{DynamicResource Brush.Text.Muted}"
-                   FontSize="{DynamicResource FontSize.Small}"/>
-
-        <!-- ── Footer ──────────────────────────────────────────────── -->
-        <Grid Grid.Row="5" ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,10,0,0">
+        <!-- ── Footer ────────────────────────────────────────────────
+             The hint has its own row: beside the buttons, 200% text left it a 15 px column, where
+             it wrapped nearly letter by letter and made the footer taller than the window. -->
+        <StackPanel Grid.Row="1" Margin="0,10,0,0" Spacing="4">
             <!-- Wraps rather than trims: a "newer file format" refusal (issues 62, 79) is a
                  full sentence the player has to read to the end. -->
-            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+            <StackPanel>
                 <!-- GitHub issue 248: why Apply is disabled, as the next step to take. -->
                 <TextBlock Text="{Binding ApplyHint}"
                            IsVisible="{Binding HasApplyHint}"
@@ -242,29 +260,31 @@
             </StackPanel>
             <!-- Issue 147: a quiet text link, never a banner or start-up prompt. It explains
                  what to do after a game update (verify the files, then apply again). -->
-            <HyperlinkButton x:Name="GameUpdateHelpLink" Grid.Column="1" Margin="0,0,12,0"
-                             VerticalAlignment="Center"
-                             Content="{DynamicResource PatchManager_GameUpdateHelp_Link}"
-                             Command="{Binding ShowGameUpdateHelpCommand}"
-                             FontSize="{DynamicResource FontSize.Small}"
-                             ToolTip.Tip="{DynamicResource ToolTip_GameUpdateHelp}"
-                             AutomationProperties.HelpText="{DynamicResource ToolTip_GameUpdateHelp}"/>
-            <Button Grid.Column="2" Classes="action-btn" Margin="0,0,8,0"
-                    Content="{DynamicResource PatchManager_RemoveAllMods}"
-                    Command="{Binding RemoveAllModsCommand}"
-                    ToolTip.Tip="{DynamicResource ToolTip_RemoveAllMods}"
-                    AutomationProperties.HelpText="{DynamicResource ToolTip_RemoveAllMods}"/>
-            <Button Grid.Column="3" Classes="primary-btn"
-                    Content="{DynamicResource PatchManager_Apply}"
-                    Command="{Binding ApplyCommand}"
-                    IsVisible="{Binding IsApplying, Converter={StaticResource InverseBoolToVis}}"
-                    ToolTip.Tip="{DynamicResource ToolTip_ApplyPatches}"
-                    AutomationProperties.HelpText="{DynamicResource ToolTip_ApplyPatches}"/>
-            <Button Grid.Column="3" Classes="primary-btn"
-                    Content="{DynamicResource PatchManager_Applying}"
-                    IsEnabled="False"
-                    IsVisible="{Binding IsApplying}"/>
-        </Grid>
+            <WrapPanel HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="4">
+                <HyperlinkButton x:Name="GameUpdateHelpLink"
+                                 VerticalAlignment="Center"
+                                 Content="{DynamicResource PatchManager_GameUpdateHelp_Link}"
+                                 Command="{Binding ShowGameUpdateHelpCommand}"
+                                 FontSize="{DynamicResource FontSize.Small}"
+                                 ToolTip.Tip="{DynamicResource ToolTip_GameUpdateHelp}"
+                                 AutomationProperties.HelpText="{DynamicResource ToolTip_GameUpdateHelp}"/>
+                <Button Classes="action-btn" VerticalAlignment="Center"
+                        Content="{DynamicResource PatchManager_RemoveAllMods}"
+                        Command="{Binding RemoveAllModsCommand}"
+                        ToolTip.Tip="{DynamicResource ToolTip_RemoveAllMods}"
+                        AutomationProperties.HelpText="{DynamicResource ToolTip_RemoveAllMods}"/>
+                <Button Classes="primary-btn"
+                        Content="{DynamicResource PatchManager_Apply}"
+                        Command="{Binding ApplyCommand}"
+                        IsVisible="{Binding IsApplying, Converter={StaticResource InverseBoolToVis}}"
+                        ToolTip.Tip="{DynamicResource ToolTip_ApplyPatches}"
+                        AutomationProperties.HelpText="{DynamicResource ToolTip_ApplyPatches}"/>
+                <Button Classes="primary-btn"
+                        Content="{DynamicResource PatchManager_Applying}"
+                        IsEnabled="False"
+                        IsVisible="{Binding IsApplying}"/>
+            </WrapPanel>
+        </StackPanel>
 
     </Grid>
 </UserControl>
