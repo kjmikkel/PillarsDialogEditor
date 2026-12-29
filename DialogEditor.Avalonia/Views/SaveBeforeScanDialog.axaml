@@ -12,9 +12,8 @@
                Foreground="{DynamicResource Brush.Text.Primary}" FontSize="{DynamicResource FontSize.Body}"
                TextWrapping="Wrap"/>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
-      <Button x:Name="SaveAndScanButton"
+      <Button Classes="primary" x:Name="SaveAndScanButton"
               Content="{DynamicResource SaveBeforeScan_SaveAndScan}"
-              Background="{DynamicResource Brush.Button.Primary.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
               Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
               IsDefault="True"
               ToolTip.Tip="{DynamicResource ToolTip_SaveBeforeScan_SaveAndScan}"

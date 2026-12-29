@@ -14,12 +14,13 @@ public static class PatchManagerDialogs
     {
         // Issue 147: one-button message, so no Cancel; OK also answers Esc.
         vm.ShowGameUpdateHelp = (title, message) => new ConfirmDialog(
-            title, message, Loc.Get("Schema_TooNew_Ok"), details: null, showCancel: false).ShowAsync(owner);
+            title, message, Loc.Get("Schema_TooNew_Ok"), ConfirmKind.Ordinary, details: null, showCancel: false).ShowAsync(owner);
 
         vm.ConfirmRemoveAllMods = () => new ConfirmDialog(
             Loc.Get("PatchManager_RemoveAllConfirm_Title"),
             Loc.Get("PatchManager_RemoveAllConfirm_Message"),
             Loc.Get("PatchManager_RemoveAllMods"),
+            ConfirmKind.LosesData,
             details: null).ShowAsync(owner);
 
         vm.ConfirmAcceptExternalChanges = paths =>
@@ -31,6 +32,7 @@ public static class PatchManagerDialogs
                 Loc.Get("PatchManager_ExternalChanges_Title"),
                 Loc.Get("PatchManager_ExternalChanges_Message"),
                 Loc.Get("PatchManager_ExternalChanges_Confirm"),
+                ConfirmKind.Risky,
                 shown).ShowAsync(owner);
         };
     }

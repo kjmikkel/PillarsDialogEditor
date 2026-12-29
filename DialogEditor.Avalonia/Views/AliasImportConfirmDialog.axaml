@@ -15,11 +15,11 @@
              scaling widened the long option labels. Sizing to content keeps the
              row horizontal and un-clippable at any font scale or translation. -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button Content="{DynamicResource AliasImport_Overwrite}"
+            <Button Classes="destructive" Content="{DynamicResource AliasImport_Overwrite}"
                     Click="Overwrite_Click"
                     ToolTip.Tip="{DynamicResource ToolTip_AliasImport_Overwrite}"
                     AutomationProperties.HelpText="{DynamicResource ToolTip_AliasImport_Overwrite}"/>
-            <Button Content="{DynamicResource AliasImport_ClearAndOwn}"
+            <Button Classes="secondary" Content="{DynamicResource AliasImport_ClearAndOwn}"
                     Click="ClearAndOwn_Click"
                     ToolTip.Tip="{DynamicResource ToolTip_AliasImport_ClearAndOwn}"
                     AutomationProperties.HelpText="{DynamicResource ToolTip_AliasImport_ClearAndOwn}"/>
@@ -27,7 +27,7 @@
                  dialog must never overwrite a recording shared by other nodes. The two
                  consequence-bearing choices above require an explicit click. OK/Cancel-style
                  buttons are self-explanatory per project tooltip rules, so Cancel carries none. -->
-            <Button Content="{DynamicResource AliasImport_Cancel}"
+            <Button Classes="secondary" Content="{DynamicResource AliasImport_Cancel}"
                     Click="Cancel_Click" IsCancel="True" IsDefault="True"/>
         </StackPanel>
     </StackPanel>

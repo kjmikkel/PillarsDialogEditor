@@ -110,7 +110,8 @@
         <!-- Footer -->
         <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal"
                     HorizontalAlignment="Right" Spacing="8" Margin="0,14,0,0">
-            <Button x:Name="ApplyButton"
+            <!-- Safe for Enter: disabled until a side has been chosen for every conflict. -->
+            <Button x:Name="ApplyButton" IsDefault="True"
                     Content="{DynamicResource GitConflictWindow_Apply}"
                     Command="{Binding ApplyCommand}"
                     ToolTip.Tip="{DynamicResource GitConflictWindow_ApplyTooltip}"

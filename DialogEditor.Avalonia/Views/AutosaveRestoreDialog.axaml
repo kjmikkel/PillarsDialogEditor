@@ -33,20 +33,18 @@
          the copies at risk: a save deletes them, autosave ticks rotate them) and the offer comes
          back the next time the project is opened. -->
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
-      <Button x:Name="RestoreButton"
+      <Button Classes="primary" x:Name="RestoreButton"
               Content="{DynamicResource AutosaveRestore_Restore}"
-              Background="{DynamicResource Brush.Button.Primary.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
               Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
               IsDefault="True"
               ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Restore}"
               AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_Restore}"/>
-      <Button x:Name="DiscardButton"
+      <Button Classes="destructive" x:Name="DiscardButton"
               Content="{DynamicResource AutosaveRestore_Discard}"
-              Background="{DynamicResource Brush.Button.Destructive.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
               Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
               ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Discard}"
               AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_Discard}"/>
-      <Button x:Name="LaterButton"
+      <Button Classes="secondary" x:Name="LaterButton"
               Content="{DynamicResource AutosaveRestore_Later}"
               Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
               IsCancel="True"
@@ -64,13 +62,12 @@
                    Foreground="{DynamicResource Brush.Text.Primary}" FontSize="{DynamicResource FontSize.Body}"
                    TextWrapping="Wrap"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
-          <Button x:Name="ConfirmDiscardButton"
+          <Button Classes="destructive" x:Name="ConfirmDiscardButton"
                   Content="{DynamicResource AutosaveRestore_ConfirmDiscardYes}"
-                  Background="{DynamicResource Brush.Button.Destructive.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
                   Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
                   ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_ConfirmDiscardYes}"
                   AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_ConfirmDiscardYes}"/>
-          <Button x:Name="KeepButton"
+          <Button Classes="secondary" x:Name="KeepButton"
                   Content="{DynamicResource AutosaveRestore_Keep}"
                   Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
                   ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Keep}"

@@ -12,9 +12,8 @@
                Foreground="{DynamicResource Brush.Text.Primary}" FontSize="{DynamicResource FontSize.Body}"
                TextWrapping="Wrap"/>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
-      <Button x:Name="RemoveButton"
+      <Button Classes="destructive" x:Name="RemoveButton"
               Content="{DynamicResource RecentMissing_Remove}"
-              Background="{DynamicResource Brush.Button.Destructive.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
               Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
               ToolTip.Tip="{DynamicResource ToolTip_RecentMissing_Remove}"
               AutomationProperties.HelpText="{DynamicResource ToolTip_RecentMissing_Remove}"/>

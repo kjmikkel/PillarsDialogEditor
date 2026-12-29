@@ -40,10 +40,9 @@
         </Border>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button x:Name="ConfirmButton"
-                    Background="{DynamicResource Brush.Button.Primary.Background}"
-                    Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0" Padding="16,6"/>
-            <Button x:Name="CancelButton"
+            <!-- Its colour and the default button follow the ConfirmKind the caller gives. -->
+            <Button x:Name="ConfirmButton" Padding="16,6"/>
+            <Button Classes="secondary" x:Name="CancelButton"
                     Content="{DynamicResource Confirm_Cancel}"
                     IsCancel="True" Padding="16,6"/>
         </StackPanel>

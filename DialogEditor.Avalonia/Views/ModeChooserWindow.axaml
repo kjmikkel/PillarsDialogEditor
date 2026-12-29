@@ -59,11 +59,9 @@
                                        FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
                         </StackPanel>
                         <!-- Reading is the primary button: it is also what closing the window gives. -->
-                        <Button Grid.Row="4" x:Name="ReadingButton"
+                        <Button Classes="primary" Grid.Row="4" x:Name="ReadingButton" IsDefault="True"
                                 Content="{DynamicResource ModeChooser_Reading_Button}"
                                 Command="{Binding ChooseReadingCommand}"
-                                Background="{DynamicResource Brush.Button.Primary.Background}"
-                                Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
                                 Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
                                 HorizontalAlignment="Left"
                                 ToolTip.Tip="{DynamicResource ToolTip_ModeChooser_Reading}"

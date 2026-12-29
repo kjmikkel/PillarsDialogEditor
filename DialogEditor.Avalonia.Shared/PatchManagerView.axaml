@@ -20,10 +20,8 @@
             <Setter Property="Padding"         Value="10,4"/>
             <Setter Property="FontSize"        Value="{DynamicResource FontSize.Label}"/>
         </Style>
+        <!-- Layout only: the colours come from Button.primary (Resources/Buttons.axaml, issue 388). -->
         <Style Selector="Button.primary-btn">
-            <Setter Property="Background"      Value="{DynamicResource Brush.Button.Primary.Background}"/>
-            <Setter Property="Foreground"      Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding"         Value="20,6"/>
             <Setter Property="FontSize"        Value="{DynamicResource FontSize.Body}"/>
             <Setter Property="MinWidth"        Value="120"/>
@@ -273,13 +271,13 @@
                         Command="{Binding RemoveAllModsCommand}"
                         ToolTip.Tip="{DynamicResource ToolTip_RemoveAllMods}"
                         AutomationProperties.HelpText="{DynamicResource ToolTip_RemoveAllMods}"/>
-                <Button Classes="primary-btn"
+                <Button Classes="primary-btn primary"
                         Content="{DynamicResource PatchManager_Apply}"
                         Command="{Binding ApplyCommand}"
                         IsVisible="{Binding IsApplying, Converter={StaticResource InverseBoolToVis}}"
                         ToolTip.Tip="{DynamicResource ToolTip_ApplyPatches}"
                         AutomationProperties.HelpText="{DynamicResource ToolTip_ApplyPatches}"/>
-                <Button Classes="primary-btn"
+                <Button Classes="primary-btn primary"
                         Content="{DynamicResource PatchManager_Applying}"
                         IsEnabled="False"
                         IsVisible="{Binding IsApplying}"/>

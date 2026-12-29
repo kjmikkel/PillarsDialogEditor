@@ -28,10 +28,8 @@
             <Setter Property="FontSize"        Value="{DynamicResource FontSize.Body}"/>
             <Setter Property="MinWidth"        Value="80"/>
         </Style>
+        <!-- Layout only: the colours come from Button.primary (Resources/Buttons.axaml, issue 388). -->
         <Style Selector="Button.primary-btn">
-            <Setter Property="Background"      Value="{DynamicResource Brush.Button.Primary.Background}"/>
-            <Setter Property="Foreground"      Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding"         Value="14,5"/>
             <Setter Property="FontSize"        Value="{DynamicResource FontSize.Body}"/>
             <Setter Property="MinWidth"        Value="80"/>
@@ -125,7 +123,7 @@
                         Command="{Binding PreviewCommand}"
                         ToolTip.Tip="{DynamicResource ToolTip_BatchReplace_Preview}"
                         AutomationProperties.HelpText="{DynamicResource ToolTip_BatchReplace_Preview}"/>
-                <Button Classes="primary-btn"
+                <Button Classes="primary-btn primary"
                         Content="{DynamicResource BatchReplace_Apply}"
                         Command="{Binding ApplyCommand}"
                         ToolTip.Tip="{DynamicResource ToolTip_BatchReplace_Apply}"

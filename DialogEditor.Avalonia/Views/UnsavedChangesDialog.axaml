@@ -15,11 +15,11 @@
                    TextWrapping="Wrap" Margin="0,0,0,20"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button x:Name="SaveButton"
+            <!-- Enter saves; losing the changes always takes a deliberate press. -->
+            <Button Classes="primary" x:Name="SaveButton" IsDefault="True"
                     Content="{DynamicResource UnsavedChanges_Save}"
-                    Background="{DynamicResource Brush.Button.Primary.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
                     Padding="16,6" FontSize="{DynamicResource FontSize.Body}"/>
-            <Button Classes="secondary" x:Name="DiscardButton"
+            <Button Classes="destructive" x:Name="DiscardButton"
                     Content="{DynamicResource UnsavedChanges_Discard}"
                     Padding="16,6" FontSize="{DynamicResource FontSize.Body}"/>
             <Button Classes="secondary" x:Name="CancelButton"

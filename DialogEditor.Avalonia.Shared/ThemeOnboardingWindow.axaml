@@ -146,13 +146,11 @@
 
         <!-- Continue is self-explanatory in context (CLAUDE.md tooltip exception, like
              OK/Cancel on a confirmation dialog) — no ToolTip.Tip needed. -->
-        <Button Grid.Row="1"
+        <Button Grid.Row="1" Classes="primary" IsDefault="True"
                 x:Name="ContinueButton"
                 Content="{DynamicResource ThemeOnboarding_Continue}"
                 HorizontalAlignment="Right"
-                Background="{DynamicResource Brush.Button.Primary.Background}"
-                Foreground="{DynamicResource Brush.Text.OnAccent}"
-                BorderThickness="0" Padding="16,5" Margin="0,12,0,0" IsCancel="True"/>
+                Padding="16,5" Margin="0,12,0,0" IsCancel="True"/>
 
         <shared:FocusHintBar Grid.Row="2" x:Name="HintBar"/>
 

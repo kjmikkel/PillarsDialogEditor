@@ -76,12 +76,14 @@ public partial class MainWindow : Window
             Loc.Get("TestOverPatcher_Title"),
             Loc.Format("TestOverPatcher_Message", count),
             Loc.Get("TestOverPatcher_Continue"),
+            DialogEditor.Avalonia.Shared.ConfirmKind.Risky,
             details: null).ShowAsync(this);
         // Restore (F6) after the test's temp backups were deleted (issue 125).
         vm.ConfirmLeaveTestModeUnrestored = files => new DialogEditor.Avalonia.Shared.ConfirmDialog(
             Loc.Get("RestoreUnrestored_Title"),
             Loc.FormatCount("RestoreUnrestored_Message", files.Count),
             Loc.Get("RestoreUnrestored_Continue"),
+            DialogEditor.Avalonia.Shared.ConfirmKind.Risky,
             details: files).ShowAsync(this);
         vm.ShowExportConversations = exportVm =>
         {
@@ -156,7 +158,7 @@ public partial class MainWindow : Window
         // A file from a newer editor is not a bug, so a plain message rather than the crash report.
         vm.ShowUnsupportedFormat = (title, message) =>
             new DialogEditor.Avalonia.Shared.ConfirmDialog(title, message, Loc.Get("Schema_TooNew_Ok"),
-                details: null, showCancel: false).ShowAsync(this);
+                DialogEditor.Avalonia.Shared.ConfirmKind.Ordinary, details: null, showCancel: false).ShowAsync(this);
         vm.ShowGitConflictResolution = async resolutionVm =>
         {
             var dialog = new GitConflictResolutionWindow(resolutionVm);
