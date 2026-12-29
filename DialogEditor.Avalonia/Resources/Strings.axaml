@@ -142,6 +142,9 @@
     <!-- {0} = the name the user entered -->
     <sys:String x:Key="Status_NewConversationInvalidName">'{0}' contains characters that are not allowed in a file name.</sys:String>
     <!-- Placeholder text inside the filter text box -->
+    <!-- Short, so it still fits beside the buttons at 200 % text (GitHub issue 384). The pane is headed
+         "Conversations"; screen readers get the full Placeholder_FilterConversations. -->
+    <sys:String x:Key="Placeholder_Filter">Filter…</sys:String>
     <sys:String x:Key="Placeholder_FilterConversations">Filter conversations…</sys:String>
 
     <!-- ─── Canvas search ──────────────────────────────────────────────── -->

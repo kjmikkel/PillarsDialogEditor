@@ -62,6 +62,10 @@
     <x:Double x:Key="ColumnWidth.SettingsLabel">140</x:Double>
     <x:Double x:Key="ColumnWidth.BatchVo.FileMin">150</x:Double>
     <x:Double x:Key="ColumnWidth.SeverityBadge">16</x:Double>
+    <!-- Least widths before a row splits in two (GitHub issue 384): the canvas search box, and a
+         Game State name or field. -->
+    <x:Double x:Key="ColumnWidth.CanvasSearch">140</x:Double>
+    <x:Double x:Key="ColumnWidth.GameStateField">104</x:Double>
 
     <!-- Dock.Avalonia's pane buttons (Pane options, Pin, Close) size from these keys and their
          glyphs fill the button (GitHub issue 261). The values are the Dock Fluent theme's own;

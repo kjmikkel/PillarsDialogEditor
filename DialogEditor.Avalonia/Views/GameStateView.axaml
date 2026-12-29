@@ -1,9 +1,9 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:conv="clr-namespace:DialogEditor.Avalonia.Converters"
+             xmlns:ctrl="clr-namespace:DialogEditor.Avalonia.Controls"
              x:Class="DialogEditor.Avalonia.Views.GameStateView"
-             x:CompileBindings="False"
-             MinWidth="260">
+             x:CompileBindings="False">
   <UserControl.Resources>
     <!-- ComboBox items are listed in the enum's declaration order, so SelectedIndex maps 1:1. -->
     <conv:EnumIndexConverter x:Key="EnumIndex"/>
@@ -16,9 +16,9 @@
                    Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Small}"/>
         <!-- Always there, off until there is something to undo, so nothing below jumps when Clear all
              is pressed. Wraps, because the panel can be narrower than the two labels in some languages. -->
-        <WrapPanel Orientation="Horizontal">
+        <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
           <Button Content="{DynamicResource GameState_ClearAll}" Command="{Binding ClearAllCommand}"
-                  Padding="14,6" Margin="0,0,8,0"
+                  Padding="14,6"
                   AutomationProperties.Name="{DynamicResource GameState_ClearAll}"
                   ToolTip.Tip="{DynamicResource GameState_Tip_ClearAll}"
                   AutomationProperties.HelpText="{DynamicResource GameState_Tip_ClearAll}"/>
@@ -30,29 +30,35 @@
                   AutomationProperties.HelpText="{DynamicResource GameState_Tip_UndoClear}"/>
         </WrapPanel>
         <!-- Issue 345: fills unset global rows from the game's declared start values; keeps typed ones. -->
-        <Button Content="{DynamicResource GameState_FillStartOfGame}" Command="{Binding FillStartOfGameCommand}"
+        <Button Command="{Binding FillStartOfGameCommand}"
                 HorizontalAlignment="Left" Padding="14,6"
                 AutomationProperties.Name="{DynamicResource GameState_FillStartOfGame}"
                 ToolTip.Tip="{DynamicResource GameState_Tip_FillStartOfGame}"
                 ToolTip.ShowOnDisabled="True"
-                AutomationProperties.HelpText="{DynamicResource GameState_Tip_FillStartOfGame}"/>
+                AutomationProperties.HelpText="{DynamicResource GameState_Tip_FillStartOfGame}">
+          <TextBlock Text="{DynamicResource GameState_FillStartOfGame}" TextWrapping="Wrap"/>
+        </Button>
 
+        <!-- In every list below (issue 384): names wrap, because the game's often differ only at the
+             end, and the field moves under its name once the two halves get too narrow for the text. -->
         <!-- Global variables: a number each. -->
         <StackPanel x:Name="GlobalsSection" Spacing="4" IsVisible="{Binding HasGlobals}">
-          <TextBlock Text="{DynamicResource GameState_Heading_Globals}" FontWeight="Bold"
+          <TextBlock Text="{DynamicResource GameState_Heading_Globals}" FontWeight="Bold" TextWrapping="Wrap"
                      Foreground="{DynamicResource Brush.Text.Primary}"/>
           <ItemsControl ItemsSource="{Binding Globals}">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
-                <Grid ColumnDefinitions="*,*" Margin="0,2">
-                  <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center"
+                <!-- Issue 384: beside each other while both fit, stacked at large text. The drop-downs below
+                     trim their left padding (Fluent's is 12) so the longest choice fits a default-width pane. -->
+                <ctrl:LabelFieldPanel MinHalfWidth="{DynamicResource ColumnWidth.GameStateField}" Margin="0,2">
+                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center"
                              Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"
-                             TextTrimming="CharacterEllipsis"/>
-                  <TextBox Grid.Column="1" Text="{Binding ValueText}"
+                             TextWrapping="Wrap" Margin="0,0,6,0"/>
+                  <TextBox Text="{Binding ValueText}" VerticalAlignment="Center"
                            ToolTip.Tip="{DynamicResource GameState_Tip_Global}"
                            AutomationProperties.Name="{Binding Name}"
                            AutomationProperties.HelpText="{DynamicResource GameState_Tip_Global}"/>
-                </Grid>
+                </ctrl:LabelFieldPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
@@ -60,21 +66,23 @@
 
         <!-- Companions: in party / not in party (TriState order: Not set, Yes, No). -->
         <StackPanel x:Name="CompanionsSection" Spacing="4" IsVisible="{Binding HasCompanions}">
-          <TextBlock Text="{DynamicResource GameState_Heading_Companions}" FontWeight="Bold"
+          <TextBlock Text="{DynamicResource GameState_Heading_Companions}" FontWeight="Bold" TextWrapping="Wrap"
                      Foreground="{DynamicResource Brush.Text.Primary}"/>
-          <CheckBox Content="{DynamicResource GameState_NoCompanions}"
+          <CheckBox
                     IsChecked="{Binding NoCompanionsInParty}"
                     ToolTip.Tip="{DynamicResource GameState_Tip_NoCompanions}"
                     AutomationProperties.Name="{DynamicResource GameState_NoCompanions}"
-                    AutomationProperties.HelpText="{DynamicResource GameState_Tip_NoCompanions}"/>
+                    AutomationProperties.HelpText="{DynamicResource GameState_Tip_NoCompanions}">
+            <TextBlock Text="{DynamicResource GameState_NoCompanions}" TextWrapping="Wrap"/>
+          </CheckBox>
           <ItemsControl ItemsSource="{Binding Companions}">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
-                <Grid ColumnDefinitions="*,*" Margin="0,2">
-                  <TextBlock Grid.Column="0" Text="{Binding DisplayName}" VerticalAlignment="Center"
+                <ctrl:LabelFieldPanel MinHalfWidth="{DynamicResource ColumnWidth.GameStateField}" Margin="0,2">
+                  <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center"
                              Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"
-                             TextTrimming="CharacterEllipsis"/>
-                  <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                             TextWrapping="Wrap" Margin="0,0,6,0"/>
+                  <ComboBox Padding="8,5,0,7" HorizontalAlignment="Stretch"
                             SelectedIndex="{Binding Choice, Converter={StaticResource EnumIndex}}"
                             ToolTip.Tip="{DynamicResource GameState_Tip_Companion}"
                             AutomationProperties.Name="{Binding DisplayName}"
@@ -83,7 +91,7 @@
                     <ComboBoxItem Content="{DynamicResource GameState_Option_InParty}"/>
                     <ComboBoxItem Content="{DynamicResource GameState_Option_NotInParty}"/>
                   </ComboBox>
-                </Grid>
+                </ctrl:LabelFieldPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
@@ -91,16 +99,16 @@
 
         <!-- Conversation nodes played (TriState order: Not set, Yes, No). -->
         <StackPanel x:Name="PlayedNodesSection" Spacing="4" IsVisible="{Binding HasPlayedNodes}">
-          <TextBlock Text="{DynamicResource GameState_Heading_PlayedNodes}" FontWeight="Bold"
+          <TextBlock Text="{DynamicResource GameState_Heading_PlayedNodes}" FontWeight="Bold" TextWrapping="Wrap"
                      Foreground="{DynamicResource Brush.Text.Primary}"/>
           <ItemsControl ItemsSource="{Binding PlayedNodes}">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
-                <Grid ColumnDefinitions="*,*" Margin="0,2">
-                  <TextBlock Grid.Column="0" Text="{Binding Label}" VerticalAlignment="Center"
+                <ctrl:LabelFieldPanel MinHalfWidth="{DynamicResource ColumnWidth.GameStateField}" Margin="0,2">
+                  <TextBlock Text="{Binding Label}" VerticalAlignment="Center"
                              Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"
-                             TextTrimming="CharacterEllipsis"/>
-                  <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                             TextWrapping="Wrap" Margin="0,0,6,0"/>
+                  <ComboBox Padding="8,5,0,7" HorizontalAlignment="Stretch"
                             SelectedIndex="{Binding Choice, Converter={StaticResource EnumIndex}}"
                             ToolTip.Tip="{DynamicResource GameState_Tip_PlayedNode}"
                             AutomationProperties.Name="{Binding Label}"
@@ -109,7 +117,7 @@
                     <ComboBoxItem Content="{DynamicResource GameState_Option_Played}"/>
                     <ComboBoxItem Content="{DynamicResource GameState_Option_NotPlayed}"/>
                   </ComboBox>
-                </Grid>
+                </ctrl:LabelFieldPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
@@ -117,16 +125,16 @@
 
         <!-- Quests (QuestChoice order: Not set, Not started, Active, Completed, Failed). -->
         <StackPanel x:Name="QuestsSection" Spacing="4" IsVisible="{Binding HasQuests}">
-          <TextBlock Text="{DynamicResource GameState_Heading_Quests}" FontWeight="Bold"
+          <TextBlock Text="{DynamicResource GameState_Heading_Quests}" FontWeight="Bold" TextWrapping="Wrap"
                      Foreground="{DynamicResource Brush.Text.Primary}"/>
           <ItemsControl ItemsSource="{Binding Quests}">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
-                <Grid ColumnDefinitions="*,*" Margin="0,2">
-                  <TextBlock Grid.Column="0" Text="{Binding DisplayName}" VerticalAlignment="Center"
+                <ctrl:LabelFieldPanel MinHalfWidth="{DynamicResource ColumnWidth.GameStateField}" Margin="0,2">
+                  <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center"
                              Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"
-                             TextTrimming="CharacterEllipsis"/>
-                  <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                             TextWrapping="Wrap" Margin="0,0,6,0"/>
+                  <ComboBox Padding="8,5,0,7" HorizontalAlignment="Stretch"
                             SelectedIndex="{Binding Choice, Converter={StaticResource EnumIndex}}"
                             ToolTip.Tip="{DynamicResource GameState_Tip_Quest}"
                             AutomationProperties.Name="{Binding DisplayName}"
@@ -137,7 +145,7 @@
                     <ComboBoxItem Content="{DynamicResource GameState_Option_QuestCompleted}"/>
                     <ComboBoxItem Content="{DynamicResource GameState_Option_QuestFailed}"/>
                   </ComboBox>
-                </Grid>
+                </ctrl:LabelFieldPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
@@ -145,9 +153,9 @@
 
         <!-- In combat (TriState order: Not set, Yes, No). -->
         <StackPanel x:Name="CombatSection" Spacing="4" IsVisible="{Binding TestsCombat}">
-          <TextBlock Text="{DynamicResource GameState_Heading_Combat}" FontWeight="Bold"
+          <TextBlock Text="{DynamicResource GameState_Heading_Combat}" FontWeight="Bold" TextWrapping="Wrap"
                      Foreground="{DynamicResource Brush.Text.Primary}"/>
-          <ComboBox HorizontalAlignment="Stretch"
+          <ComboBox Padding="8,5,0,7" HorizontalAlignment="Stretch"
                     SelectedIndex="{Binding CombatChoice, Converter={StaticResource EnumIndex}}"
                     ToolTip.Tip="{DynamicResource GameState_Tip_Combat}"
                     AutomationProperties.Name="{DynamicResource GameState_Combat_Label}"
