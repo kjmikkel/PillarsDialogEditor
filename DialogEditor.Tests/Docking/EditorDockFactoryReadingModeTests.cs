@@ -9,7 +9,7 @@ using DialogEditor.ViewModels.Services;
 namespace DialogEditor.Tests.Docking;
 
 /// Issue 234: reading mode opens with the Condition search tool closed (it is for editors and the
-/// Curious), but View > Condition search must still bring it back. Only the DEFAULT layout differs.
+/// Curious), but View > Condition Search must still bring it back. Only the DEFAULT layout differs.
 public class EditorDockFactoryReadingModeTests : IDisposable
 {
     private readonly string _path = Path.Combine(Path.GetTempPath(), $"layout-{Guid.NewGuid():N}.json");
@@ -69,7 +69,7 @@ public class EditorDockFactoryReadingModeTests : IDisposable
     }
 
     // The saved-layout route: a tool hidden before exit comes back after a restart (fresh factory,
-    // layout read from disk), the way View > Condition search reaches it through ShowTool.
+    // layout read from disk), the way View > Condition Search reaches it through ShowTool.
     [Fact]
     public void ShowTool_BringsBackAToolThatWasHiddenInASavedLayout()
     {

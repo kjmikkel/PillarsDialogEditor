@@ -27,16 +27,16 @@
                  AutomationProperties.Name="{DynamicResource Localization_LanguageCodeDialog_Prompt}"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button Classes="secondary" x:Name="CancelButton"
-                    Content="{DynamicResource LanguageCode_Cancel}"
-                    IsCancel="True"
-                    Padding="16,5"/>
             <Button x:Name="OkButton"
                     Content="{DynamicResource LanguageCode_OK}"
                     IsDefault="True"
                     Background="{DynamicResource Brush.Button.Primary.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
                     Padding="16,5"
                     Click="OkButton_Click"/>
+            <Button Classes="secondary" x:Name="CancelButton"
+                    Content="{DynamicResource LanguageCode_Cancel}"
+                    IsCancel="True"
+                    Padding="16,5"/>
         </StackPanel>
 
     </StackPanel>

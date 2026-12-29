@@ -34,7 +34,7 @@ public class ThemeApplierTests
     [AvaloniaFact]
     public void Theme_Name_Auto_ResourceResolves()
     {
-        Assert.Equal("System Default", new AvaloniaStringProvider().Get("Theme_Name_Auto"));
+        Assert.Equal("System default", new AvaloniaStringProvider().Get("Theme_Name_Auto"));
     }
 
     [AvaloniaFact]

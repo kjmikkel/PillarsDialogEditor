@@ -391,4 +391,27 @@ public class NodeDetailViewModelPaneTests
         Assert.Empty(prompts);
         Assert.NotNull(importer.LastRequest);
     }
+
+    // ── Reading mode leaves out what only an author needs ────────────────
+
+    [Fact]
+    public void Summaries_InReadingMode_LeaveOutTheHiddenFields()
+    {
+        LoadNode();
+        _vm.TranslatorNote = "keep it short";
+        Assert.Equal("NodeDetail_NotesCount_One", _vm.NotesSummary);
+        var raised = new List<string?>();
+        _vm.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+        _vm.IsReadingMode = true;
+
+        Assert.Equal("Conversation", _vm.DisplaySummary);              // no persistence
+        Assert.Equal("NodeDetail_NoneShort", _vm.NotesSummary);        // a note that isn't shown isn't counted
+        foreach (var name in new[]
+                 {
+                     nameof(NodeDetailViewModel.DisplaySummary), nameof(NodeDetailViewModel.NotesSummary),
+                     nameof(NodeDetailViewModel.IsSpeakerGuidBoxVisible), nameof(NodeDetailViewModel.IsListenerGuidBoxVisible),
+                 })
+            Assert.Contains(name, raised);
+    }
 }

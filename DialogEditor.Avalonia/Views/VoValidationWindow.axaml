@@ -30,16 +30,16 @@
 
         <!-- Button row -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
-            <Button Content="{DynamicResource Button_Cancel}"
-                    Command="{Binding CancelCommand}"
-                    IsVisible="{Binding IsRunning}"
-                    ToolTip.Tip="{DynamicResource Button_Cancel}"
-                    AutomationProperties.HelpText="{DynamicResource Button_Cancel}"/>
             <Button Content="{DynamicResource Button_RunAgain}"
                     Command="{Binding RunAgainCommand}"
                     IsVisible="{Binding IsRunning, Converter={StaticResource InverseBoolToVis}}"
                     ToolTip.Tip="{DynamicResource Button_RunAgain}"
                     AutomationProperties.HelpText="{DynamicResource Button_RunAgain}"/>
+            <Button Content="{DynamicResource Button_Cancel}"
+                    Command="{Binding CancelCommand}"
+                    IsVisible="{Binding IsRunning}"
+                    ToolTip.Tip="{DynamicResource Button_Cancel}"
+                    AutomationProperties.HelpText="{DynamicResource Button_Cancel}"/>
         </StackPanel>
 
         <!-- Results list -->

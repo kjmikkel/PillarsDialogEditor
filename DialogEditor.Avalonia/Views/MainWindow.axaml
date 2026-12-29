@@ -488,13 +488,13 @@
             <shared:EmptyState Message="{DynamicResource EmptyState_Main_NoGame}"
                                Hint="{DynamicResource EmptyState_Main_NoGameHint}"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
-                <Button Content="{DynamicResource Button_OpenFolder}"
+                <Button Content="{DynamicResource Welcome_OpenFolder}"
                         Command="{Binding OpenFolderCommand}"
                         AutomationProperties.AutomationId="Welcome_OpenFolder"
                         ToolTip.Tip="{DynamicResource ToolTip_OpenFolder}"
                         AutomationProperties.HelpText="{DynamicResource ToolTip_OpenFolder}"/>
                 <Button Classes="secondary"
-                        Content="{DynamicResource Menu_StartGuidedTour}"
+                        Content="{DynamicResource Welcome_StartGuidedTour}"
                         Command="{Binding StartGuidedTourCommand}"
                         AutomationProperties.AutomationId="Welcome_StartGuidedTour"
                         ToolTip.Tip="{DynamicResource ToolTip_Menu_StartGuidedTour}"

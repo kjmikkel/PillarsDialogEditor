@@ -24,12 +24,12 @@
                  AutomationProperties.Name="{DynamicResource AutomationName_ConversationName}"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button Classes="secondary" x:Name="CancelButton"
-                    Content="{DynamicResource ConversationName_Cancel}"
-                    Padding="16,6" FontSize="{DynamicResource FontSize.Body}"/>
             <Button x:Name="OkButton"
                     Content="{DynamicResource Dialog_NewConversation_Create}"
                     Background="{DynamicResource Brush.Button.Primary.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
+                    Padding="16,6" FontSize="{DynamicResource FontSize.Body}"/>
+            <Button Classes="secondary" x:Name="CancelButton"
+                    Content="{DynamicResource ConversationName_Cancel}"
                     Padding="16,6" FontSize="{DynamicResource FontSize.Body}"/>
         </StackPanel>
 

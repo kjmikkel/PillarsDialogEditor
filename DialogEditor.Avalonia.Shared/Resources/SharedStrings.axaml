@@ -11,8 +11,11 @@
     <sys:String x:Key="PatchManager_BrowseGame">Browse…</sys:String>
     <sys:String x:Key="PatchManager_LoadOrder">Mods to install</sys:String>
     <sys:String x:Key="PatchManager_SaveLoadOrder">Save mod list…</sys:String>
+    <sys:String x:Key="PatchManager_SaveLoadOrder_PickerTitle">Save Mod List</sys:String>
     <sys:String x:Key="PatchManager_LoadLoadOrder">Open mod list…</sys:String>
+    <sys:String x:Key="PatchManager_LoadLoadOrder_PickerTitle">Open Mod List</sys:String>
     <sys:String x:Key="PatchManager_AddProjects">Add mods…</sys:String>
+    <sys:String x:Key="PatchManager_AddProjects_PickerTitle">Add Mods</sys:String>
     <sys:String x:Key="PatchManager_Apply">Install mods</sys:String>
     <sys:String x:Key="PatchManager_Applying">Installing…</sys:String>
     <!-- Remove all mods / backup status (issue #76) -->
@@ -29,9 +32,9 @@
     <sys:String x:Key="PatchManager_UnreadableStringTables_Other">{0} text files are damaged and were left untouched, so those languages show no new text (first: {1}). Use your storefront's "verify files" to repair them.</sys:String>
     <sys:String x:Key="PatchManager_RemoveAllPartial">Removed mods: {0} files restored; {1} left as is because something else changed them (see the log).</sys:String>
     <sys:String x:Key="PatchManager_RemoveAllError">Remove all mods failed ({0}). If it keeps failing, verify the game files in your storefront (Steam, GOG Galaxy or the Epic Games Launcher).</sys:String>
-    <sys:String x:Key="PatchManager_RemoveAllConfirm_Title">Remove all mods?</sys:String>
+    <sys:String x:Key="PatchManager_RemoveAllConfirm_Title">Remove All Mods?</sys:String>
     <sys:String x:Key="PatchManager_RemoveAllConfirm_Message">Every game file the Patch Manager or dialog-patcher changed is put back to its original, and the files they added are deleted. Your mod list stays as it is, so you can install it again later.</sys:String>
-    <sys:String x:Key="PatchManager_ExternalChanges_Title">Game files changed outside the Patch Manager</sys:String>
+    <sys:String x:Key="PatchManager_ExternalChanges_Title">Game Files Changed Outside the Patch Manager</sys:String>
     <sys:String x:Key="PatchManager_ExternalChanges_Message">These game files were changed by something other than the Patch Manager — usually a game update or "verify files", sometimes another mod tool. Keep them as they are now and install your mods on top of them?</sys:String>
     <sys:String x:Key="PatchManager_ExternalChanges_Confirm">Keep them and install</sys:String>
     <sys:String x:Key="PatchManager_ExternalChanges_More">…and {0} more</sys:String>
@@ -42,7 +45,7 @@
          the Patch Manager's own buttons (PatchManager_Apply, PatchManager_ExternalChanges_Confirm). -->
     <sys:String x:Key="PatchManager_GameUpdateHelp_Link">After a game update…</sys:String>
     <sys:String x:Key="ToolTip_GameUpdateHelp">What to do after the game updates or you verify its files: how to get a clean install and put your conversation mods back.</sys:String>
-    <sys:String x:Key="PatchManager_GameUpdateHelp_Title">After a game update</sys:String>
+    <sys:String x:Key="PatchManager_GameUpdateHelp_Title">After a Game Update</sys:String>
     <sys:String x:Key="PatchManager_GameUpdateHelp_Message">A game update can replace or change the files your conversation mods edit. Afterwards those mods may be partly missing, or sit on top of files they no longer match.&#10;&#10;To put things right:&#10;1. Verify / repair the game files in your storefront (Steam, GOG Galaxy or the Epic Games Launcher). This gives you a clean, current install.&#10;2. Come back here and click Install mods to install your mods again. If you're asked whether to keep the changed files and install on top of them, choose Keep them and install.</sys:String>
     <sys:String x:Key="ToolTip_RemoveAllMods">Undo every mod installed into this game folder: restore each game file the patcher changed to its original version and delete the files it added. Your mod list is kept.</sys:String>
     <!-- Next step while Apply is disabled (GitHub issue 248). -->
@@ -123,12 +126,12 @@
 
     <!-- ─── Theme picker (Layer 2) — shared by editor and standalone PatchManager ── -->
     <sys:String x:Key="Settings_Theme">Theme</sys:String>
-    <sys:String x:Key="Settings_ThemeTooltip">Choose the colour theme for the whole application. The change is applied immediately and remembered for next time. High Contrast and Colourblind improve readability for low vision and colour-vision deficiency.</sys:String>
-    <sys:String x:Key="Theme_Name_Auto">System Default</sys:String>
+    <sys:String x:Key="Settings_ThemeTooltip">Choose the colour theme for the whole application. The change is applied immediately and remembered for next time. High contrast and Colourblind improve readability for low vision and colour-vision deficiency.</sys:String>
+    <sys:String x:Key="Theme_Name_Auto">System default</sys:String>
     <sys:String x:Key="Theme_Name_Dark">Dark</sys:String>
     <sys:String x:Key="Theme_Name_Light">Light</sys:String>
     <sys:String x:Key="Theme_Name_Colourblind">Colourblind</sys:String>
-    <sys:String x:Key="Theme_Name_HighContrast">High Contrast</sys:String>
+    <sys:String x:Key="Theme_Name_HighContrast">High contrast</sys:String>
 
     <!-- ─── Language picker — shared by editor and standalone PatchManager ──────── -->
     <sys:String x:Key="Settings_Language">App language</sys:String>
@@ -162,7 +165,7 @@
     <sys:String x:Key="ThemeOnboarding_Button_Plain">Plain</sys:String>
 
     <!-- ─── File-format version checks (GitHub issues 62, 104) — editor and Patch Manager ── -->
-    <sys:String x:Key="Schema_TooNew_Title">Newer file format</sys:String>
+    <sys:String x:Key="Schema_TooNew_Title">Newer File Format</sys:String>
     <!-- {0} file name, {1} format name, {2} version in the file, {3} highest version this build reads -->
     <sys:String x:Key="Schema_TooNew">'{0}' was saved by a newer version of Pillars Dialog Editor ({1} {2}). This version reads up to {1} {3}. Update to the latest version to open it.</sys:String>
     <!-- as above; {4} conversation name -->

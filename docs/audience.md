@@ -44,7 +44,7 @@ wall or having to relearn the tool.
 
 Each audience gets screens built for them: a separate **Reading mode**
 ([#234](https://github.com/kjmikkel/PillarsDialogEditor/issues/234)), switched with the
-Reading/Editing badge in the toolbar or View > Reading mode.
+Reading/Editing badge in the toolbar or View > Reading Mode.
 
 - **Reading mode** is for the Reader. It is read-only by construction: the editing menus,
   shortcuts and tools are removed or switched off, so nothing a Reader clicks can change

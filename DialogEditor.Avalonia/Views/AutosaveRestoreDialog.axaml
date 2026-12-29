@@ -40,18 +40,18 @@
               IsDefault="True"
               ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Restore}"
               AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_Restore}"/>
-      <Button x:Name="LaterButton"
-              Content="{DynamicResource AutosaveRestore_Later}"
-              Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
-              IsCancel="True"
-              ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Later}"
-              AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_Later}"/>
       <Button x:Name="DiscardButton"
               Content="{DynamicResource AutosaveRestore_Discard}"
               Background="{DynamicResource Brush.Button.Destructive.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
               Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
               ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Discard}"
               AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_Discard}"/>
+      <Button x:Name="LaterButton"
+              Content="{DynamicResource AutosaveRestore_Later}"
+              Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
+              IsCancel="True"
+              ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Later}"
+              AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_Later}"/>
     </StackPanel>
     <!-- Discard deletes every recovery copy for good, so it asks once more, inline rather than
          in a second modal window. Keep takes focus when this appears, so a stray keypress
@@ -64,17 +64,17 @@
                    Foreground="{DynamicResource Brush.Text.Primary}" FontSize="{DynamicResource FontSize.Body}"
                    TextWrapping="Wrap"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
-          <Button x:Name="KeepButton"
-                  Content="{DynamicResource AutosaveRestore_Keep}"
-                  Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
-                  ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Keep}"
-                  AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_Keep}"/>
           <Button x:Name="ConfirmDiscardButton"
                   Content="{DynamicResource AutosaveRestore_ConfirmDiscardYes}"
                   Background="{DynamicResource Brush.Button.Destructive.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
                   Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
                   ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_ConfirmDiscardYes}"
                   AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_ConfirmDiscardYes}"/>
+          <Button x:Name="KeepButton"
+                  Content="{DynamicResource AutosaveRestore_Keep}"
+                  Padding="16,6" FontSize="{DynamicResource FontSize.Body}"
+                  ToolTip.Tip="{DynamicResource ToolTip_AutosaveRestore_Keep}"
+                  AutomationProperties.HelpText="{DynamicResource ToolTip_AutosaveRestore_Keep}"/>
         </StackPanel>
       </StackPanel>
     </Border>

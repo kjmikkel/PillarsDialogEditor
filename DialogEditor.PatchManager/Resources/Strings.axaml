@@ -6,7 +6,7 @@
          The title names the patcher, not the editor: this app ships as its own product
          (issue #77) to players who never downloaded the editor (issue #80). -->
     <sys:String x:Key="PatchManager_WindowTitle">Patch Manager — Pillars Dialog Patcher</sys:String>
-    <sys:String x:Key="Dialog_SelectFolder">Select game root folder</sys:String>
+    <sys:String x:Key="Dialog_SelectFolder">Select Game Root Folder</sys:String>
     <sys:String x:Key="FileType_DialogProject">Dialog Project (*.dialogproject)</sys:String>
     <sys:String x:Key="Status_FolderNotRecognized">Folder not recognised as PoE1 or PoE2 root.</sys:String>
 

@@ -112,10 +112,10 @@ shown in green. The conversation file is **not** written to disk until you press
 |--------|-----|
 | Select a node | Click it on the canvas |
 | Add a node | Double-click the canvas background |
-| Add a connected node | Right-click a node › Add connected node |
+| Add a connected node | Right-click a node › Add Connected Node |
 | Connect two nodes | Drag from a node's output port to another node's input port |
-| Delete a node | Select it, press `Delete`; or right-click › Delete node |
-| Delete a connection | Right-click the connection line › Delete connection |
+| Delete a node | Select it, press `Delete`; or right-click › Delete Node |
+| Delete a connection | Right-click the connection line › Delete Connection |
 | Search nodes | `Ctrl+F`, or type in the search box above the canvas |
 | Find / Replace text | `Ctrl+H` — searches DefaultText and FemaleText across all nodes |
 | Undo / Redo | `Ctrl+Z` / `Ctrl+Y` — all edits are fully undoable within a session |
@@ -128,7 +128,7 @@ Selecting a node opens the detail panel on the right. Fields available for editi
 |-------|-------------|
 | Default / Male text | The dialogue line shown to all players, or the male variant in gendered games |
 | Female text | Optional female-voice override; leave blank to use the default text for both genders |
-| Type | NPC Line or Player Choice |
+| Type | NPC line or Player choice |
 | Speaker category | NPC, Player, Narrator, or Script — controls the node's colour on the canvas and the `xsi:type` / `$type` written to the game file |
 | Speaker / Listener GUID | The characters involved; in PoE2 a name picker is available |
 | Display type | Conversation (full portrait) or Bark (floating text) |
@@ -236,8 +236,8 @@ intentional to prevent inconsistent edits during testing.
 
 **Conflict detection:** If a game file has changed since your patch was created
 (e.g. after a game update), the editor shows a conflict dialog with the affected
-node, field, and the expected vs. actual values. You can choose **Force Apply**
-to apply your patch's target value anyway, or **Cancel Test** to leave game files
+node, field, and the expected vs. actual values. You can choose **Force apply**
+to apply your patch's target value anyway, or **Cancel test** to leave game files
 unchanged.
 
 ---
@@ -429,11 +429,11 @@ fi
 | Setting | Purpose |
 |---------|---------|
 | Backup directory | The folder chosen during first-time setup where the original game files are stored. Used for full disaster recovery via **Test › Restore Backup** (`Ctrl+Shift+B`). Can be changed here if you want to move the backup to a different location. |
-| Default localization format | File format used by **File › Export for Translation…** — `Csv`, `Json`, or `Xliff`. All three formats are always selectable in the save dialog; this setting controls which is offered first. |
+| Default localisation format | File format used by **File › Export for Translation…** — `Csv`, `Json`, or `Xliff`. All three formats are always selectable in the save dialog; this setting controls which is offered first. |
 
 ### Privacy mode
 
-**View › Hide private paths** (in the Patcher: its Settings window) hides your user name and folder locations wherever a file path is shown (status bar, Patch Manager game folder, backup directory, recent-project tooltips, error report), so screenshots and screen shares don't reveal them. Only the display changes; your files and settings keep their real paths. Start either app with `--privacy-mode` to turn it on for that run without saving it.
+**View › Hide Private Paths** (in the Patcher: its Settings window) hides your user name and folder locations wherever a file path is shown (status bar, Patch Manager game folder, backup directory, recent-project tooltips, error report), so screenshots and screen shares don't reveal them. Only the display changes; your files and settings keep their real paths. Start either app with `--privacy-mode` to turn it on for that run without saving it.
 
 Settings are stored in:
 

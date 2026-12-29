@@ -60,7 +60,7 @@ public sealed class EditorDockFactory : Factory
     public override IRootDock CreateLayout() => CreateLayout(EditorMode.Editing);
 
     /// The default layout for a mode. Reading mode (issue 234) starts with Condition search closed:
-    /// it is hidden, not removed, so View > Condition search restores it into the right pane.
+    /// it is hidden, not removed, so View > Condition Search restores it into the right pane.
     /// Only this default differs; BuildDock uses it only when there is no saved layout.
     public IRootDock CreateLayout(EditorMode mode)
     {

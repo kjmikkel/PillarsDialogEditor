@@ -41,8 +41,14 @@ public class RestoreActionNamingTests
     {
         var strings = Strings();
         var name = strings["TestMode_Restore"];
-        foreach (var key in new[] { "TestMode_Message", "Status_FullRestoreTestActive", "Status_TestPatchAlreadyActive" })
+        foreach (var key in new[] { "Status_FullRestoreTestActive", "Status_TestPatchAlreadyActive" })
             Assert.Contains(name, strings[key]);
+
+        // The overlay's message points at the button right under it, which has the same words in
+        // sentence case.
+        var button = strings["TestMode_RestoreButton"];
+        Assert.Equal(name, button, ignoreCase: true);
+        Assert.Contains(button, strings["TestMode_Message"]);
     }
 
     [Fact]

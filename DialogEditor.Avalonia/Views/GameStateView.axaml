@@ -14,11 +14,21 @@
       <StackPanel Spacing="8" Margin="10">
         <TextBlock Text="{DynamicResource GameState_Explanation}" TextWrapping="Wrap"
                    Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Small}"/>
-        <Button Content="{DynamicResource GameState_ClearAll}" Command="{Binding ClearAllCommand}"
-                HorizontalAlignment="Left" Padding="14,6"
-                AutomationProperties.Name="{DynamicResource GameState_ClearAll}"
-                ToolTip.Tip="{DynamicResource GameState_Tip_ClearAll}"
-                AutomationProperties.HelpText="{DynamicResource GameState_Tip_ClearAll}"/>
+        <!-- Always there, off until there is something to undo, so nothing below jumps when Clear all
+             is pressed. Wraps, because the panel can be narrower than the two labels in some languages. -->
+        <WrapPanel Orientation="Horizontal">
+          <Button Content="{DynamicResource GameState_ClearAll}" Command="{Binding ClearAllCommand}"
+                  Padding="14,6" Margin="0,0,8,0"
+                  AutomationProperties.Name="{DynamicResource GameState_ClearAll}"
+                  ToolTip.Tip="{DynamicResource GameState_Tip_ClearAll}"
+                  AutomationProperties.HelpText="{DynamicResource GameState_Tip_ClearAll}"/>
+          <Button Content="{DynamicResource GameState_UndoClear}" Command="{Binding UndoClearCommand}"
+                  Classes="secondary" Padding="14,6"
+                  AutomationProperties.Name="{DynamicResource GameState_UndoClear}"
+                  ToolTip.Tip="{DynamicResource GameState_Tip_UndoClear}"
+                  ToolTip.ShowOnDisabled="True"
+                  AutomationProperties.HelpText="{DynamicResource GameState_Tip_UndoClear}"/>
+        </WrapPanel>
         <!-- Issue 345: fills unset global rows from the game's declared start values; keeps typed ones. -->
         <Button Content="{DynamicResource GameState_FillStartOfGame}" Command="{Binding FillStartOfGameCommand}"
                 HorizontalAlignment="Left" Padding="14,6"

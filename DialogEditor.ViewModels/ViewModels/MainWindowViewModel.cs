@@ -805,7 +805,7 @@ public partial class MainWindowViewModel : ObservableObject
         }
     }
 
-    /// The View ▸ "Hide private paths" toggle. Reads the effective state (so it shows
+    /// The View ▸ "Hide Private Paths" toggle. Reads the effective state (so it shows
     /// checked when --privacy-mode forced it on for this session); writing persists the
     /// choice. Re-raised from the PrivacyMode.Changed subscription in the constructor.
     public bool IsPrivacyModeEnabled
@@ -931,6 +931,7 @@ public partial class MainWindowViewModel : ObservableObject
         _restoringAssumedState = true;
         try { GameStateSnapshot.ApplyTo(saved, GameState.State); }
         finally { _restoringAssumedState = false; }
+        GameState.ForgetCleared();   // values cleared in the previous project must not come back into this one
         ReloadGameState();   // the rows read their values when they are built
     }
 
