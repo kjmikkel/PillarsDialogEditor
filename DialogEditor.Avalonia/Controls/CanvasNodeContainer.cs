@@ -1,7 +1,10 @@
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.VisualTree;
 using Nodify;
 
 namespace DialogEditor.Avalonia.Controls;
@@ -24,6 +27,32 @@ public class CanvasNodeContainer : ItemContainer
     protected override Type StyleKeyOverride => typeof(ItemContainer);
 
     protected override AutomationPeer OnCreateAutomationPeer() => new CanvasNodeAutomationPeer(this);
+
+    private Point _rightPressedAt;
+
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed) _rightPressedAt = e.GetPosition(null);
+    }
+
+    /// <summary>
+    /// Opens the node's menu on right-click (issue 395). Nodify's container captures the pointer on
+    /// press, so the release never reaches the card that holds the menu, and like Nodify's connections
+    /// (<see cref="CanvasConnection"/>) it skips the Avalonia base method that asks for one.
+    /// </summary>
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        base.OnPointerReleased(e);   // selects the node, which the menu's commands act on
+
+        if (e.Handled || e.InitialPressMouseButton != MouseButton.Right) return;
+        // Dragging with the right button pans the canvas; only a click opens the menu.
+        if (Point.Distance(e.GetPosition(null), _rightPressedAt) > NodifyEditor.HandleRightClickAfterPanningThreshold) return;
+
+        // The release stays unhandled: the canvas has to see it too, to stop panning.
+        this.GetVisualDescendants().OfType<Control>().FirstOrDefault(c => c.ContextMenu is not null)
+            ?.RaiseEvent(new ContextRequestedEventArgs(e));
+    }
 }
 
 /// <summary>Selection-capable list-item peer for <see cref="CanvasNodeContainer"/>.</summary>
