@@ -292,7 +292,8 @@ other mods before you release it:
 
 1. **Add mods…** — pick one or more `.dialogpack` or `.dialogproject` files
 2. **Reorder** with ↑ ↓ — entries lower in the list win on any conflict
-3. The **conflict panel** identifies every contested field before you apply
+3. The **overlap summary** says which mods change the same lines, how often and which one
+   wins; **Details** lists the lines
 4. **Install mods** — writes every conversation patch to the selected game folder
 5. **Save mod list… / Open mod list…** — persists the list as a `.patchlist` file;
    double-clicking a `.patchlist` opens the standalone app directly

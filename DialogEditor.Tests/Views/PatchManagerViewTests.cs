@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using DialogEditor.Avalonia.Shared;
 using DialogEditor.Avalonia.Shared.Services;
@@ -47,19 +48,23 @@ public class PatchManagerViewTests
         window.Show();
 
         var list = view.FindControl<ItemsControl>("ConflictList")!;
-        Assert.Equal(vm.Conflicts.Count, list.ItemCount);
+        Assert.Equal(vm.OverlapGroups.Count, list.ItemCount);
 
-        return list.GetVisualDescendants().OfType<TextBlock>().First().Text!;
+        var details = list.GetVisualDescendants().OfType<Expander>().Single();
+        Assert.False(details.IsExpanded);
+        details.IsExpanded = true;
+        Dispatcher.UIThread.RunJobs();
+        return details.GetVisualDescendants().OfType<TextBlock>().Last().Text!;
     }
 
     [AvaloniaFact]
-    public void FieldConflictRow_RendersTheFieldName()
-        => Assert.Equal("conversation 'conv1' \u00b7 node 5 \u00b7 DefaultText \u00b7 between 'mod' and 'mod'",
+    public void FieldConflictRow_RendersInTheDetails()
+        => Assert.Equal("conv1, line 5: the text",
                         FirstRowText(VmWith(Modifies(5, "DefaultText"), Modifies(5, "DefaultText"))));
 
     [AvaloniaFact]
     public void DeleteVsModifyRow_RendersTheLocalisedDeletedMarker()
-        => Assert.Equal("conversation 'conv1' \u00b7 node 7 \u00b7 (deleted) \u00b7 between 'mod' and 'mod'",
+        => Assert.Equal("conv1, line 7: the whole line",
                         FirstRowText(VmWith(Modifies(7, "DefaultText"), Deletes(7))));
 
     // ── "Get the latest patcher" link (GitHub issue 79) ──────────────────

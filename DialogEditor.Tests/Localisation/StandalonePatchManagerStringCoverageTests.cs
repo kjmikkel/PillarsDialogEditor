@@ -20,6 +20,7 @@ public class StandalonePatchManagerStringCoverageTests
         "DialogEditor.ViewModels/ViewModels/PatchManagerViewModel.cs",
         "DialogEditor.ViewModels/ViewModels/PatchEntryViewModel.cs",
         "DialogEditor.ViewModels/ViewModels/PatchConflictRowViewModel.cs",
+        "DialogEditor.ViewModels/ViewModels/PatchOverlapGroupViewModel.cs",
         "DialogEditor.ViewModels/ViewModels/PatchManagerAboutViewModel.cs",
         "DialogEditor.ViewModels/ViewModels/ThemePickerViewModel.cs",
         "DialogEditor.ViewModels/ViewModels/LanguagePickerViewModel.cs",

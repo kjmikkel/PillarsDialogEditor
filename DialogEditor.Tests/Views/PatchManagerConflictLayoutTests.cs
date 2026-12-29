@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
@@ -80,7 +81,39 @@ public class PatchManagerConflictLayoutTests
         s.View.GetVisualDescendants().OfType<ItemsControl>().Single(i => ReferenceEquals(i.ItemsSource, items));
 
     private static ScrollViewer? ConflictScroller(Shown s) =>
-        ListOf(s, s.Vm.Conflicts).FindAncestorOfType<ScrollViewer>();
+        ListOf(s, s.Vm.OverlapGroups).FindAncestorOfType<ScrollViewer>();
+
+    // Collapsed, thirty overlaps between two mods are three short rows (issue 390).
+    private static void OpenDetails(Shown s)
+    {
+        s.View.GetVisualDescendants().OfType<Expander>().Single().IsExpanded = true;
+        Dispatcher.UIThread.RunJobs();
+        s.Window.UpdateLayout();
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ManyConflicts_TheSummaryFitsWithoutScrolling_UntilDetailsIsOpened(bool standalone) =>
+        WithPatchManager(standalone, 1.0, s =>
+        {
+            var scroller = ConflictScroller(s)!;
+            Assert.True(scroller.Extent.Height <= scroller.Viewport.Height,
+                        $"the summary is {scroller.Extent.Height} px in {scroller.Viewport.Height}");
+            OpenDetails(s);
+            Assert.True(scroller.Extent.Height > scroller.Viewport.Height);
+        });
+
+    [AvaloniaFact]
+    public void Details_AreNamedAfterTheirMods_AndExplained() =>
+        WithPatchManager(standalone: true, 1.0, s =>
+        {
+            var details = s.View.GetVisualDescendants().OfType<Expander>().Single();
+            var button  = details.GetVisualDescendants().OfType<ToggleButton>().Single();
+            Assert.Equal(s.Vm.OverlapGroups[0].DetailsName, AutomationProperties.GetName(button));
+            Assert.Equal(Loc.Get("ToolTip_PatchOverlapDetails"), ToolTip.GetTip(details));
+            Assert.Equal(Loc.Get("ToolTip_PatchOverlapDetails"), AutomationProperties.GetHelpText(button));
+        });
 
     [AvaloniaTheory]
     [InlineData(false, 1.0)]
@@ -124,8 +157,14 @@ public class PatchManagerConflictLayoutTests
     [InlineData(false, 4)]
     [InlineData(true, 1)]
     [InlineData(true, 4)]
-    public void FewConflicts_AreAllReadableWithoutScrolling(bool standalone, int conflicts) =>
-        WithPatchManager(standalone, 1.0, AssertLastOverlapIsInView, conflicts);
+    public void FewConflicts_AreAllReadableWithTheDetailsOpen(bool standalone, int conflicts) =>
+        WithPatchManager(standalone, 1.0, s =>
+        {
+            OpenDetails(s);
+            ConflictScroller(s)!.ScrollToEnd();
+            Dispatcher.UIThread.RunJobs();
+            AssertLastOverlapIsInView(s);
+        }, conflicts);
 
     [AvaloniaTheory]
     [InlineData(false, 1.0)]
@@ -135,6 +174,7 @@ public class PatchManagerConflictLayoutTests
     public void ManyConflicts_TheLastOneCanBeScrolledIntoView(bool standalone, double scale) =>
         WithPatchManager(standalone, scale, s =>
         {
+            OpenDetails(s);
             FocusedConflictScroller(s);
             Press(s, PhysicalKey.End);
             AssertLastOverlapIsInView(s);
@@ -142,8 +182,8 @@ public class PatchManagerConflictLayoutTests
 
     private static void AssertLastOverlapIsInView(Shown s)
     {
-        var list = ListOf(s, s.Vm.Conflicts);
-        var last = InWindow(s, list.ContainerFromIndex(s.Vm.Conflicts.Count - 1)!);
+        var list = ListOf(s, s.Vm.OverlapGroups[^1].Rows);
+        var last = InWindow(s, list.ContainerFromIndex(list.ItemCount - 1)!);
         var seen = InWindow(s, ConflictScroller(s)!);
         Assert.True(last.Height > 0 && seen.Top <= last.Top && last.Bottom <= seen.Bottom,
                     $"the last overlap is at {last}, but the list shows {seen}");
@@ -157,6 +197,7 @@ public class PatchManagerConflictLayoutTests
     public void ManyConflicts_OverlapListScrollsFromTheKeyboard(double scale, PhysicalKey down) =>
         WithPatchManager(standalone: true, scale, s =>
         {
+            OpenDetails(s);
             var scroller = FocusedConflictScroller(s);
 
             Press(s, down);
@@ -177,6 +218,7 @@ public class PatchManagerConflictLayoutTests
     public void NewStatus_ScrollsTheSummaryBackToIt() =>
         WithPatchManager(standalone: true, 1.0, s =>
         {
+            OpenDetails(s);
             var scroller = FocusedConflictScroller(s);
             Press(s, PhysicalKey.End);
             Assert.True(scroller.Offset.Y > 0);

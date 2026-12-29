@@ -65,11 +65,13 @@ public partial class PatchManagerViewModel : ObservableObject
 
     public bool HasEntries => Entries.Count > 0;
 
-    /// Conflict rows for the summary list. Rows rather than raw PatchConflicts because
-    /// the list shows text, and only this layer can reach Loc. Observable: the view binds
-    /// to it, and a plain setter left the list empty on screen (issue #80).
+    /// Every overlap between the loaded mods. The indices count loaded entries only.
+    public IReadOnlyList<PatchConflict> Conflicts { get; private set; } = [];
+
+    /// The overlaps as the summary shows them, one group per pair of mods (GitHub issue 390).
+    /// Observable: the view binds to it, and a plain setter left the list empty on screen (issue #80).
     [ObservableProperty]
-    private IReadOnlyList<PatchConflictRowViewModel> _conflicts = [];
+    private IReadOnlyList<PatchOverlapGroupViewModel> _overlapGroups = [];
 
     public PatchManagerViewModel(IFolderPicker folderPicker, IFilePicker filePicker)
     {
@@ -216,22 +218,24 @@ public partial class PatchManagerViewModel : ObservableObject
             .Select(e => (e.ProjectName, e.Project!.Patches as IReadOnlyDictionary<string, ConversationPatch>))
             .ToList();
 
-        Conflicts    = ConflictDetector.Detect(projects)
-                                       .Select(c => new PatchConflictRowViewModel(c,
-                                           loaded[c.FirstPatchIndex].ProjectName,
-                                           loaded[c.SecondPatchIndex].ProjectName))
-                                       .ToList();
-        HasConflicts = Conflicts.Count > 0;
+        Conflicts     = ConflictDetector.Detect(projects);
+        OverlapGroups = PatchOverlapGroupViewModel.From(Conflicts, [.. loaded.Select(e => e.ProjectName)]);
+        HasConflicts  = Conflicts.Count > 0;
 
         var conflictedEntries = Conflicts
-            .SelectMany(c => new[] { loaded[c.Conflict.FirstPatchIndex], loaded[c.Conflict.SecondPatchIndex] })
+            .SelectMany(c => new[] { loaded[c.FirstPatchIndex], loaded[c.SecondPatchIndex] })
             .ToHashSet();
 
         foreach (var entry in Entries)
             entry.HasConflict = conflictedEntries.Contains(entry);
 
+        // Three mods on one line are two overlaps in one place. Moving a mod can't bring back a line
+        // another one removes, so with nothing but removals the advice to move one is left out.
+        var places = Conflicts.DistinctBy(c => c with { FirstPatchIndex = 0, SecondPatchIndex = 0 }).Count();
         StatusText = HasConflicts
-            ? Loc.FormatCount("PatchManager_ConflictsFound", Conflicts.Count)
+            ? Conflicts.All(c => c.IsDeletion)
+                ? Loc.FormatCount("PatchManager_RemovalsFound", places)
+                : Loc.FormatCount("PatchManager_ConflictsFound", places)
             : Entries.Count > 0 ? Loc.Get("PatchManager_NoConflicts") : string.Empty;
     }
 

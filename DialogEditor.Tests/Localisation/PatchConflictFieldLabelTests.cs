@@ -19,14 +19,14 @@ public class PatchConflictRowLabelTests
 {
     private static PatchConflict FieldRow()    => new("conv1", 7, "DefaultText", 0, 1);
     private static PatchConflict DeletionRow() => new("conv1", 7, null, 1, 0);
-    private static PatchConflictRowViewModel Row(PatchConflict c) => new(c, "ModA", "ModB");
+    private static PatchConflictRowViewModel Row(PatchConflict c) => new(c);
 
     [Fact]
-    public void FieldConflict_ShowsTheFieldNameVerbatim()
+    public void FieldConflict_LabelComesFromResources()
     {
         Loc.Configure(new StubStringProvider());
 
-        Assert.Equal("DefaultText", Row(FieldRow()).FieldLabel);
+        Assert.Equal("PatchManager_Field_DefaultText", Row(FieldRow()).FieldLabel);
     }
 
     [Fact]
@@ -83,9 +83,9 @@ public class PatchConflictRowResourceEndToEndTests
     [AvaloniaFact]
     public void DeletedField_RendersFromSharedStrings()
     {
-        var row = new PatchConflictRowViewModel(new PatchConflict("conv1", 7, null, 1, 0), "ModA", "ModB");
+        var row = new PatchConflictRowViewModel(new PatchConflict("conv1", 7, null, 1, 0));
 
-        Assert.Equal("(deleted)", row.FieldLabel);
+        Assert.Equal("the whole line", row.FieldLabel);
     }
 
     [AvaloniaFact]
@@ -93,9 +93,9 @@ public class PatchConflictRowResourceEndToEndTests
     {
         // The view used to compose this line from a hard-coded MultiBinding
         // StringFormat, which the .axaml guard does not scan. It is one resource now.
-        var row = new PatchConflictRowViewModel(new PatchConflict("conv1", 7, "DefaultText", 0, 1), "ModA", "ModB");
+        var row = new PatchConflictRowViewModel(new PatchConflict("conv1", 7, "DefaultText", 0, 1));
 
-        Assert.Equal("conversation 'conv1' · node 7 · DefaultText · between 'ModA' and 'ModB'", row.Description);
+        Assert.Equal("conv1, line 7: the text", row.Description);
     }
 
     [AvaloniaFact]
@@ -104,8 +104,8 @@ public class PatchConflictRowResourceEndToEndTests
         var added = new PatchConflict("conv1", 500, null, 0, 1) { Kind = PatchConflictKind.AddedNode };
         var link  = new PatchConflict("conv1", 5, null, 0, 1) { Kind = PatchConflictKind.Link, LinkToNodeId = 9 };
 
-        Assert.Equal("(added by both)", new PatchConflictRowViewModel(added, "ModA", "ModB").FieldLabel);
-        Assert.Equal("link to node 9",  new PatchConflictRowViewModel(link,  "ModA", "ModB").FieldLabel);
+        Assert.Equal("a new line with the same number in both mods", new PatchConflictRowViewModel(added).FieldLabel);
+        Assert.Equal("how it leads to line 9", new PatchConflictRowViewModel(link).FieldLabel);
     }
 
     [AvaloniaFact]
@@ -113,6 +113,6 @@ public class PatchConflictRowResourceEndToEndTests
     {
         var text = new PatchConflict("conv1", 5, null, 0, 1) { Kind = PatchConflictKind.Text, Language = "fr" };
 
-        Assert.Equal("text (fr)", new PatchConflictRowViewModel(text, "ModA", "ModB").FieldLabel);
+        Assert.Equal("the text (fr)", new PatchConflictRowViewModel(text).FieldLabel);
     }
 }

@@ -33,6 +33,23 @@
             <Setter Property="Padding"         Value="6,3"/>
             <Setter Property="IsReadOnly"      Value="True"/>
         </Style>
+        <!-- The summary shares the window with the mod list, so its Details header is a line of text high,
+             not the theme's 48 px. The button inside is what takes focus, so it carries the name and help. -->
+        <Style Selector="Expander.overlap-details">
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="MinWidth"  Value="0"/>
+            <Setter Property="Padding"   Value="8,4"/>
+            <Setter Property="FontSize"  Value="{DynamicResource FontSize.Small}"/>
+        </Style>
+        <Style Selector="Expander.overlap-details /template/ ToggleButton">
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="Padding"   Value="8,0,0,0"/>
+            <Setter Property="FontSize"  Value="{DynamicResource FontSize.Small}"/>
+            <Setter Property="AutomationProperties.Name"
+                    Value="{Binding $parent[Expander].(AutomationProperties.Name)}"/>
+            <Setter Property="AutomationProperties.HelpText"
+                    Value="{Binding $parent[Expander].(AutomationProperties.HelpText)}"/>
+        </Style>
     </UserControl.Styles>
 
     <!-- The footer has the outer Auto row and everything else shares the star row, so whatever
@@ -187,7 +204,7 @@
                 <!-- ── Conflict summary ─────────────────────────────────────
                      The heading scrolls with the rows: at 200% it is two lines, and fixed above them
                      it would leave the rows no height. The code-behind scrolls back to it when the
-                     status changes. Focusable so the keyboard can scroll it (the rows are plain text).
+                     status changes. Focusable so the keyboard can scroll it (the rows are mostly plain text).
                      The inset is a margin on the content, not Padding on the ScrollViewer, which leaves its
                      own Padding out of its height and cuts off the last rows. -->
                 <Border Background="{DynamicResource Brush.Surface.Card}" CornerRadius="3"
@@ -200,15 +217,38 @@
                         <StackPanel Spacing="4" Margin="10,6">
                             <TextBlock x:Name="ConflictStatus" Text="{Binding StatusText}" TextWrapping="Wrap"
                                        Foreground="{DynamicResource Brush.Severity.Warning}" FontSize="{DynamicResource FontSize.Label}" FontWeight="SemiBold"/>
-                            <ItemsControl x:Name="ConflictList" ItemsSource="{Binding Conflicts}">
+                            <!-- One group per pair of mods: who wins, how often, in which conversations. The
+                                 single lines are closed at first (GitHub issue 390): someone installing mods
+                                 can't judge thirty of them, and they pushed the answer out of view. -->
+                            <ItemsControl x:Name="ConflictList" ItemsSource="{Binding OverlapGroups}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <!-- One resource, not a MultiBinding StringFormat: the whole
-                                             line is prose a translator must be able to reorder, and
-                                             the field slot is a localised marker for a delete-vs-
-                                             modify conflict. See PatchConflictRowViewModel. -->
-                                        <TextBlock Text="{Binding Description}" Margin="10,0,0,0" TextWrapping="Wrap"
-                                                   FontSize="{DynamicResource FontSize.Small}" Foreground="{DynamicResource Brush.Text.Muted.Light}"/>
+                                        <StackPanel Margin="10,0,0,6" Spacing="2">
+                                            <TextBlock Text="{Binding Heading}" TextWrapping="Wrap"
+                                                       FontSize="{DynamicResource FontSize.Label}" Foreground="{DynamicResource Brush.Text.Primary}"/>
+                                            <ItemsControl ItemsSource="{Binding Conversations}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding}" Margin="10,0,0,0" TextWrapping="Wrap"
+                                                                   FontSize="{DynamicResource FontSize.Small}" Foreground="{DynamicResource Brush.Text.Muted.Light}"/>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <Expander Classes="overlap-details" HorizontalAlignment="Stretch"
+                                                      Header="{DynamicResource PatchManager_OverlapDetails}"
+                                                      ToolTip.Tip="{DynamicResource ToolTip_PatchOverlapDetails}"
+                                                      AutomationProperties.Name="{Binding DetailsName}"
+                                                      AutomationProperties.HelpText="{DynamicResource ToolTip_PatchOverlapDetails}">
+                                                <ItemsControl ItemsSource="{Binding Rows}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap"
+                                                                       FontSize="{DynamicResource FontSize.Small}" Foreground="{DynamicResource Brush.Text.Muted.Light}"/>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Expander>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
