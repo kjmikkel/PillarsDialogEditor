@@ -157,11 +157,18 @@ public static class ConflictDetector
             }
         }
 
+        // A line some project removes and none adds again is not in the merged game (PatchApplier removes
+        // first, adds after), so nobody wins it: the projects that change it each clash with the removal.
+        bool IsGone(string convName, int nodeId) =>
+            deletions.GetValueOrDefault(convName)?.ContainsKey(nodeId) == true
+            && additions.GetValueOrDefault(convName)?.ContainsKey(nodeId) != true;
+
         // Field conflicts: any field touched by more than one project
         foreach (var (convName, fields) in fieldTouches)
         {
             foreach (var ((nodeId, fieldName), indices) in fields)
             {
+                if (IsGone(convName, nodeId)) continue;
                 foreach (var (loser, winner) in LosersToLast(indices))
                     conflicts.Add(new PatchConflict(convName, nodeId, fieldName, loser, winner));
             }
@@ -181,6 +188,9 @@ public static class ConflictDetector
                     .Concat(textTouches.GetValueOrDefault(convName)?
                                 .Where(t => t.Key.nodeId == nodeId)
                                 .SelectMany(t => t.Value) ?? [])
+                    .Concat(linkTouches.GetValueOrDefault(convName)?
+                                .Where(l => l.Key.from == nodeId)
+                                .SelectMany(l => l.Value) ?? [])
                     .Distinct()
                     .ToList();
 
@@ -204,13 +214,13 @@ public static class ConflictDetector
                         { Kind = PatchConflictKind.AddedNode });
 
         foreach (var (convName, links) in linkTouches)
-            foreach (var ((from, to), indices) in links)
+            foreach (var ((from, to), indices) in links.Where(l => !IsGone(convName, l.Key.from)))
                 foreach (var (loser, winner) in LosersToLast(indices))
                     conflicts.Add(new PatchConflict(convName, from, null, loser, winner)
                         { Kind = PatchConflictKind.Link, LinkToNodeId = to });
 
         foreach (var (convName, texts) in textTouches)
-            foreach (var ((nodeId, lang), indices) in texts)
+            foreach (var ((nodeId, lang), indices) in texts.Where(t => !IsGone(convName, t.Key.nodeId)))
                 foreach (var (loser, winner) in LosersToLast(indices))
                     conflicts.Add(new PatchConflict(convName, nodeId, null, loser, winner)
                         { Kind = PatchConflictKind.Text, Language = lang });

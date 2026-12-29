@@ -222,12 +222,8 @@ public partial class PatchManagerViewModel : ObservableObject
         OverlapGroups = PatchOverlapGroupViewModel.From(Conflicts, [.. loaded.Select(e => e.ProjectName)]);
         HasConflicts  = Conflicts.Count > 0;
 
-        var conflictedEntries = Conflicts
-            .SelectMany(c => new[] { loaded[c.FirstPatchIndex], loaded[c.SecondPatchIndex] })
-            .ToHashSet();
-
         foreach (var entry in Entries)
-            entry.HasConflict = conflictedEntries.Contains(entry);
+            entry.Overlap = OverlapOf(loaded.IndexOf(entry));
 
         // Three mods on one line are two overlaps in one place. Moving a mod can't bring back a line
         // another one removes, so with nothing but removals the advice to move one is left out.
@@ -237,6 +233,16 @@ public partial class PatchManagerViewModel : ObservableObject
                 ? Loc.FormatCount("PatchManager_RemovalsFound", places)
                 : Loc.FormatCount("PatchManager_ConflictsFound", places)
             : Entries.Count > 0 ? Loc.Get("PatchManager_NoConflicts") : string.Empty;
+    }
+
+    /// For a removal the first index is the mod that removes the line, the second the one that changes it.
+    private PatchEntryOverlap OverlapOf(int loadedIndex)
+    {
+        var mine = Conflicts.Where(c => c.FirstPatchIndex == loadedIndex || c.SecondPatchIndex == loadedIndex).ToList();
+        return mine.Count == 0                                     ? PatchEntryOverlap.None
+             : mine.Any(c => !c.IsDeletion)                        ? PatchEntryOverlap.OrderDecides
+             : mine.Any(c => c.SecondPatchIndex == loadedIndex)    ? PatchEntryOverlap.ChangesRemoved
+                                                                   : PatchEntryOverlap.Removes;
     }
 
     // ── Save / Load load order ────────────────────────────────────────────

@@ -4,6 +4,19 @@ using DialogEditor.ViewModels.Resources;
 
 namespace DialogEditor.ViewModels;
 
+/// How a mod's lines overlap with the other mods in the list, which decides what its row advises.
+public enum PatchEntryOverlap
+{
+    None,
+    /// At least one overlap goes to the mod lower in the list, so moving this one changes something.
+    OrderDecides,
+    /// Its only overlaps are lines it removes and another mod changes. PatchMerger keeps every
+    /// removal, so moving either mod changes nothing.
+    Removes,
+    /// Its only overlaps are removed lines, and at least one of them is a change of its own that is lost.
+    ChangesRemoved,
+}
+
 public partial class PatchEntryViewModel : ObservableObject
 {
     public string         DisplayPath  { get; }
@@ -18,15 +31,22 @@ public partial class PatchEntryViewModel : ObservableObject
     public string?        TempDir      { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StatusText), nameof(HasStatus))]
-    private bool _hasConflict;
+    [NotifyPropertyChangedFor(nameof(StatusText), nameof(HasStatus), nameof(HasConflict))]
+    private PatchEntryOverlap _overlap;
+
+    public bool HasConflict => Overlap != PatchEntryOverlap.None;
 
     /// What is wrong with this entry, as visible text in its row (GitHub issue 259): it used to
     /// be only a hover tooltip on a ⚠ glyph, out of reach of keyboard and screen-reader users.
     public string StatusText =>
         LoadError is not null ? Loc.Format("PatchManager_EntryLoadErrorDetail", LoadError)
-        : HasConflict          ? Loc.Get("PatchManager_EntryConflictDetail")
-        : string.Empty;
+        : Overlap switch
+        {
+            PatchEntryOverlap.OrderDecides   => Loc.Get("PatchManager_EntryConflictDetail"),
+            PatchEntryOverlap.Removes        => Loc.Get("PatchManager_EntryRemovesDetail"),
+            PatchEntryOverlap.ChangesRemoved => Loc.Get("PatchManager_EntryChangesRemovedDetail"),
+            _                                => string.Empty,
+        };
 
     public bool HasStatus => StatusText.Length > 0;
 

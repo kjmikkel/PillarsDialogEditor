@@ -125,6 +125,9 @@
     <sys:String x:Key="PatchManager_Field_Other">another setting ({0})</sys:String>
     <sys:String x:Key="PatchManager_EntryConflict">⚠ changes the same lines as another mod</sys:String>
     <sys:String x:Key="PatchManager_EntryConflictDetail">Changes some of the same lines as another mod — move it lower to win, or higher to let the other mod win</sys:String>
+    <!-- The same, for a mod whose only overlaps are lines one mod removes: moving it changes nothing. -->
+    <sys:String x:Key="PatchManager_EntryRemovesDetail">Removes lines another mod changes. They stay removed in any order.</sys:String>
+    <sys:String x:Key="PatchManager_EntryChangesRemovedDetail">Changes lines another mod removes. They stay removed in any order.</sys:String>
     <sys:String x:Key="PatchManager_EntryLoadError">⚠ could not load</sys:String>
     <!-- Shown under a load-order entry that failed to load (GitHub issue 259). {0} is the reason. -->
     <sys:String x:Key="PatchManager_EntryLoadErrorDetail">Could not load this mod, so it won't be installed: {0}</sys:String>

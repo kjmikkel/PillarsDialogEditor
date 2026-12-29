@@ -40,10 +40,11 @@ public class PatchEntryStatusTextTests
         var raised = new List<string?>();
         entry.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
 
-        entry.HasConflict = true;
+        entry.Overlap = PatchEntryOverlap.OrderDecides;
 
         Assert.Equal("Conflicts.", entry.StatusText);
         Assert.Contains(nameof(PatchEntryViewModel.StatusText), raised);
         Assert.Contains(nameof(PatchEntryViewModel.HasStatus), raised);
+        Assert.Contains(nameof(PatchEntryViewModel.HasConflict), raised);
     }
 }
