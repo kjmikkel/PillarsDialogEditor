@@ -317,16 +317,23 @@
     <!-- Fluent's own keys for controls whose colours come from the Windows accent, which no palette can
          answer for: white on a hovered, switched-on toggle was 2.8:1 in Light, links 2.9:1 in Dark.
          Defined here they win over the theme, as the font-size keys above do. Keys and not styles,
-         because an Expander's header is a ToggleButton too and mustn't turn blue when it opens. -->
-    <SolidColorBrush x:Key="ToggleButtonBackgroundChecked"            Color="{StaticResource Palette.Azure.600}"/>
-    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="{StaticResource Palette.Azure.600}"/>
-    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed"     Color="{StaticResource Palette.Azure.600}"/>
-    <SolidColorBrush x:Key="ToggleButtonForegroundChecked"            Color="{StaticResource Palette.White}"/>
-    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="{StaticResource Palette.White}"/>
-    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed"     Color="{StaticResource Palette.White}"/>
-    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver"       Color="{StaticResource Palette.Azure.600}"/>
-    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminatePointerOver" Color="{StaticResource Palette.Azure.600}"/>
-    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver"       Color="{StaticResource Palette.Azure.600}"/>
+         because an Expander's header is a ToggleButton too and mustn't turn blue when it opens.
+         A switched-on fill is also how the control says it is on, so it has to show against every surface
+         (3:1) as well as carry its mark. That rules out the selection navy in the dark themes: the fill is
+         the light end of the blue with the on-signal ink, which turns round with it in Light. -->
+    <SolidColorBrush x:Key="ToggleButtonBackgroundChecked"                        Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver"             Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed"                 Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="ToggleButtonForegroundChecked"                        Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver"             Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed"                 Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver"        Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminatePointerOver"  Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver"        Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver"       Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminatePointerOver" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphFillPointerOver"                 Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePointerOver"               Color="{StaticResource Palette.Ink.OnSignal}"/>
     <SolidColorBrush x:Key="HyperlinkButtonForeground"                   Color="{StaticResource Palette.Sky.350}"/>
     <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver"        Color="{StaticResource Palette.Sky.350}"/>
     <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed"            Color="{StaticResource Palette.Sky.350}"/>
