@@ -72,6 +72,25 @@ public class MainWindowReadingModeTests : IDisposable
         window.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null);
     }
 
+    // GitHub issue 389: opened without an owner, these appeared wherever the desktop put them.
+    [AvaloniaTheory]
+    [InlineData("about", typeof(AboutWindow))]
+    [InlineData("changelog", typeof(ChangelogWindow))]
+    [InlineData("tags", typeof(TagReferenceWindow))]
+    public void HelpWindows_BelongToTheMainWindow(string which, Type type)
+    {
+        var (window, vm) = ShowInReadingMode();
+        try
+        {
+            (which switch { "about" => vm.AboutCommand, "changelog" => vm.ChangelogCommand, _ => vm.TagReferenceCommand }).Execute(null);
+            Dispatcher.UIThread.RunJobs();
+            var opened = Assert.Single(window.OwnedWindows, w => w.GetType() == type);
+            Assert.Equal(WindowStartupLocation.CenterOwner, opened.WindowStartupLocation);
+            opened.Close();
+        }
+        finally { window.Close(); }
+    }
+
     private static ConversationNode PlainNode() =>
         new(1, false, SpeakerCategory.Npc, "", "", [], [], [], "Conversation", "None");
 

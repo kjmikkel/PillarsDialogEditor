@@ -10,7 +10,11 @@ public partial class LegendWindow : Window
     // uncheck the ? toggle button.
     public Action? OnHidden { get; set; }
 
-    public LegendWindow() => InitializeComponent();
+    public LegendWindow()
+    {
+        InitializeComponent();
+        CloseButton.Click += (_, _) => Close();   // hides it, see OnClosing
+    }
 
     protected override void OnClosing(WindowClosingEventArgs e)
     {

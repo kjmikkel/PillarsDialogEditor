@@ -93,9 +93,15 @@ public partial class MainWindow : Window
         };
         vm.ShowChangelog = changelogVm =>
         {
-            var window = new ChangelogWindow(changelogVm);
-            window.Show();
-            window.Activate();
+            // At start-up this window isn't on screen yet, and an owner has to be.
+            if (IsVisible) Open(); else Opened += OpenOnce;
+            void OpenOnce(object? sender, EventArgs e) { Opened -= OpenOnce; Open(); }
+            void Open()
+            {
+                var window = new ChangelogWindow(changelogVm);
+                window.Show(this);
+                window.Activate();
+            }
         };
         // Validate Text Tags dirty guard: three-way consent when the project has
         // unsaved changes (the scan reads saved state only).
@@ -137,13 +143,13 @@ public partial class MainWindow : Window
             }
             _tagReferenceWindow = new TagReferenceWindow(tagVm);
             _tagReferenceWindow.Closed += (_, _) => _tagReferenceWindow = null;
-            _tagReferenceWindow.Show();
+            _tagReferenceWindow.Show(this);
             _tagReferenceWindow.Activate();
         };
         vm.ShowAbout = aboutVm =>
         {
             var window = new AboutWindow(aboutVm);
-            window.Show();
+            window.Show(this);
             window.Activate();
         };
         vm.ShowImportWarnings = async warnings =>

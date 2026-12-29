@@ -183,8 +183,8 @@
                         <ctrl:AccessibleMenuItem Header="{DynamicResource Menu_RepDispositionBalance}"
                                   AutomationProperties.AutomationId="MenuEdit_RepDispositionBalance"
                                   Command="{Binding ShowRepDispositionBalanceWindowCommand}"
-                                  ToolTip.Tip="{DynamicResource RepBalance_Tip_Refresh}"
-                                  AutomationProperties.HelpText="{DynamicResource RepBalance_Tip_Refresh}"/>
+                                  ToolTip.Tip="{DynamicResource ToolTip_Menu_RepDispositionBalance}"
+                                  AutomationProperties.HelpText="{DynamicResource ToolTip_Menu_RepDispositionBalance}"/>
                         <ctrl:AccessibleMenuItem Header="{DynamicResource Menu_CompareVersions}"
                                   AutomationProperties.AutomationId="MenuEdit_CompareVersions" IsVisible="{Binding IsEditingMode}"
                                   Click="CompareVersions_Click"
@@ -215,23 +215,23 @@
                         <ctrl:AccessibleMenuItem Header="{DynamicResource Menu_View_Conversations}"
                                   AutomationProperties.AutomationId="MenuView_Conversations"
                                   Click="ShowBrowserTool_Click"
-                                  ToolTip.Tip="{DynamicResource ToolTip_View_ShowTool}"
-                                  AutomationProperties.HelpText="{DynamicResource ToolTip_View_ShowTool}"/>
+                                  ToolTip.Tip="{DynamicResource ToolTip_View_Conversations}"
+                                  AutomationProperties.HelpText="{DynamicResource ToolTip_View_Conversations}"/>
                         <ctrl:AccessibleMenuItem Header="{DynamicResource Menu_View_Details}"
                                   AutomationProperties.AutomationId="MenuView_Details"
                                   Click="ShowDetailsTool_Click"
-                                  ToolTip.Tip="{DynamicResource ToolTip_View_ShowTool}"
-                                  AutomationProperties.HelpText="{DynamicResource ToolTip_View_ShowTool}"/>
+                                  ToolTip.Tip="{DynamicResource ToolTip_View_Details}"
+                                  AutomationProperties.HelpText="{DynamicResource ToolTip_View_Details}"/>
                         <ctrl:AccessibleMenuItem Header="{DynamicResource Menu_View_ConditionSearch}"
                                   AutomationProperties.AutomationId="MenuView_ConditionSearch"
                                   Click="ShowConditionSearchTool_Click"
-                                  ToolTip.Tip="{DynamicResource ToolTip_View_ShowTool}"
-                                  AutomationProperties.HelpText="{DynamicResource ToolTip_View_ShowTool}"/>
+                                  ToolTip.Tip="{DynamicResource ToolTip_View_ConditionSearch}"
+                                  AutomationProperties.HelpText="{DynamicResource ToolTip_View_ConditionSearch}"/>
                         <ctrl:AccessibleMenuItem Header="{DynamicResource Menu_View_GameState}"
                                   AutomationProperties.AutomationId="MenuView_GameState"
                                   Click="ShowGameStateTool_Click"
-                                  ToolTip.Tip="{DynamicResource ToolTip_View_ShowTool}"
-                                  AutomationProperties.HelpText="{DynamicResource ToolTip_View_ShowTool}"/>
+                                  ToolTip.Tip="{DynamicResource ToolTip_View_GameState}"
+                                  AutomationProperties.HelpText="{DynamicResource ToolTip_View_GameState}"/>
                         <Separator/>
                         <ctrl:AccessibleMenuItem Header="{DynamicResource Menu_View_PrivacyMode}"
                                   AutomationProperties.AutomationId="MenuView_PrivacyMode"
@@ -488,7 +488,7 @@
             <shared:EmptyState Message="{DynamicResource EmptyState_Main_NoGame}"
                                Hint="{DynamicResource EmptyState_Main_NoGameHint}"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
-                <Button Content="{DynamicResource Welcome_OpenFolder}"
+                <Button Classes="secondary" Content="{DynamicResource Welcome_OpenFolder}"
                         Command="{Binding OpenFolderCommand}"
                         AutomationProperties.AutomationId="Welcome_OpenFolder"
                         ToolTip.Tip="{DynamicResource ToolTip_OpenFolder}"

@@ -18,6 +18,7 @@ public partial class RepDispositionBalanceWindow : Window
     {
         InitializeComponent();
         HintBar.AttachTo(this);
+        CloseButton.Click += (_, _) => Close();
     }
 
     public RepDispositionBalanceWindow(RepDispositionBalanceViewModel vm) : this()

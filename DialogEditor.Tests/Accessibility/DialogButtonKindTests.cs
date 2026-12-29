@@ -45,8 +45,6 @@ public class DialogButtonKindTests
         bool Painted(string? value) => value is not null && fills.Any(value.Contains);
 
         var offenders = UiMarkup.Views()
-            // Its sample buttons show a theme that is not the running one, so they can't use the app's styles.
-            .Where(v => v.File != "ThemeOnboardingWindow.axaml")
             .SelectMany(v => v.Doc.Descendants().Where(e =>
                     e.Name.LocalName == "Button" && Painted((string?)e.Attribute("Background"))
                     || e.Name.LocalName == "Setter" && (string?)e.Attribute("Property") == "Background" && Painted((string?)e.Attribute("Value")))

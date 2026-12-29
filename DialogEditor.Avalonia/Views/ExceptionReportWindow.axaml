@@ -87,12 +87,12 @@
 
             <!-- Buttons -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                <Button x:Name="CopyButton"
+                <Button Classes="secondary" x:Name="CopyButton"
                         Content="{DynamicResource ExceptionReport_Copy}"
                         ToolTip.Tip="{DynamicResource ToolTip_ExceptionReport_Copy}"
                         AutomationProperties.HelpText="{DynamicResource ToolTip_ExceptionReport_Copy}"
                         Click="Copy_Click"/>
-                <Button Content="{DynamicResource ExceptionReport_Close}"
+                <Button Classes="secondary" Content="{DynamicResource ExceptionReport_Close}"
                         Click="Close_Click" IsCancel="True"/>
             </StackPanel>
 

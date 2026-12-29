@@ -13,10 +13,8 @@
             <Setter Property="FontWeight"  Value="Bold"/>
             <Setter Property="Margin"      Value="0,0,0,4"/>
         </Style>
+        <!-- Layout only: the colours come from Button.secondary (Resources/Buttons.axaml, issue 179). -->
         <Style Selector="Button.action-btn">
-            <Setter Property="Background"      Value="{DynamicResource Brush.Toolbar.Button.Background}"/>
-            <Setter Property="Foreground"      Value="{DynamicResource Brush.Text.Secondary}"/>
-            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding"         Value="10,4"/>
             <Setter Property="FontSize"        Value="{DynamicResource FontSize.Label}"/>
         </Style>
@@ -65,7 +63,7 @@
                          ToolTip.Tip="{DynamicResource ToolTip_BrowseGameFolder}"
                          AutomationProperties.HelpText="{DynamicResource ToolTip_BrowseGameFolder}"
                          AutomationProperties.Name="{DynamicResource PatchManager_GameFolder}"/>
-                <Button Grid.Column="1" Classes="action-btn"
+                <Button Grid.Column="1" Classes="action-btn secondary"
                         Content="{DynamicResource PatchManager_BrowseGame}"
                         Command="{Binding BrowseGameFolderCommand}"
                         Margin="6,0,0,0"
@@ -81,17 +79,17 @@
                            VerticalAlignment="Center"
                            Text="{DynamicResource PatchManager_LoadOrder}"/>
                 <WrapPanel Grid.Column="1" HorizontalAlignment="Right" ItemSpacing="4" LineSpacing="4">
-                    <Button Classes="action-btn"
+                    <Button Classes="action-btn secondary"
                             Content="{DynamicResource PatchManager_SaveLoadOrder}"
                             Command="{Binding SaveLoadOrderCommand}"
                             ToolTip.Tip="{DynamicResource ToolTip_SaveLoadOrder}"
                             AutomationProperties.HelpText="{DynamicResource ToolTip_SaveLoadOrder}"/>
-                    <Button Classes="action-btn"
+                    <Button Classes="action-btn secondary"
                             Content="{DynamicResource PatchManager_LoadLoadOrder}"
                             Command="{Binding LoadLoadOrderCommand}"
                             ToolTip.Tip="{DynamicResource ToolTip_LoadLoadOrder}"
                             AutomationProperties.HelpText="{DynamicResource ToolTip_LoadLoadOrder}"/>
-                    <Button Classes="action-btn"
+                    <Button Classes="action-btn secondary"
                             Content="{DynamicResource PatchManager_AddProjects}"
                             Command="{Binding AddEntriesCommand}"
                             ToolTip.Tip="{DynamicResource ToolTip_AddProjects}"
@@ -248,7 +246,7 @@
                                        Converter={StaticResource InverseBoolToVis}}"/>
                 <!-- Standalone only: the view model raises ShowGetLatestPatcher just for a
                      "needs a newer patcher" refusal and clears it on the next status. -->
-                <Button x:Name="GetLatestPatcherButton" Classes="action-btn" Margin="0,4,0,0"
+                <Button x:Name="GetLatestPatcherButton" Classes="action-btn secondary" Margin="0,4,0,0"
                         HorizontalAlignment="Left"
                         Content="{DynamicResource PatchManager_GetLatestPatcher}"
                         Command="{Binding OpenPatcherReleasesCommand}"
@@ -266,7 +264,7 @@
                                  FontSize="{DynamicResource FontSize.Small}"
                                  ToolTip.Tip="{DynamicResource ToolTip_GameUpdateHelp}"
                                  AutomationProperties.HelpText="{DynamicResource ToolTip_GameUpdateHelp}"/>
-                <Button Classes="action-btn" VerticalAlignment="Center"
+                <Button Classes="action-btn secondary" VerticalAlignment="Center"
                         Content="{DynamicResource PatchManager_RemoveAllMods}"
                         Command="{Binding RemoveAllModsCommand}"
                         ToolTip.Tip="{DynamicResource ToolTip_RemoveAllMods}"

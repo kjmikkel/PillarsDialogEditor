@@ -24,7 +24,7 @@
                            Margin="0,0,10,0"/>
 
                 <!-- Back button — disabled at step 0 via BackCommand.CanExecute -->
-                <Button Grid.Column="1"
+                <Button Classes="secondary" Grid.Column="1"
                         Content="{DynamicResource Tour_Back}"
                         Command="{Binding BackCommand}"
                         ToolTip.Tip="{DynamicResource ToolTip_Tour_Back}"
@@ -41,7 +41,7 @@
                            Margin="0,0,10,0"/>
 
                 <!-- Next / Finish button — label and tooltip switch on IsLastStep -->
-                <Button Grid.Column="3"
+                <Button Classes="secondary" Grid.Column="3"
                         Content="{Binding NextButtonLabel}"
                         Command="{Binding NextCommand}"
                         ToolTip.Tip="{Binding NextButtonTooltip}"

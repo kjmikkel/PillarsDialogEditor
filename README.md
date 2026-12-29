@@ -237,7 +237,7 @@ intentional to prevent inconsistent edits during testing.
 **Conflict detection:** If a game file has changed since your patch was created
 (e.g. after a game update), the editor shows a conflict dialog with the affected
 node, field, and the expected vs. actual values. You can choose **Force apply**
-to apply your patch's target value anyway, or **Cancel test** to leave game files
+to apply your patch's target value anyway, or **Cancel** to leave game files
 unchanged.
 
 ---

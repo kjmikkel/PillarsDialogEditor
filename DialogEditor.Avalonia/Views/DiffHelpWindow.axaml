@@ -6,7 +6,9 @@
         Icon="avares://DialogEditor.Avalonia/Assets/app.ico"
         Width="380" Height="560" MinHeight="300" CanResize="True"
         ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
         shared:EscapeCloses.IsEnabled="True">
+    <Grid RowDefinitions="*,Auto">
     <ScrollViewer>
         <StackPanel Margin="14,12,14,16" Spacing="6">
             <TextBlock Text="{DynamicResource DiffHelp_ColourKeyHeader}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}" FontWeight="Bold"/>
@@ -25,4 +27,8 @@
             <TextBlock Text="{DynamicResource DiffHelp_LinksBody}" Foreground="{DynamicResource Brush.Text.Tertiary}" FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
         </StackPanel>
     </ScrollViewer>
+    <Button Classes="secondary" Grid.Row="1" x:Name="CloseButton"
+            Content="{DynamicResource Button_Close}"
+            HorizontalAlignment="Right" Padding="16,5" Margin="14,8,14,12"/>
+    </Grid>
 </Window>

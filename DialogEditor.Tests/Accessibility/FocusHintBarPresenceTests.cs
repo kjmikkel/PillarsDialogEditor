@@ -108,4 +108,19 @@ public class FocusHintBarPresenceTests
     [Theory]
     [MemberData(nameof(WindowFilesItem15))]
     public void Item15WindowHasFocusHintBar(string fileName) => AssertHasFocusHintBar(fileName);
+
+    /// A bar nobody attached looks fine in the markup and never shows a hint (Validate Text, found in issue 389).
+    [Fact]
+    public void EveryHintBar_IsAttachedToItsWindow()
+    {
+        var root = Helpers.UiMarkup.SolutionRoot();
+        var offenders = new[] { "DialogEditor.Avalonia", "DialogEditor.Avalonia.Shared", "DialogEditor.PatchManager" }
+            .SelectMany(p => Directory.EnumerateFiles(Path.Combine(root, p), "*.axaml", SearchOption.AllDirectories))
+            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")
+                        && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
+            .Where(f => File.ReadAllText(f).Contains("FocusHintBar ") && File.ReadAllText(f).Contains("x:Name=\"HintBar\"")
+                        && !File.ReadAllText(f + ".cs").Contains("HintBar.AttachTo("))
+            .Select(Path.GetFileName).ToList();
+        Assert.Empty(offenders);
+    }
 }

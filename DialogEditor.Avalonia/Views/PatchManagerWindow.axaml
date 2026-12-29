@@ -10,5 +10,11 @@
         Background="{DynamicResource Brush.Surface.Window}"
         x:CompileBindings="False"
         shared:EscapeCloses.IsEnabled="True">
-    <shared:PatchManagerView/>
+    <!-- The Close button is the window's, not the shared view's: in the Patcher that view is the main window. -->
+    <Grid RowDefinitions="*,Auto">
+        <shared:PatchManagerView/>
+        <Button Classes="secondary" Grid.Row="1" x:Name="CloseButton"
+                Content="{DynamicResource Button_Close}"
+                HorizontalAlignment="Right" Padding="16,5" Margin="12,0,12,12"/>
+    </Grid>
 </Window>

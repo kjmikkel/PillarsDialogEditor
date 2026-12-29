@@ -12,6 +12,13 @@
         shared:EscapeCloses.IsEnabled="True">
 
     <Window.Styles>
+        <!-- The same headings as the Patcher's settings (issue 389). -->
+        <Style Selector="TextBlock.sectionHeader">
+            <Setter Property="Foreground"  Value="{DynamicResource Brush.Text.Secondary}"/>
+            <Setter Property="FontSize"    Value="{DynamicResource FontSize.Small}"/>
+            <Setter Property="FontWeight"  Value="SemiBold"/>
+            <Setter Property="Margin"      Value="0,0,0,4"/>
+        </Style>
         <Style Selector="TextBlock.label">
             <Setter Property="Foreground"       Value="{DynamicResource Brush.Text.Muted.Light}"/>
             <Setter Property="FontSize"         Value="{DynamicResource FontSize.Label}"/>
@@ -45,118 +52,141 @@
              gives the body only what is left. With SizeToContent="Height" the * row behaves
              like Auto until the clamp applies. -->
         <ScrollViewer Grid.Row="0">
-            <StackPanel Spacing="12">
+            <StackPanel Spacing="16">
 
-                <!-- Backup directory -->
-                <!-- A Grid, not a DockPanel (GitHub issue 264): a DockPanel's filling child must come
-                     last, which put Browse… ahead of its field in the tab order. -->
-                <Grid ColumnDefinitions="Auto,*,Auto" ToolTip.Tip="{DynamicResource Settings_BackupDirectoryTooltip}">
-                    <TextBlock Grid.Column="0" Classes="label" Text="{DynamicResource Settings_BackupDirectory}"/>
-                    <!-- Wraps (GitHub issue 250): a long backup path was cut off, so a Modder
-                         couldn't confirm where backups go. -->
-                    <TextBox Grid.Column="1" Classes="path"
-                             Text="{Binding BackupDirectoryDisplay, Mode=OneWay}"
-                             TextWrapping="Wrap"
-                             Watermark="{DynamicResource Settings_PathNotSet}"
-                             ToolTip.Tip="{DynamicResource Settings_BackupDirectoryTooltip}"
-                             AutomationProperties.HelpText="{DynamicResource Settings_BackupDirectoryTooltip}"
-                             AutomationProperties.Name="{DynamicResource Settings_BackupDirectory}"/>
-                    <Button Grid.Column="2" Classes="browse secondary" VerticalAlignment="Top"
-                            Content="{DynamicResource Settings_Browse}"
-                            Command="{Binding BrowseBackupDirectoryCommand}"
-                            ToolTip.Tip="{DynamicResource Settings_BackupDirectoryTooltip}"
-                            AutomationProperties.HelpText="{DynamicResource Settings_BackupDirectoryTooltip}"/>
-                </Grid>
+                <!-- Files -->
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sectionHeader" Text="{DynamicResource Settings_FilesSection}"/>
+                    <!-- Backup directory -->
+                    <!-- A Grid, not a DockPanel (GitHub issue 264): a DockPanel's filling child must come
+                         last, which put Browse… ahead of its field in the tab order. -->
+                    <Grid ColumnDefinitions="Auto,*,Auto" ToolTip.Tip="{DynamicResource Settings_BackupDirectoryTooltip}">
+                        <TextBlock Grid.Column="0" Classes="label" Text="{DynamicResource Settings_BackupDirectory}"/>
+                        <!-- Wraps (GitHub issue 250): a long backup path was cut off, so a Modder
+                             couldn't confirm where backups go. -->
+                        <TextBox Grid.Column="1" Classes="path"
+                                 Text="{Binding BackupDirectoryDisplay, Mode=OneWay}"
+                                 TextWrapping="Wrap"
+                                 Watermark="{DynamicResource Settings_PathNotSet}"
+                                 ToolTip.Tip="{DynamicResource Settings_BackupDirectoryTooltip}"
+                                 AutomationProperties.HelpText="{DynamicResource Settings_BackupDirectoryTooltip}"
+                                 AutomationProperties.Name="{DynamicResource Settings_BackupDirectory}"/>
+                        <Button Grid.Column="2" Classes="browse secondary" VerticalAlignment="Top"
+                                Content="{DynamicResource Settings_Browse}"
+                                Command="{Binding BrowseBackupDirectoryCommand}"
+                                ToolTip.Tip="{DynamicResource Settings_BackupDirectoryTooltip}"
+                                AutomationProperties.HelpText="{DynamicResource Settings_BackupDirectoryTooltip}"/>
+                    </Grid>
 
-                <!-- Default localization format -->
-                <DockPanel ToolTip.Tip="{DynamicResource Settings_LocalizationFormatTooltip}">
-                    <TextBlock Classes="label" Text="{DynamicResource Settings_LocalizationFormat}"/>
-                    <ComboBox x:Name="LocalizationFormatComboBox"
-                              ItemsSource="{Binding LocalizationFormatOptions}"
-                              SelectedItem="{Binding LocalizationFormat, Mode=TwoWay}"
-                              MinWidth="120"
-                              ToolTip.Tip="{DynamicResource Settings_LocalizationFormatTooltip}"
-                              AutomationProperties.HelpText="{DynamicResource Settings_LocalizationFormatTooltip}"
-                              AutomationProperties.Name="{DynamicResource Settings_LocalizationFormat}"/>
-                </DockPanel>
+                    <!-- Default localization format -->
+                    <DockPanel ToolTip.Tip="{DynamicResource Settings_LocalizationFormatTooltip}">
+                        <TextBlock Classes="label" Text="{DynamicResource Settings_LocalizationFormat}"/>
+                        <ComboBox x:Name="LocalizationFormatComboBox"
+                                  ItemsSource="{Binding LocalizationFormatOptions}"
+                                  SelectedItem="{Binding LocalizationFormat, Mode=TwoWay}"
+                                  MinWidth="120"
+                                  ToolTip.Tip="{DynamicResource Settings_LocalizationFormatTooltip}"
+                                  AutomationProperties.HelpText="{DynamicResource Settings_LocalizationFormatTooltip}"
+                                  AutomationProperties.Name="{DynamicResource Settings_LocalizationFormat}"/>
+                    </DockPanel>
+                </StackPanel>
 
-                <!-- Font scale (Gaps item 6 part B) -->
-                <DockPanel ToolTip.Tip="{DynamicResource Settings_FontScaleTooltip}">
-                    <TextBlock Classes="label" Text="{DynamicResource Settings_FontScale}"/>
-                    <ComboBox ItemsSource="{Binding FontScaleOptions}"
-                              SelectedItem="{Binding SelectedFontScale, Mode=TwoWay}"
-                              MinWidth="120"
-                              ToolTip.Tip="{DynamicResource Settings_FontScaleTooltip}"
-                              AutomationProperties.HelpText="{DynamicResource Settings_FontScaleTooltip}"
-                              AutomationProperties.Name="{DynamicResource Settings_FontScale}">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Converter={StaticResource DoubleToPercent}}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                </DockPanel>
+                <!-- Appearance -->
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sectionHeader" Text="{DynamicResource Settings_AppearanceSection}"/>
+                    <!-- Theme picker (own DataContext set in code-behind; shared with PatchManager) -->
+                    <shared:ThemePickerView x:Name="ThemePicker"/>
+                </StackPanel>
 
-                <!-- Autosave (issue #11). Both apply immediately: the interval reschedules
-                     the running timer via IAutosaveScheduler, and the generation count only
-                     affects what the next tick writes. -->
-                <DockPanel ToolTip.Tip="{DynamicResource Settings_AutosaveIntervalTooltip}">
-                    <TextBlock Classes="label" Text="{DynamicResource Settings_AutosaveInterval}"/>
-                    <ComboBox x:Name="AutosaveIntervalComboBox"
-                              ItemsSource="{Binding AutosaveIntervalOptions}"
-                              SelectedItem="{Binding SelectedAutosaveInterval, Mode=TwoWay}"
-                              MinWidth="120"
-                              ToolTip.Tip="{DynamicResource Settings_AutosaveIntervalTooltip}"
-                              AutomationProperties.HelpText="{DynamicResource Settings_AutosaveIntervalTooltip}"
-                              AutomationProperties.Name="{DynamicResource Settings_AutosaveInterval}">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Converter={StaticResource AutosaveInterval}}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                </DockPanel>
+                <!-- Text size -->
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sectionHeader" Text="{DynamicResource Settings_FontScale}"/>
+                    <!-- Font scale (Gaps item 6 part B) -->
+                    <DockPanel ToolTip.Tip="{DynamicResource Settings_FontScaleTooltip}">
+                        <ComboBox HorizontalAlignment="Left" ItemsSource="{Binding FontScaleOptions}"
+                                  SelectedItem="{Binding SelectedFontScale, Mode=TwoWay}"
+                                  MinWidth="120"
+                                  ToolTip.Tip="{DynamicResource Settings_FontScaleTooltip}"
+                                  AutomationProperties.HelpText="{DynamicResource Settings_FontScaleTooltip}"
+                                  AutomationProperties.Name="{DynamicResource Settings_FontScale}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource DoubleToPercent}}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </DockPanel>
 
-                <DockPanel ToolTip.Tip="{DynamicResource Settings_AutosaveGenerationsTooltip}">
-                    <TextBlock Classes="label" Text="{DynamicResource Settings_AutosaveGenerations}"/>
-                    <ComboBox x:Name="AutosaveGenerationsComboBox"
-                              ItemsSource="{Binding AutosaveGenerationOptions}"
-                              SelectedItem="{Binding SelectedAutosaveGenerations, Mode=TwoWay}"
-                              MinWidth="120"
-                              ToolTip.Tip="{DynamicResource Settings_AutosaveGenerationsTooltip}"
-                              AutomationProperties.HelpText="{DynamicResource Settings_AutosaveGenerationsTooltip}"
-                              AutomationProperties.Name="{DynamicResource Settings_AutosaveGenerations}">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Converter={StaticResource AutosaveGenerations}}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                </DockPanel>
+                    <!-- Font scale live preview: independent of the static FontSize.* tokens,
+                         so it reflects the *selected* (not-yet-applied) scale immediately. -->
+                    <Border BorderBrush="{DynamicResource Brush.Border.Default}" BorderThickness="1" CornerRadius="3"
+                            Padding="8" Background="{DynamicResource Brush.Surface.Inset}">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{DynamicResource Settings_FontScalePreviewBody}"
+                                       FontSize="{Binding PreviewBodyFontSize}"
+                                       Foreground="{DynamicResource Brush.Text.Primary}"/>
+                            <TextBlock Text="{DynamicResource Settings_FontScalePreviewSubtitle}"
+                                       FontSize="{Binding PreviewSubtitleFontSize}"
+                                       Foreground="{DynamicResource Brush.Text.Primary}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Settings_FontScalePreviewTitle}"
+                                       FontSize="{Binding PreviewTitleFontSize}"
+                                       Foreground="{DynamicResource Brush.Text.Primary}" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
 
-                <!-- Font scale live preview: independent of the static FontSize.* tokens,
-                     so it reflects the *selected* (not-yet-applied) scale immediately. -->
-                <Border BorderBrush="{DynamicResource Brush.Border.Default}" BorderThickness="1" CornerRadius="3"
-                        Padding="8" Background="{DynamicResource Brush.Surface.Inset}">
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{DynamicResource Settings_FontScalePreviewBody}"
-                                   FontSize="{Binding PreviewBodyFontSize}"
-                                   Foreground="{DynamicResource Brush.Text.Primary}"/>
-                        <TextBlock Text="{DynamicResource Settings_FontScalePreviewSubtitle}"
-                                   FontSize="{Binding PreviewSubtitleFontSize}"
-                                   Foreground="{DynamicResource Brush.Text.Primary}" FontWeight="SemiBold"/>
-                        <TextBlock Text="{DynamicResource Settings_FontScalePreviewTitle}"
-                                   FontSize="{Binding PreviewTitleFontSize}"
-                                   Foreground="{DynamicResource Brush.Text.Primary}" FontWeight="Bold"/>
-                    </StackPanel>
-                </Border>
+                <!-- Language -->
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sectionHeader" Text="{DynamicResource Settings_LanguageSection}"/>
+                    <!-- Language picker (own DataContext set in code-behind; shared with PatchManager) -->
+                    <shared:LanguagePickerView x:Name="LanguagePicker"/>
+                </StackPanel>
+
+                <!-- Autosave -->
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sectionHeader" Text="{DynamicResource Settings_AutosaveSection}"/>
+                    <!-- Autosave (issue #11). Both apply immediately: the interval reschedules
+                         the running timer via IAutosaveScheduler, and the generation count only
+                         affects what the next tick writes. -->
+                    <DockPanel ToolTip.Tip="{DynamicResource Settings_AutosaveIntervalTooltip}">
+                        <TextBlock Classes="label" Text="{DynamicResource Settings_AutosaveInterval}"/>
+                        <ComboBox x:Name="AutosaveIntervalComboBox"
+                                  ItemsSource="{Binding AutosaveIntervalOptions}"
+                                  SelectedItem="{Binding SelectedAutosaveInterval, Mode=TwoWay}"
+                                  MinWidth="120"
+                                  ToolTip.Tip="{DynamicResource Settings_AutosaveIntervalTooltip}"
+                                  AutomationProperties.HelpText="{DynamicResource Settings_AutosaveIntervalTooltip}"
+                                  AutomationProperties.Name="{DynamicResource Settings_AutosaveInterval}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource AutosaveInterval}}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </DockPanel>
+
+                    <DockPanel ToolTip.Tip="{DynamicResource Settings_AutosaveGenerationsTooltip}">
+                        <TextBlock Classes="label" Text="{DynamicResource Settings_AutosaveGenerations}"/>
+                        <ComboBox x:Name="AutosaveGenerationsComboBox"
+                                  ItemsSource="{Binding AutosaveGenerationOptions}"
+                                  SelectedItem="{Binding SelectedAutosaveGenerations, Mode=TwoWay}"
+                                  MinWidth="120"
+                                  ToolTip.Tip="{DynamicResource Settings_AutosaveGenerationsTooltip}"
+                                  AutomationProperties.HelpText="{DynamicResource Settings_AutosaveGenerationsTooltip}"
+                                  AutomationProperties.Name="{DynamicResource Settings_AutosaveGenerations}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource AutosaveGenerations}}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </DockPanel>
+                </StackPanel>
 
                 <!-- Spelling: user-supplied Hunspell dictionaries (layer 1 of the
                      three-layer spell checker; spec 2026-07-11) -->
                 <StackPanel Spacing="6">
-                    <TextBlock Text="{DynamicResource Settings_SpellingHeader}"
-                               Foreground="{DynamicResource Brush.Text.Primary}"
-                               FontWeight="Bold"/>
+                    <TextBlock Classes="sectionHeader" Text="{DynamicResource Settings_SpellingHeader}"/>
                     <TextBlock Text="{DynamicResource Settings_SpellingInstructions}"
                                Foreground="{DynamicResource Brush.Text.Muted}"
                                FontSize="{DynamicResource FontSize.Small}"
@@ -175,13 +205,6 @@
                                Foreground="{DynamicResource Brush.Text.Tertiary}"
                                FontSize="{DynamicResource FontSize.Small}"/>
                 </StackPanel>
-
-                <!-- Language picker (own DataContext set in code-behind; shared with PatchManager) -->
-                <shared:LanguagePickerView x:Name="LanguagePicker"/>
-
-                <!-- Theme picker (own DataContext set in code-behind; shared with PatchManager) -->
-                <shared:ThemePickerView x:Name="ThemePicker"/>
-
             </StackPanel>
         </ScrollViewer>
 

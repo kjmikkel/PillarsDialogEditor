@@ -158,18 +158,18 @@ public class NodeDetailViewReadingModeTests
 
     private static List<Button> VoButtons(NodeDetailView view) =>
         view.GetLogicalDescendants().OfType<Button>()
-            .Where(b => new[] { "NodeDetail_AliasChange", "NodeDetail_AliasClear", "NodeDetail_ReuseVoButton" }
-                            .Select(R).Contains(b.Content) || Equals(b.Content, "🎤"))
+            .Where(b => new[] { "NodeDetail_AliasChange", "NodeDetail_AliasClear", "NodeDetail_ReuseVoButton", "NodeDetail_ImportVoButton" }
+                            .Select(R).Contains(b.Content))
             .ToList();
 
     // The alias controls exist only for an aliased node and Reuse only for an unaliased one, so each
     // state is checked against the controls it should offer when editing.
     [AvaloniaTheory]
-    [InlineData("alias", new[] { "NodeDetail_AliasChange", "NodeDetail_AliasClear", "🎤" })]
-    [InlineData("", new[] { "NodeDetail_ReuseVoButton", "🎤" })]
+    [InlineData("alias", new[] { "NodeDetail_AliasChange", "NodeDetail_AliasClear", "NodeDetail_ImportVoButton" })]
+    [InlineData("", new[] { "NodeDetail_ReuseVoButton", "NodeDetail_ImportVoButton" })]
     public void VoAliasReuseAndImport_AreHidden_InReadingMode_AndBackInEditing(string alias, string[] offered)
     {
-        var shown = offered.Select(k => k == "🎤" ? (object)k : R(k)).ToList();
+        var shown = offered.Select(k => (object?)R(k)).ToList();
 
         var reading = VoButtons(Show(reading: true, externalVo: alias, voStatus: true));
         Assert.Equal(4, reading.Count);   // the controls stay in the tree, hidden

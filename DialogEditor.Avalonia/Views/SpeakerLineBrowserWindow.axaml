@@ -26,7 +26,7 @@
         </Style>
     </Window.Styles>
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="14,12,14,12">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="14,12,14,12">
 
         <!-- ── Controls row: character picker, filter, refresh ─────────────── -->
         <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="0,0,0,8">
@@ -70,7 +70,7 @@
                     <TextBlock Grid.Column="0" Width="{DynamicResource ColumnWidth.Origin}" Classes="col-header" Text="{DynamicResource SpeakerLines_Header_Status}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{DynamicResource SpeakerLines_Header_Status}"/>
                     <TextBlock Grid.Column="1" Width="{DynamicResource ColumnWidth.SpeakerConversation}" Classes="col-header" Text="{DynamicResource FindInProject_ColConversation}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{DynamicResource FindInProject_ColConversation}"/>
                     <TextBlock Grid.Column="2" Width="{DynamicResource ColumnWidth.NodeLabel}" Classes="col-header" Text="{DynamicResource SpeakerLines_Node}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{DynamicResource SpeakerLines_Node}"/>
-                    <TextBlock Grid.Column="3" Classes="col-header" Text="{DynamicResource FindInProject_ColSnippet}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{DynamicResource FindInProject_ColSnippet}"/>
+                    <TextBlock Grid.Column="3" Classes="col-header" Text="{DynamicResource SpeakerLines_Header_Line}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{DynamicResource SpeakerLines_Header_Line}"/>
                 </Grid>
                 <ListBox x:Name="ResultsList"
                          Background="{DynamicResource Brush.Surface.Card}" BorderThickness="0"
@@ -115,8 +115,12 @@
             </Border>
         </Grid>
 
+        <Button Classes="secondary" Grid.Row="3" x:Name="CloseButton"
+                Content="{DynamicResource Button_Close}"
+                HorizontalAlignment="Right" Padding="16,5" Margin="0,8,0,0"/>
+
         <!-- Focus hint bar -->
-        <shared:FocusHintBar Grid.Row="3" x:Name="HintBar"/>
+        <shared:FocusHintBar Grid.Row="4" x:Name="HintBar"/>
 
     </Grid>
 

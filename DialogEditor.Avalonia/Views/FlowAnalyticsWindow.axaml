@@ -491,7 +491,7 @@
         </ScrollViewer>
 
         <!-- ── Bottom bar ─────────────────────────────────────────────────── -->
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto">
             <TextBlock Grid.Column="0"
                        Text="{Binding LastAnalysed}"
                        Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"
@@ -501,6 +501,8 @@
                     Command="{Binding RefreshCommand}"
                     ToolTip.Tip="{DynamicResource ToolTip_FlowAnalytics_Refresh}"
                     AutomationProperties.HelpText="{DynamicResource ToolTip_FlowAnalytics_Refresh}"/>
+            <Button Grid.Column="2" Classes="action-btn secondary" x:Name="CloseButton" Margin="8,0,0,0"
+                    Content="{DynamicResource Button_Close}"/>
         </Grid>
 
         <!-- Focus hint bar (Gaps item 13) -->

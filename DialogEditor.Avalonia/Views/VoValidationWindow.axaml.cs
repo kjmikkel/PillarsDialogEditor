@@ -9,6 +9,7 @@ public partial class VoValidationWindow : Window
     {
         InitializeComponent();
         HintBar.AttachTo(this);
+        CloseButton.Click += (_, _) => Close();
     }
 
     public VoValidationWindow(VoValidationViewModel vm) : this()

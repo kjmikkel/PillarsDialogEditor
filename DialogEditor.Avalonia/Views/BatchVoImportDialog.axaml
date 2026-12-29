@@ -57,13 +57,13 @@
                        VerticalAlignment="Center"
                        Margin="0,0,8,0"/>
 
-            <Button Content="{DynamicResource BatchVoImport_ImportButton}"
+            <Button Classes="primary" Content="{DynamicResource BatchVoImport_ImportButton}"
                     Command="{Binding ImportCommand}"
                     IsDefault="True"
                     ToolTip.Tip="{DynamicResource ToolTip_BatchVoImport}"
                     AutomationProperties.HelpText="{DynamicResource ToolTip_BatchVoImport}"/>
 
-            <Button Content="{DynamicResource BatchVoImport_CancelButton}"
+            <Button Classes="secondary" Content="{DynamicResource BatchVoImport_CancelButton}"
                     Click="Cancel_Click" IsCancel="True"/>
 
         </StackPanel>

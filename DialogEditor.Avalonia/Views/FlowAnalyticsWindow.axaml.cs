@@ -9,6 +9,7 @@ public partial class FlowAnalyticsWindow : Window
     {
         InitializeComponent();
         HintBar.AttachTo(this);
+        CloseButton.Click += (_, _) => Close();
     }
 
     public FlowAnalyticsWindow(FlowAnalyticsViewModel vm) : this()

@@ -98,9 +98,9 @@ and none of them can harm your game or your real projects.
   `experiment` and **Switch** to it, then switch back to `main`. Notice the canvas reload —
   that's the project changing to match each branch. The current branch can't be deleted, and
   deleting an unmerged branch asks you to confirm first.
-- **Edit ▸ History…** — the timeline of commits the sample created. Select one to open it in
+- **Edit ▸ Project History…** — the timeline of commits the sample created. Select one to open it in
   Compare.
-- **Edit ▸ Attribution…** — "who last edited each node," drawn from the history. Because the
+- **Edit ▸ Node Attribution…** — "who last edited each node," drawn from the history. Because the
   sample's edits were spread across commits, different nodes show different commits.
 - **Edit ▸ Compare Versions…** — pick two points (e.g. `main` vs `experiment`) to see exactly
   what differs, with added/changed/removed nodes colour-coded. You can selectively bring

@@ -47,6 +47,7 @@
         </Style>
     </Window.Styles>
 
+    <Grid RowDefinitions="*,Auto">
     <ScrollViewer>
         <StackPanel Margin="12,10,12,16">
             <TextBlock Text="{DynamicResource Legend_Connections}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -247,6 +248,14 @@
                 <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_CtrlS_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}"/>
             </Grid>
             <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
+                <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_CtrlShiftS}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
+                <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_CtrlShiftS_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
+                <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_CtrlW}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
+                <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_CtrlW_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
                 <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_CtrlShiftO}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
                 <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_CtrlShiftO_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}"/>
             </Grid>
@@ -266,6 +275,18 @@
                 <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Control_CtrlF}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
                 <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Control_CtrlF_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}"/>
             </Grid>
+            <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
+                <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_CtrlH}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
+                <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_CtrlH_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
+                <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_CtrlShiftF}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
+                <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_CtrlShiftF_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
+                <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_CtrlShiftH}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
+                <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_CtrlShiftH_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
+            </Grid>
             <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,8">
                 <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_Del}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
                 <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_Del_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}"/>
@@ -281,6 +302,10 @@
             <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
                 <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Shortcut_F6}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
                 <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_F6_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
+                <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_F7}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
+                <TextBlock Grid.Column="1" Text="{DynamicResource Legend_Shortcut_F7_Desc}" Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
             </Grid>
             <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
                 <TextBlock MinWidth="110" Grid.Column="0" Text="{DynamicResource Legend_Shortcut_CtrlShiftB}" Foreground="{DynamicResource Brush.Text.Secondary}" FontSize="{DynamicResource FontSize.Body}"/>
@@ -341,4 +366,8 @@
             </Grid>
         </StackPanel>
     </ScrollViewer>
+    <Button Classes="secondary" Grid.Row="1" x:Name="CloseButton"
+            Content="{DynamicResource Button_Close}"
+            HorizontalAlignment="Right" Padding="16,5" Margin="12,8,12,12"/>
+    </Grid>
 </Window>
