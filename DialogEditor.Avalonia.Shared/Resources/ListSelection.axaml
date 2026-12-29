@@ -26,6 +26,15 @@
          The role classes are for TextBlocks only; other row content with a resting colour (the
          Diff window's conversation ToggleButton) gets a view-local pair in the same way. -->
 
+    <!-- Row under the pointer, in lists and in trees. Fluent's own shade is a 10-20 % grey that took
+         coloured and muted row text below AA. Above the :selected rules, which win when both match. -->
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource Brush.Row.Hover}"/>
+    </Style>
+    <Style Selector="TreeViewItem /template/ Border#PART_LayoutRoot:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Brush.Row.Hover}"/>
+    </Style>
+
     <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource Brush.Selection.Background}"/>
         <Setter Property="Foreground" Value="{DynamicResource Brush.Selection.Foreground}"/>
@@ -50,10 +59,19 @@
     <Style Selector="TextBlock.list-muted">
         <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Muted}"/>
     </Style>
+    <!-- Muted has no contrast to spare for the hover shade, so it goes one step up with it. -->
+    <Style Selector="ListBoxItem:pointerover TextBlock.list-muted, ListBoxItem:pressed TextBlock.list-muted">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Muted.Light}"/>
+    </Style>
 
     <!-- LAST: on a selected row every role takes the selection foreground. -->
     <Style Selector="ListBoxItem:selected TextBlock.list-primary, ListBoxItem:selected TextBlock.list-secondary, ListBoxItem:selected TextBlock.list-muted">
         <Setter Property="Foreground" Value="{DynamicResource Brush.Selection.Foreground}"/>
+    </Style>
+
+    <!-- A check box in a selected row: Fluent's grey outline disappears into the highlight. -->
+    <Style Selector="ListBoxItem:selected CheckBox /template/ Border#NormalRectangle">
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Selection.Foreground}"/>
     </Style>
 
 </Styles>

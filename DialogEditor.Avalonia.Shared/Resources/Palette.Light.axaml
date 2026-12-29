@@ -42,6 +42,12 @@
           role-primitive (defined by use, dark-on-light), not a numeric tone in the neutral ramp. -->
     <Color x:Key="Palette.Ink.Strong">#FF333333</Color>
     <Color x:Key="Palette.Ink.Muted">#FF4D4D4D</Color>  <!-- 4.5:1+ on every node footer and body (GitHub issue 245) -->
+    <!-- Text on a bright severity or diff fill: white can't be read on most of them. -->
+    <Color x:Key="Palette.Ink.OnSignal">#FFFFFFFF</Color>
+    <!-- Placeholder text in an empty box: AA in every state of the box, yet quieter than typed text. -->
+    <Color x:Key="Palette.Placeholder">#FF595959</Color>
+    <!-- Laid over a row under the pointer. Faint, because every step costs the row's text contrast. -->
+    <Color x:Key="Palette.Row.Hover">#14000000</Color>
 
     <!--  LINE / CONTROL — see spec 2026-06-09-layer1-highcontrast-design.md §3. Light values equal
           Light's existing border/header greys, so it is unchanged on screen. -->
@@ -63,9 +69,9 @@
 
     <!-- Accents -->
     <Color x:Key="Palette.Crimson.700">#FF7B241C</Color>
-    <Color x:Key="Palette.Maroon.800">#FFF3D2CD</Color>
+    <Color x:Key="Palette.Maroon.800">#FFC0271C</Color>
     <Color x:Key="Palette.Maroon.900">#FFF5DEDC</Color>
-    <Color x:Key="Palette.Red.500">#FFC0392B</Color>
+    <Color x:Key="Palette.Red.500">#FFB03024</Color>
     <Color x:Key="Palette.Red.450">#FFC0271C</Color>
     <Color x:Key="Palette.Red.550">#FFC62828</Color>
     <Color x:Key="Palette.Red.300">#FFA8281E</Color>
@@ -77,24 +83,24 @@
     <Color x:Key="Palette.Navy.150">#FFDCE7F5</Color>
     <Color x:Key="Palette.Sky.300">#FF1A4E8A</Color>
     <Color x:Key="Palette.Sky.250">#FF0A6CA8</Color>
-    <Color x:Key="Palette.Sky.350">#FF5566AA</Color>
+    <Color x:Key="Palette.Sky.350">#FF4D5C9C</Color>
     <Color x:Key="Palette.Sky.400">#FF1565C0</Color>
-    <Color x:Key="Palette.Sky.450">#FF1F77A8</Color>
+    <Color x:Key="Palette.Sky.450">#FF1A668F</Color>
     <Color x:Key="Palette.Teal.600">#FF0E6655</Color>
     <Color x:Key="Palette.Teal.150">#FFD5F0E8</Color>
     <Color x:Key="Palette.Teal.250">#FFB0E0D5</Color>
     <Color x:Key="Palette.Green.600">#FF2D6A2D</Color>
     <Color x:Key="Palette.Green.700">#FF245724</Color>
     <Color x:Key="Palette.Green.800">#FF1B431B</Color>
-    <Color x:Key="Palette.Green.550">#FFCDEBD5</Color>
-    <Color x:Key="Palette.Green.500">#FF1E7D34</Color>
-    <Color x:Key="Palette.Green.400">#FF1A6B35</Color>  <!-- new conversations, added text, script syntax; darkened for 4.5:1 on Surface.Subtle (issue 85) -->
-    <Color x:Key="Palette.Amber.500">#FF8F5E00</Color>
-    <Color x:Key="Palette.Amber.600">#FF8A6508</Color>
-    <Color x:Key="Palette.Amber.610">#FFF2E2B0</Color>
+    <Color x:Key="Palette.Green.550">#FF1A6B35</Color>
+    <Color x:Key="Palette.Green.500">#FF186B2C</Color>
+    <Color x:Key="Palette.Green.400">#FF155C2C</Color>  <!-- new conversations, added text, script syntax; 4.5:1 on Surface.Subtle (issue 85), also with the pointer on the row -->
+    <Color x:Key="Palette.Amber.500">#FF845600</Color>
+    <Color x:Key="Palette.Amber.600">#FF7D5B06</Color>
+    <Color x:Key="Palette.Amber.610">#FF8A5800</Color>
     <Color x:Key="Palette.Amber.520">#FFB26A00</Color>
     <Color x:Key="Palette.Node.Border">#33000000</Color>    <!-- 1 px canvas-card outline (#82) -->
-    <Color x:Key="Palette.Amber.540">#FF9A6300</Color>
+    <Color x:Key="Palette.Amber.540">#FF8A5800</Color>
     <Color x:Key="Palette.Amber.560">#FFE8C050</Color>
     <Color x:Key="Palette.Amber.570">#FFE8D080</Color>
     <Color x:Key="Palette.Amber.550">#FF8A5E00</Color>

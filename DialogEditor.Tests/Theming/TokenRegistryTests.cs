@@ -19,9 +19,9 @@ public class TokenRegistryTests
     [InlineData("Brush.Node.Player.Header",      0xFF, 0x1a, 0x52, 0x76)]
     [InlineData("Brush.Node.Script.Body",        0xFF, 0xe0, 0xe0, 0xe0)]
     [InlineData("Brush.Node.Bark.Footer",        0xFF, 0xe8, 0xd0, 0x80)]
-    [InlineData("Brush.Diff.Added.Fill",         0xFF, 0x3a, 0x7a, 0x3a)]
+    [InlineData("Brush.Diff.Added.Fill",         0xFF, 0x5d, 0xb5, 0x5d)]
     [InlineData("Brush.Diff.Changed.Fill",       0xFF, 0xc0, 0x8a, 0x2a)]
-    [InlineData("Brush.Severity.Error",          0xFF, 0xd3, 0x3f, 0x2f)]
+    [InlineData("Brush.Severity.Error",          0xFF, 0xf0, 0x6a, 0x5c)]
     [InlineData("Brush.Toolbar.Button.Background",0xFF, 0x33, 0x33, 0x33)]
     [InlineData("Brush.Surface.Window",          0xFF, 0x1e, 0x1e, 0x1e)]
     [InlineData("Brush.Border.Default",          0xFF, 0x33, 0x33, 0x33)]
@@ -53,17 +53,17 @@ public class TokenRegistryTests
         "Brush.Node.Narrator.Header","Brush.Node.Narrator.Body","Brush.Node.Narrator.Footer",
         "Brush.Node.Script.Header","Brush.Node.Script.Body","Brush.Node.Script.Footer",
         "Brush.Node.Bark.Header","Brush.Node.Bark.Body","Brush.Node.Bark.Footer",
-        "Brush.Diff.Added.Fill","Brush.Diff.Changed.Fill","Brush.Diff.Removed.Fill",
-        "Brush.Severity.Info","Brush.Severity.Warning","Brush.Severity.Error",
+        "Brush.Diff.Added.Fill","Brush.Diff.Changed.Fill","Brush.Diff.Removed.Fill","Brush.Diff.Glyph",
+        "Brush.Severity.Info","Brush.Severity.Warning","Brush.Severity.Error","Brush.Text.OnSeverity",
         "Brush.Toolbar.Button.Background","Brush.Toolbar.Button.Foreground","Brush.Toolbar.Button.Hover",
         "Brush.Toolbar.Button.Pressed","Brush.Toolbar.Button.Checked","Brush.Toolbar.Button.CheckedHover",
         "Brush.Surface.Window","Brush.Surface.Panel","Brush.Surface.Card","Brush.Surface.Input",
         "Brush.Surface.Inset","Brush.Surface.Subtle","Brush.Surface.Header","Brush.Surface.Info","Brush.Surface.Overlay.Scrim",
         "Brush.Border.Default","Brush.Border.Subtle","Brush.Border.Strong","Brush.Border.Muted",
         "Brush.Border.OnDark","Brush.Border.Focus",
-        "Brush.Selection.Background","Brush.Selection.Foreground",
+        "Brush.Selection.Background","Brush.Selection.Foreground","Brush.Row.Hover",
         "Brush.Text.Primary","Brush.Text.Emphasis","Brush.Text.Secondary","Brush.Text.Tertiary",
-        "Brush.Text.Muted.Light","Brush.Text.Caption","Brush.Text.Muted","Brush.Text.Hint","Brush.Text.Disabled",
+        "Brush.Text.Muted.Light","Brush.Text.Caption","Brush.Text.Muted","Brush.Text.Hint","Brush.Text.Placeholder","Brush.Text.Disabled",
         "Brush.Text.OnAccent","Brush.Text.Female.Active","Brush.Text.Female.Dim",
         "Brush.Text.OnLight","Brush.Text.OnLight.Muted",
         "Brush.Connection.Default","Brush.Connection.Always","Brush.Connection.Never",

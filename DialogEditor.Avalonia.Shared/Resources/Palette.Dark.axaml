@@ -41,6 +41,12 @@
           role-primitive (defined by use, dark-on-light), not a numeric tone in the neutral ramp. -->
     <Color x:Key="Palette.Ink.Strong">#FF333333</Color>
     <Color x:Key="Palette.Ink.Muted">#FF4D4D4D</Color>  <!-- 4.5:1+ on every node footer and body (GitHub issue 245) -->
+    <!-- Text on a bright severity or diff fill: white can't be read on most of them. -->
+    <Color x:Key="Palette.Ink.OnSignal">#FF000000</Color>
+    <!-- Placeholder text in an empty box: AA in every state of the box, yet quieter than typed text. -->
+    <Color x:Key="Palette.Placeholder">#FFA0A0A0</Color>
+    <!-- Laid over a row under the pointer. Faint, because every step costs the row's text contrast. -->
+    <Color x:Key="Palette.Row.Hover">#14FFFFFF</Color>
 
     <!--  LINE / CONTROL — border-divider and interactive-control-background primitives, split off the
           shared neutrals so the High-Contrast palette can make borders bright + controls visible while
@@ -64,13 +70,13 @@
 
     <!-- Accents -->
     <Color x:Key="Palette.Crimson.700">#FF7B241C</Color>
-    <Color x:Key="Palette.Maroon.800">#FF7A2A2A</Color>
+    <Color x:Key="Palette.Maroon.800">#FFEC6A6A</Color>
     <Color x:Key="Palette.Maroon.900">#FF3A1A1A</Color>
-    <!-- Brightened from #FFC0392B (2.82:1 on Surface.Panel) to clear the 3.0:1 AA large-UI
-         target for Brush.Severity.Error; same hue, ~10% brighter (Gaps item 14). -->
-    <Color x:Key="Palette.Red.500">#FFD33F2F</Color>
-    <Color x:Key="Palette.Red.450">#FFE74C3C</Color>
-    <Color x:Key="Palette.Red.550">#FFE05555</Color>
+    <!-- The reds, like the ambers and the pink below, are drawn as small text ("Missing", a changed line,
+         a status), so they pass 4.5:1 on every surface and not only the 3:1 an icon needs. -->
+    <Color x:Key="Palette.Red.500">#FFF06A5C</Color>
+    <Color x:Key="Palette.Red.450">#FFF0705F</Color>
+    <Color x:Key="Palette.Red.550">#FFF07070</Color>
     <Color x:Key="Palette.Red.300">#FFFF9C9C</Color>
     <Color x:Key="Palette.Azure.600">#FF1A5276</Color>
     <Color x:Key="Palette.Azure.150">#FFD5E8F5</Color>
@@ -89,10 +95,10 @@
     <Color x:Key="Palette.Green.600">#FF2D6A2D</Color>
     <Color x:Key="Palette.Green.700">#FF245724</Color>
     <Color x:Key="Palette.Green.800">#FF1B431B</Color>
-    <Color x:Key="Palette.Green.550">#FF3A7A3A</Color>
+    <Color x:Key="Palette.Green.550">#FF5DB55D</Color>
     <Color x:Key="Palette.Green.500">#FF5DB55D</Color>
     <Color x:Key="Palette.Green.400">#FF7DCEA0</Color>
-    <Color x:Key="Palette.Amber.500">#FFB8760A</Color>
+    <Color x:Key="Palette.Amber.500">#FFD08C1E</Color>
     <Color x:Key="Palette.Amber.600">#FFC08A2A</Color>
     <Color x:Key="Palette.Amber.610">#FFC08A2A</Color>
     <Color x:Key="Palette.Amber.520">#FFF0A830</Color>
@@ -110,7 +116,7 @@
     <Color x:Key="Palette.Parchment.100">#FFF5F0D0</Color>
     <Color x:Key="Palette.Parchment.200">#FFE8E0B0</Color>
     <Color x:Key="Palette.Cream.100">#FFFFF8DC</Color>
-    <Color x:Key="Palette.Magenta.500">#FFEE00AA</Color>
+    <Color x:Key="Palette.Magenta.500">#FFFF52C4</Color>
 
     <!-- Annotation box colours — semi-transparent fill + title header + solid stroke.
          All hex lives here; Tokens.axaml references these via StaticResource. -->

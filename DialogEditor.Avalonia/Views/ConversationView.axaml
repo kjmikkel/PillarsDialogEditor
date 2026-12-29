@@ -417,7 +417,7 @@
                                         ZIndex="11"
                                         Background="{Binding DiffStatus, Converter={StaticResource DiffStatusToBrushConverter}}">
                                     <TextBlock Text="{Binding DiffStatus, Converter={StaticResource DiffStatusToGlyph}}"
-                                               Foreground="{DynamicResource Brush.Text.OnAccent}" FontWeight="Bold" FontSize="{DynamicResource Canvas.FontSize.Badge}"
+                                               Foreground="{DynamicResource Brush.Diff.Glyph}" FontWeight="Bold" FontSize="{DynamicResource Canvas.FontSize.Badge}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
 
@@ -618,10 +618,10 @@
                             <Border.RenderTransform>
                                 <TranslateTransform X="{Binding LinkPositionLabelPoint.X}" Y="{Binding LinkPositionLabelPoint.Y}"/>
                             </Border.RenderTransform>
-                            <!-- Muted text is kept: on the opaque canvas-coloured chip it has the contrast it lacked over grey lines. -->
+                            <!-- Hint, not Muted: Muted is tuned for the panels and falls just short on the canvas colour. -->
                             <TextBlock Text="{Binding LinkPosition}"
                                        FontSize="{DynamicResource FontSize.Small}" FontWeight="Bold"
-                                       Foreground="{DynamicResource Brush.Text.Muted}"/>
+                                       Foreground="{DynamicResource Brush.Text.Hint}"/>
                         </Border>
                         </Grid>
                     </DataTemplate>

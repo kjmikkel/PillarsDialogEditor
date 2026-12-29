@@ -1,0 +1,15 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Placeholder text ("Search nodes…"), in every box of both apps. Fluent draws it at half opacity and
+         in a paler colour still once the box has focus, which left 1.6:1 at the moment you want to read it.
+
+         :not(:disabled) does two things. A disabled box keeps Fluent's faded text, so it still looks
+         unavailable. And a selector with a state outranks the Opacity="0.5" written in Fluent's template,
+         which a plain selector doesn't. -->
+    <Style Selector="TextBox:not(:disabled) /template/ TextBlock#PART_Watermark">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Placeholder}"/>
+        <Setter Property="Opacity"    Value="1"/>
+    </Style>
+
+</Styles>

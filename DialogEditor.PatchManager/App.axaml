@@ -10,6 +10,9 @@
              shared PatchManagerView looks and contrasts the same in both hosts. -->
         <StyleInclude Source="avares://DialogEditor.Avalonia.Shared/Resources/ListSelection.axaml"/>
 
+        <!-- Colours for the states Fluent paints itself, such as a focused empty box. -->
+        <StyleInclude Source="avares://DialogEditor.Avalonia.Shared/Resources/ControlStates.axaml"/>
+
         <!-- Secondary buttons use the tested Brush.Button.Secondary.* tokens (issue 179). After
              FluentTheme so its hover/pressed rules override Fluent's pale ones. -->
         <StyleInclude Source="avares://DialogEditor.Avalonia.Shared/Resources/Buttons.axaml"/>

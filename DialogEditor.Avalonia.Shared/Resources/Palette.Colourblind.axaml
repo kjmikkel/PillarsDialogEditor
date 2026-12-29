@@ -43,6 +43,12 @@
           role-primitive (defined by use, dark-on-light), not a numeric tone in the neutral ramp. -->
     <Color x:Key="Palette.Ink.Strong">#FF333333</Color>
     <Color x:Key="Palette.Ink.Muted">#FF4D4D4D</Color>  <!-- 4.5:1+ on every node footer and body (GitHub issue 245) -->
+    <!-- Text on a bright severity or diff fill: white can't be read on most of them. -->
+    <Color x:Key="Palette.Ink.OnSignal">#FF000000</Color>
+    <!-- Placeholder text in an empty box: AA in every state of the box, yet quieter than typed text. -->
+    <Color x:Key="Palette.Placeholder">#FFA0A0A0</Color>
+    <!-- Laid over a row under the pointer. Faint, because every step costs the row's text contrast. -->
+    <Color x:Key="Palette.Row.Hover">#14FFFFFF</Color>
 
     <!--  LINE / CONTROL — see spec 2026-06-09-layer1-highcontrast-design.md §3. Colourblind inherits
           Dark for these (values equal the neutral each replaced), so it is unchanged on screen. -->
@@ -64,9 +70,10 @@
 
     <!-- Accents -->
     <Color x:Key="Palette.Crimson.700">#FF7B241C</Color>
-    <Color x:Key="Palette.Maroon.800">#FFD55E00</Color>
+    <Color x:Key="Palette.Maroon.800">#FFE66A10</Color>
     <Color x:Key="Palette.Maroon.900">#FF3A1A1A</Color>
-    <Color x:Key="Palette.Red.500">#FFD55E00</Color>
+    <!-- Okabe-Ito vermilion, lightened: the original (D55E00) is too dark for small text on a panel. -->
+    <Color x:Key="Palette.Red.500">#FFEC7A28</Color>
     <Color x:Key="Palette.Red.450">#FFFF7A45</Color>
     <Color x:Key="Palette.Red.550">#FFFF7A45</Color>
     <Color x:Key="Palette.Red.300">#FFFF9C9C</Color>
@@ -87,7 +94,7 @@
     <Color x:Key="Palette.Green.600">#FF2D6A2D</Color>
     <Color x:Key="Palette.Green.700">#FF245724</Color>
     <Color x:Key="Palette.Green.800">#FF1B431B</Color>
-    <Color x:Key="Palette.Green.550">#FF0072B2</Color>
+    <Color x:Key="Palette.Green.550">#FF56B4E9</Color>
     <Color x:Key="Palette.Green.500">#FF56B4E9</Color>
     <Color x:Key="Palette.Green.400">#FF56B4E9</Color>
     <Color x:Key="Palette.Amber.500">#FFE69F00</Color>
@@ -108,7 +115,7 @@
     <Color x:Key="Palette.Parchment.100">#FFF5F0D0</Color>
     <Color x:Key="Palette.Parchment.200">#FFE8E0B0</Color>
     <Color x:Key="Palette.Cream.100">#FFFFF8DC</Color>
-    <Color x:Key="Palette.Magenta.500">#FFEE00AA</Color>
+    <Color x:Key="Palette.Magenta.500">#FFFF52C4</Color>
 
     <!-- Annotation box colours — Okabe-Ito remapped where needed (Red→Vermilion, Green→Bluish-green, Purple→Reddish-purple). -->
     <Color x:Key="Palette.Annotation.Yellow.Fill">#50F0A830</Color>
