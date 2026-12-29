@@ -3,6 +3,12 @@ name: guard
 # pull_request_target runs this file and the guard script as they are on the base
 # branch, so a PR cannot edit its own guard. It never checks out or runs PR code:
 # the changed files come from the API.
+#
+# GitHub blocks pull_request_target on public repositories unless an Actions policy
+# allows it (since 2026-12-02). Settings > Actions > Policies has one that allows only
+# this event, for only this file path. Renaming this file, or adding another trigger,
+# means updating that policy too. Without it every run is a startup failure, which
+# `gh pr checks` does not list, so the PR still looks green.
 on:
   pull_request_target:
 
