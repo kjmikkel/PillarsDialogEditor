@@ -85,6 +85,39 @@ public class PatchOverlapGroupTests
         Assert.DoesNotContain("lower", vm.StatusText);
     }
 
+    // Moving either mod can't bring the line back, so neither row may say that it does.
+    [AvaloniaFact]
+    public void ARemovedLine_ModRowsDontSuggestMovingThem()
+    {
+        var vm = Vm(("Remover", [Removes("eder", 4)]), ("Changer", [Changes("eder", 4)]));
+
+        Assert.Equal(["Removes lines another mod changes. They stay removed in any order.",
+                      "Changes lines another mod removes. They stay removed in any order."],
+                     vm.Entries.Select(e => e.StatusText));
+        Assert.All(vm.Entries, e => Assert.True(e.HasConflict));
+    }
+
+    [AvaloniaFact]
+    public void AModWithAnOverlapThatOrderDecides_StillSaysToMoveIt()
+    {
+        var vm = Vm(("A", [Changes("eder", 1, 4)]), ("B", [Changes("eder", 1)]), ("Remover", [Removes("eder", 4)]));
+
+        Assert.Equal([Loc.Get("PatchManager_EntryConflictDetail"), Loc.Get("PatchManager_EntryConflictDetail"),
+                      "Removes lines another mod changes. They stay removed in any order."],
+                     vm.Entries.Select(e => e.StatusText));
+    }
+
+    // Nothing is left to win once a third mod removes the line.
+    [AvaloniaFact]
+    public void ALineAThirdModRemoves_HasNoWinnerBetweenTheOthers()
+    {
+        var vm = Vm(("A", [Changes("eder", 4)]), ("B", [Changes("eder", 4)]), ("Remover", [Removes("eder", 4)]));
+
+        Assert.All(vm.OverlapGroups, g => Assert.Equal("Remover", g.Winner));
+        Assert.Equal(["A", "B"], vm.OverlapGroups.Select(g => g.Loser));
+        Assert.Equal(Loc.FormatCount("PatchManager_RemovalsFound", 1), vm.StatusText);
+    }
+
     [AvaloniaFact]
     public void ARemovalAndAChange_BetweenTheSameMods_AreSeparateGroups()
     {

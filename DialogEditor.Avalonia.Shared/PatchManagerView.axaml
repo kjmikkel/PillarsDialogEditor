@@ -137,7 +137,7 @@
                                                                Foreground="{DynamicResource Brush.Severity.Warning}" FontSize="{DynamicResource FontSize.Body}"
                                                                VerticalAlignment="Center"
                                                                IsVisible="{Binding HasConflict}"
-                                                               ToolTip.Tip="{DynamicResource PatchManager_EntryConflictDetail}"/>
+                                                               ToolTip.Tip="{Binding StatusText}"/>
                                                     <TextBlock Text="⚠"
                                                                Foreground="{DynamicResource Brush.Severity.Error}" FontSize="{DynamicResource FontSize.Body}"
                                                                VerticalAlignment="Center"

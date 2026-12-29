@@ -240,6 +240,19 @@ public class PatchManagerConflictLayoutTests
             Assert.DoesNotContain("[", Loc.Get("ToolTip_PatchConflicts"));   // not a missing-key marker
         });
 
+    // The badge repeats the text under the mod's name, whichever explanation that is.
+    [AvaloniaFact]
+    public void OverlapBadge_ExplainsTheSameAsItsRow() =>
+        WithPatchManager(standalone: true, 1.0, s =>
+        {
+            s.Vm.Entries[0].Overlap = PatchEntryOverlap.Removes;
+            Dispatcher.UIThread.RunJobs();
+            var badge = ListOf(s, s.Vm.Entries).ContainerFromIndex(0)!.GetVisualDescendants()
+                        .OfType<TextBlock>().First(t => t.Text == "⚠");
+            Assert.True(badge.IsVisible);
+            Assert.Equal(s.Vm.Entries[0].StatusText, ToolTip.GetTip(badge));
+        });
+
     private static ScrollViewer FocusedConflictScroller(Shown s)
     {
         var scroller = ConflictScroller(s);

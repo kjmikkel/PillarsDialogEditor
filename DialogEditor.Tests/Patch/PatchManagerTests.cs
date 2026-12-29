@@ -185,6 +185,49 @@ public class ConflictDetectorTests
         string name, ConversationPatch patch) =>
         (name, new Dictionary<string, ConversationPatch> { [patch.ConversationName] = patch });
 
+    // ── Lines another project removes ───────────────────────────────────────────
+    // PatchMerger keeps every removal, so two others changing that line don't win over each other: it
+    // isn't in the game. Each of them clashes with the removal instead.
+
+    private static ConversationPatch TouchesNode5(string how) => how switch
+    {
+        "field" => MakePatch("conv1", 5, "SpeakerGuid", "\"a\"", "\"b\""),
+        "link"  => new("conv1", ConversationPatch.CurrentSchemaVersion, [], [], [LinkEdit(5, 9)]),
+        _       => new("conv1", ConversationPatch.CurrentSchemaVersion, [], [], [])
+                   { Translations = new Dictionary<string, IReadOnlyList<NodeTranslation>>
+                       { ["en"] = [new NodeTranslation(5, "x", "")] } },
+    };
+
+    private static ConversationPatch RemovesNode5 => new("conv1", ConversationPatch.CurrentSchemaVersion, [], [5], []);
+
+    [Theory]
+    [InlineData("field")]
+    [InlineData("link")]
+    [InlineData("text")]
+    public void Detect_LineAThirdProjectRemoves_ClashesOnlyWithTheRemoval(string how)
+    {
+        var conflicts = ConflictDetector.Detect(
+            [Project("A", TouchesNode5(how)), Project("Remover", RemovesNode5), Project("C", TouchesNode5(how))]);
+
+        Assert.All(conflicts, c => Assert.True(c.IsDeletion));
+        Assert.Equal([(1, 0), (1, 2)], conflicts.Select(c => (c.FirstPatchIndex, c.SecondPatchIndex)).Order());
+        Assert.DoesNotContain(PatchMerger.Merge("conv1", [TouchesNode5(how), RemovesNode5, TouchesNode5(how)]).Translations,
+                              t => t.Value.Any(n => n.NodeId == 5));
+    }
+
+    // PatchApplier removes lines first and adds lines after, so a removed number that another project
+    // adds is a line in the game again, and order decides who changes it.
+    [Fact]
+    public void Detect_RemovedNumberThatIsAddedAgain_StillReportsWhoWins()
+    {
+        var adds = new ConversationPatch("conv1", ConversationPatch.CurrentSchemaVersion, [AddedNode(5, "new")], [], []);
+
+        var conflicts = ConflictDetector.Detect([Project("Remover", RemovesNode5), Project("Adder", adds),
+            Project("A", TouchesNode5("field")), Project("B", TouchesNode5("field"))]);
+
+        Assert.Contains(conflicts, c => !c.IsDeletion && (c.FirstPatchIndex, c.SecondPatchIndex) == (2, 3));
+    }
+
     [Fact]
     public void Detect_BothPacksAddTheSameNodeId_ReportsAnAddedNodeConflict()
     {
@@ -256,7 +299,8 @@ public class ConflictDetectorTests
         {
             Project("ModA", MakePatch("conv1", 5, "DefaultText", "Hello", "Hi")),
             Project("ModB", MakePatch("conv1", 5, "DefaultText", "Hello", "Hey")),
-            Project("ModC", new ConversationPatch("conv1", 2, [], [5], [])),
+            Project("ModC", new ConversationPatch("conv1", 2, [], [6], [])),
+            Project("ModD", MakePatch("conv1", 6, "DefaultText", "Hello", "Hi")),
         };
 
         var kinds = ConflictDetector.Detect(projects).Select(c => c.Kind).Distinct().Order().ToList();

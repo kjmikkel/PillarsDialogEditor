@@ -237,11 +237,11 @@ public class PatchEntryViewModelTests
     }
 
     [Fact]
-    public void HasConflict_CanBeSetToTrue()
+    public void HasConflict_TrueOnceThereIsAnOverlap()
     {
         var entry = new PatchEntryViewModel(@"C:\mods\mymod.dialogproject",
                                             DialogProject.Empty("MyMod"));
-        entry.HasConflict = true;
+        entry.Overlap = PatchEntryOverlap.OrderDecides;
         Assert.True(entry.HasConflict);
     }
 }
