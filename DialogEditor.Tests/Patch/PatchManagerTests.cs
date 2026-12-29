@@ -94,6 +94,19 @@ public class ConflictDetectorTests
         Assert.Equal(1,             conflicts[0].SecondPatchIndex);
     }
 
+    // Issue 390: the last project wins, so each earlier one is reported against it. Comparing only the
+    // first two named the wrong winner and never mentioned the third.
+    [Fact]
+    public void Detect_ThreeProjectsOnOneField_ReportsEachLoserAgainstTheLast()
+    {
+        static (string, IReadOnlyDictionary<string, ConversationPatch>) Mod(string name) =>
+            (name, new Dictionary<string, ConversationPatch> { ["conv1"] = MakePatch("conv1", 5, "DefaultText", "Hello", name) });
+
+        var conflicts = ConflictDetector.Detect([Mod("A"), Mod("B"), Mod("C")]);
+
+        Assert.Equal([(0, 2), (1, 2)], conflicts.Select(c => (c.FirstPatchIndex, c.SecondPatchIndex)));
+    }
+
     [Fact]
     public void Detect_NoDuplicateFields_ReturnsEmpty()
     {

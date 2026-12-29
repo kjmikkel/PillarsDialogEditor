@@ -162,9 +162,8 @@ public static class ConflictDetector
         {
             foreach (var ((nodeId, fieldName), indices) in fields)
             {
-                if (indices.Count >= 2)
-                    conflicts.Add(new PatchConflict(convName, nodeId, fieldName,
-                        indices[0], indices[1]));
+                foreach (var (loser, winner) in LosersToLast(indices))
+                    conflicts.Add(new PatchConflict(convName, nodeId, fieldName, loser, winner));
             }
         }
 
@@ -200,20 +199,20 @@ public static class ConflictDetector
         // Added-node and link conflicts: the same id / link from more than one project
         foreach (var (convName, nodes) in additions)
             foreach (var (nodeId, indices) in nodes)
-                if (indices.Count >= 2)
-                    conflicts.Add(new PatchConflict(convName, nodeId, null, indices[0], indices[1])
+                foreach (var (loser, winner) in LosersToLast(indices))
+                    conflicts.Add(new PatchConflict(convName, nodeId, null, loser, winner)
                         { Kind = PatchConflictKind.AddedNode });
 
         foreach (var (convName, links) in linkTouches)
             foreach (var ((from, to), indices) in links)
-                if (indices.Count >= 2)
-                    conflicts.Add(new PatchConflict(convName, from, null, indices[0], indices[1])
+                foreach (var (loser, winner) in LosersToLast(indices))
+                    conflicts.Add(new PatchConflict(convName, from, null, loser, winner)
                         { Kind = PatchConflictKind.Link, LinkToNodeId = to });
 
         foreach (var (convName, texts) in textTouches)
             foreach (var ((nodeId, lang), indices) in texts)
-                if (indices.Count >= 2)
-                    conflicts.Add(new PatchConflict(convName, nodeId, null, indices[0], indices[1])
+                foreach (var (loser, winner) in LosersToLast(indices))
+                    conflicts.Add(new PatchConflict(convName, nodeId, null, loser, winner)
                         { Kind = PatchConflictKind.Text, Language = lang });
 
         return conflicts
@@ -221,6 +220,12 @@ public static class ConflictDetector
                               c.Language, c.FirstPatchIndex, c.SecondPatchIndex))
             .ToList();
     }
+
+    /// Every project that touches something contested, paired with the last one, which wins
+    /// (PatchMerger). Comparing only the first two named the wrong winner whenever a third project
+    /// touched it too, and never mentioned that one (GitHub issue 390).
+    private static IEnumerable<(int Loser, int Winner)> LosersToLast(List<int> indices) =>
+        indices.Distinct().Where(i => i != indices[^1]).Select(i => (i, indices[^1]));
 
     private static void Touch<TKey>(Dictionary<string, Dictionary<TKey, List<int>>> touches,
                                     string convName, TKey key, int projectIndex) where TKey : notnull

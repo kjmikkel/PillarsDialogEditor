@@ -183,15 +183,16 @@ public class PatchManagerViewModelTests
 
         Assert.True(vm.HasConflicts);
         var row = Assert.Single(vm.Conflicts);
-        Assert.Equal(PatchConflictKind.AddedNode, row.Conflict.Kind);
-        Assert.Equal(("Mod1", "Mod2"), (row.FirstProjectName, row.SecondProjectName));
+        Assert.Equal(PatchConflictKind.AddedNode, row.Kind);
+        var group = Assert.Single(vm.OverlapGroups);
+        Assert.Equal(("Mod2", "Mod1"), (group.Winner, group.Loser));
         Assert.All(vm.Entries, e => Assert.True(e.HasConflict));
     }
 
     [Fact]
     public void Analyse_RaisesConflictsChanged_SoTheViewShowsTheRows()
     {
-        // The conflict list is bound to Conflicts. Without a change notification the view
+        // The conflict list is bound to OverlapGroups. Without a change notification the view
         // kept the empty list it read at startup and showed only the "N conflicts" summary,
         // never which conversation or mods were involved (issue #80).
         var mod = new Dictionary<string, FieldChange> { ["DefaultText"] = new("\"a\"", "\"b\"") };
@@ -206,7 +207,7 @@ public class PatchManagerViewModelTests
         vm.Entries.Add(new PatchEntryViewModel("mod2.dialogproject", DialogProject.Empty("Mod2").WithPatch(Patch())));
 
         Assert.NotEmpty(vm.Conflicts);
-        Assert.Contains(nameof(PatchManagerViewModel.Conflicts), changed);
+        Assert.Contains(nameof(PatchManagerViewModel.OverlapGroups), changed);
     }
 
     [Fact]
@@ -222,8 +223,9 @@ public class PatchManagerViewModelTests
         vm.Entries.Add(new PatchEntryViewModel("mod1.dialogproject", DialogProject.Empty("Mod1").WithPatch(Edit("a"))));
         vm.Entries.Add(new PatchEntryViewModel("mod2.dialogproject", DialogProject.Empty("Mod2").WithPatch(Edit("b"))));
 
-        var row = Assert.Single(vm.Conflicts);
-        Assert.Equal(("Mod1", "Mod2"), (row.FirstProjectName, row.SecondProjectName));
+        Assert.Single(vm.Conflicts);
+        var group = Assert.Single(vm.OverlapGroups);
+        Assert.Equal(("Mod2", "Mod1"), (group.Winner, group.Loser));
         Assert.False(vm.Entries[0].HasConflict);
         Assert.True(vm.Entries[1].HasConflict);
         Assert.True(vm.Entries[2].HasConflict);

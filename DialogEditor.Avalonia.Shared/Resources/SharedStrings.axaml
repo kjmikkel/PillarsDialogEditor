@@ -58,6 +58,9 @@
     <sys:String x:Key="PatchManager_NoConflicts">No two mods change the same line.</sys:String>
     <sys:String x:Key="PatchManager_ConflictsFound_One">Two mods change the same line in 1 place — move the mod you want lower in the list.</sys:String>
     <sys:String x:Key="PatchManager_ConflictsFound_Other">Mods change the same line in {0} places — move the mod you want lower in the list.</sys:String>
+    <!-- Shown instead when every overlap is a line one mod removes: moving a mod can't bring it back. -->
+    <sys:String x:Key="PatchManager_RemovalsFound_One">A mod removes a line that another mod changes, in 1 place.</sys:String>
+    <sys:String x:Key="PatchManager_RemovalsFound_Other">Mods remove lines that other mods change, in {0} places.</sys:String>
     <sys:String x:Key="PatchManager_ApplySuccess_One">Installed 1 mod in {1}.</sys:String>
     <sys:String x:Key="PatchManager_ApplySuccess_Other">Installed {0} mods in {1}.</sys:String>
     <!-- Apply finished but left something out (GitHub issue 241). The headline replaces
@@ -77,26 +80,49 @@
     <sys:String x:Key="PatchManager_DamagedLoadOrder">this mod list file is damaged. Save your mod list again, or add the mods one by one.</sys:String>
     <sys:String x:Key="PatchManager_SaveLoadOrderError">Could not save the mod list: {0}</sys:String>
     <sys:String x:Key="PatchManager_LoadError">Could not load '{0}': {1}</sys:String>
-    <!-- One line of the conflict summary list. {0} is the conversation name, {1} the node
-         id, {2} the field the patches disagree about (or one of the PatchManager_*Field
-         markers below), {3} and {4} the names of the two clashing projects in load order.
-         The middle dots are separators, not words; reorder the holes as the language
-         needs. -->
-    <sys:String x:Key="PatchManager_ConflictRow">conversation '{0}' · node {1} · {2} · between '{3}' and '{4}'</sys:String>
-    <!-- Shown in place of a field name when one patch deletes the node another patch
-         modifies, so there is no single field to name. Display only - the conflict is
-         identified by its data, so any wording is safe. -->
-    <sys:String x:Key="PatchManager_DeletedField">(deleted)</sys:String>
-    <!-- Shown in place of a field name when two projects each add a NEW node under the same
-         id, so the later one replaces the earlier one entirely. Display only. -->
-    <sys:String x:Key="PatchManager_AddedNodeField">(added by both)</sys:String>
-    <!-- Shown in place of a field name when two projects add or change the same link.
-         {0} is the id of the node the link leads to (the row's node is where it starts). -->
-    <sys:String x:Key="PatchManager_LinkField">link to node {0}</sys:String>
-    <!-- Shown in place of a field name when two projects both rewrite the same line's text
-         in the same language, so the later one's text replaces the earlier one's.
-         {0} is the language code, e.g. "en" or "fr". Display only. -->
-    <sys:String x:Key="PatchManager_TextField">text ({0})</sys:String>
+    <!-- The overlap summary, one group per pair of mods (GitHub issue 390). {0} is how many places,
+         {1} the mod whose version ends up in the game, {2} the other one. -->
+    <sys:String x:Key="PatchManager_OverlapGroup_One">'{1}' wins over '{2}' in 1 place.</sys:String>
+    <sys:String x:Key="PatchManager_OverlapGroup_Other">'{1}' wins over '{2}' in {0} places.</sys:String>
+    <sys:String x:Key="PatchManager_OverlapRemoval_One">'{1}' removes 1 line that '{2}' changes. It stays removed in any order.</sys:String>
+    <sys:String x:Key="PatchManager_OverlapRemoval_Other">'{1}' removes {0} lines that '{2}' changes. They stay removed in any order.</sys:String>
+    <!-- Under a group: {1} is the name of a conversation, {0} how many of the group's places are in it. -->
+    <sys:String x:Key="PatchManager_OverlapConversation_One">{1}: 1 place</sys:String>
+    <sys:String x:Key="PatchManager_OverlapConversation_Other">{1}: {0} places</sys:String>
+    <!-- The button that opens a group's single lines, and what a screen reader calls it ({0} and {1} are the mods). -->
+    <sys:String x:Key="PatchManager_OverlapDetails">Details</sys:String>
+    <sys:String x:Key="PatchManager_OverlapDetailsName">Details: '{0}' and '{1}'</sys:String>
+    <!-- One line of a group's details. {0} is the conversation name, {1} the line's number, {2} what the
+         two mods disagree about: one of the PatchManager_*Field and PatchManager_Field_* texts below.
+         They are for someone who installs mods and has never opened the editor. -->
+    <sys:String x:Key="PatchManager_ConflictRow">{0}, line {1}: {2}</sys:String>
+    <!-- One mod removes the line another mod changes. -->
+    <sys:String x:Key="PatchManager_DeletedField">the whole line</sys:String>
+    <!-- Two mods each add a NEW line under the same number, so the later one replaces the earlier one entirely. -->
+    <sys:String x:Key="PatchManager_AddedNodeField">a new line with the same number in both mods</sys:String>
+    <!-- Two mods add or change the same link. {0} is the number of the line it leads to. -->
+    <sys:String x:Key="PatchManager_LinkField">how it leads to line {0}</sys:String>
+    <!-- Two mods rewrite the line's text in the same language. {0} is the language code, e.g. "en" or "fr". -->
+    <sys:String x:Key="PatchManager_TextField">the text ({0})</sys:String>
+    <!-- Single settings of a line. -->
+    <sys:String x:Key="PatchManager_Field_DefaultText">the text</sys:String>
+    <sys:String x:Key="PatchManager_Field_FemaleText">the text for a female character</sys:String>
+    <sys:String x:Key="PatchManager_Field_IsPlayerChoice">whether it is something you can choose to say</sys:String>
+    <sys:String x:Key="PatchManager_Field_SpeakerCategory">what kind of line it is</sys:String>
+    <sys:String x:Key="PatchManager_Field_SpeakerGuid">who says it</sys:String>
+    <sys:String x:Key="PatchManager_Field_ListenerGuid">who it is said to</sys:String>
+    <sys:String x:Key="PatchManager_Field_DisplayType">how it is shown on screen</sys:String>
+    <sys:String x:Key="PatchManager_Field_Persistence">how often it can appear</sys:String>
+    <sys:String x:Key="PatchManager_Field_ActorDirection">notes for the voice actor</sys:String>
+    <sys:String x:Key="PatchManager_Field_Comments">the writer's comments</sys:String>
+    <sys:String x:Key="PatchManager_Field_ExternalVO">which voice recording it plays</sys:String>
+    <sys:String x:Key="PatchManager_Field_HasVO">whether it has a voice recording</sys:String>
+    <sys:String x:Key="PatchManager_Field_HideSpeaker">whether the speaker's name is hidden</sys:String>
+    <sys:String x:Key="PatchManager_Field_Conditions">when it can appear</sys:String>
+    <sys:String x:Key="PatchManager_Field_Scripts">what happens when it is said</sys:String>
+    <sys:String x:Key="PatchManager_Field_LinkOrder">the order of the lines that follow</sys:String>
+    <!-- A setting with no text of its own above; {0} is its internal name. -->
+    <sys:String x:Key="PatchManager_Field_Other">another setting ({0})</sys:String>
     <sys:String x:Key="PatchManager_EntryConflict">⚠ changes the same lines as another mod</sys:String>
     <sys:String x:Key="PatchManager_EntryConflictDetail">Changes some of the same lines as another mod — move it lower to win, or higher to let the other mod win</sys:String>
     <sys:String x:Key="PatchManager_EntryLoadError">⚠ could not load</sys:String>
@@ -112,7 +138,8 @@
     <sys:String x:Key="ToolTip_MoveEntryUp">Move up: mods are installed top to bottom, so a mod lower in the list wins where two mods change the same line (in modding terms, it is later in the load order)</sys:String>
     <sys:String x:Key="ToolTip_MoveEntryDown">Move down: a mod lower in the list wins where two mods change the same line (in modding terms, it is later in the load order)</sys:String>
     <sys:String x:Key="ToolTip_RemoveEntry">Remove this mod from the list. It is uninstalled the next time you click Install mods.</sys:String>
-    <sys:String x:Key="ToolTip_PatchConflicts">Every line that two of your mods both change, and which two mods they are. The mod lower in the list above wins. Scroll with the mouse wheel, the arrow keys or Page Up and Page Down.</sys:String>
+    <sys:String x:Key="ToolTip_PatchConflicts">Which of your mods change the same lines, how often, and which one wins. The mod lower in the list above wins, but a line one mod removes stays removed. Scroll with the mouse wheel, the arrow keys or Page Up and Page Down.</sys:String>
+    <sys:String x:Key="ToolTip_PatchOverlapDetails">Lists each line both mods change, and what they change about it.</sys:String>
     <sys:String x:Key="ToolTip_ApplyPatches">Put the game's original files back, then install every mod in the list, top to bottom (the load order). Where two mods change the same line, the lower one wins. To uninstall a mod, remove it from the list and click Install mods again.</sys:String>
 
     <!-- FileType descriptions (used by file pickers) -->
