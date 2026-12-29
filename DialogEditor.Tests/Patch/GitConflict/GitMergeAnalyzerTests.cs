@@ -297,4 +297,55 @@ public class GitMergeAnalyzerTests
         Assert.Equal(MergeConflictKind.FieldEdit, c.Kind);
         Assert.Equal("Conditions", c.FieldName);
     }
+
+    // ── Content the merge used to drop without asking ─────────────────────
+
+    private static LinkEditSnapshot Link(int from, int to, int weight = 1) =>
+        new(from, to, weight, "ShowOnce", false);
+
+    private static DialogProject ProjectWithLinks(
+        LinkEditSnapshot[]? added = null, DeletedLink[]? deleted = null, ModifiedLink[]? modified = null)
+    {
+        var mod = new NodeModification(1, new Dictionary<string, FieldChange>(), added ?? [], deleted ?? [], modified ?? []);
+        return DialogProject.Empty("p").WithPatch(
+            new ConversationPatch("greeting", ConversationPatch.CurrentSchemaVersion, [], [], [mod]));
+    }
+
+    [Fact]
+    public void DifferentAddedLinksOnOneNode_AreAConflict()
+    {
+        var conflicts = GitMergeAnalyzer.Analyze(
+            ProjectWithLinks(added: [Link(1, 2)]), ProjectWithLinks(added: [Link(1, 3)]));
+
+        Assert.Equal(MergeConflictKind.ConversationLevel, Assert.Single(conflicts).Kind);
+    }
+
+    [Fact]
+    public void LinkDeletedOnlyByTheirs_IsAConflict()
+    {
+        var conflicts = GitMergeAnalyzer.Analyze(
+            ProjectWithLinks(added: [Link(1, 2)]), ProjectWithLinks(deleted: [new DeletedLink(5, false)]));
+
+        Assert.Equal(MergeConflictKind.ConversationLevel, Assert.Single(conflicts).Kind);
+    }
+
+    [Fact]
+    public void SameLinkModifiedDifferently_IsAConflict()
+    {
+        var conflicts = GitMergeAnalyzer.Analyze(
+            ProjectWithLinks(modified: [new ModifiedLink(5, 2, "ShowOnce")]),
+            ProjectWithLinks(modified: [new ModifiedLink(5, 9, "ShowOnce")]));
+
+        Assert.Equal(MergeConflictKind.ConversationLevel, Assert.Single(conflicts).Kind);
+    }
+
+    [Fact]
+    public void LinkEditsOnlyMineHas_AreNotAConflict()
+    {
+        // Theirs holds nothing the merge would lose: mine is the base and keeps its own links.
+        var conflicts = GitMergeAnalyzer.Analyze(
+            ProjectWithLinks(added: [Link(1, 2), Link(1, 3)]), ProjectWithLinks(added: [Link(1, 2)]));
+
+        Assert.Empty(conflicts);
+    }
 }

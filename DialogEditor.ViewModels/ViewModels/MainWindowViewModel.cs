@@ -1564,10 +1564,22 @@ public partial class MainWindowViewModel : ObservableObject
             return;
         }
 
-        if (conflicts.Count == 0)            // markers but sides agree — just load mine
+        if (conflicts.Count == 0)
         {
-            FinishLoad(mine, path);
-            ClearPendingConflict();
+            // Nothing contested is not the same as nothing different: each side may hold work the
+            // other lacks (another conversation, say), so combine them instead of opening one.
+            var combined = MergeBuilder.Build(mine, theirs, []);
+            FinishLoad(combined, path);
+            if (IsReadingMode)
+            {
+                // The markers are still in the file, which reading mode must not write. Pending
+                // makes the switch to editing reopen it here, where it is marked unsaved.
+                DeferConflict(path);
+                StatusText = Loc.Format("Status_ProjectOpenedReadOnlyDeferred", combined.Name);
+                return;
+            }
+            MarkMergedProjectUnsaved();
+            StatusText = Loc.Format("Status_ProjectGitConflictCombined", combined.Name);
             return;
         }
 
@@ -1582,16 +1594,14 @@ public partial class MainWindowViewModel : ObservableObject
             // Reading mode: the resolved project would be saved back over the file, so open the
             // local side as it is and offer the modal once the user switches to editing.
             FinishLoad(mine, path);
-            _pendingConflictPath        = path;
-            HasPendingConflictResolution = true;
+            DeferConflict(path);
             StatusText = Loc.Format("Status_ProjectOpenedReadOnlyDeferred", mine.Name);
             return;
         }
 
         if (offerDeferred)   // startup: don't auto-show the modal — offer a Resolve… action
         {
-            _pendingConflictPath        = path;
-            HasPendingConflictResolution = true;
+            DeferConflict(path);
             StatusText = Loc.FormatCount("Status_ProjectGitConflictPending", conflicts.Count, PathDisplay.ForDisplay(path));
             return;
         }
@@ -1606,12 +1616,24 @@ public partial class MainWindowViewModel : ObservableObject
         }
 
         FinishLoad(merged, path);
-        IsModified = true;   // open in memory; user Saves to write back to `path`
+        MarkMergedProjectUnsaved();
+        StatusText = Loc.Format("Status_ProjectGitConflictResolved", merged.Name);
+    }
+
+    /// The merged project is open in memory only; the user saves to write it over the markers.
+    private void MarkMergedProjectUnsaved()
+    {
+        IsModified = true;
         ClearPendingConflict();
         SaveCommand.NotifyCanExecuteChanged();
         SaveProjectCommand.NotifyCanExecuteChanged();
         SaveProjectAsCommand.NotifyCanExecuteChanged();
-        StatusText = Loc.Format("Status_ProjectGitConflictResolved", merged.Name);
+    }
+
+    private void DeferConflict(string path)
+    {
+        _pendingConflictPath         = path;
+        HasPendingConflictResolution = true;
     }
 
     private void FinishLoad(DialogProject loaded, string path)

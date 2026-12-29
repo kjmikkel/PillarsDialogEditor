@@ -624,4 +624,31 @@ public class Poe1ConversationSerializerTests
         var saved = Poe1ConversationParser.ParseXml(Poe1ConversationSerializer.Serialize(TwoNodeXml, canvas.BuildSnapshot()));
         Assert.Equal([2, 1], saved.First(n => n.NodeId == 0).Links.Select(l => l.ToNodeId));
     }
+
+    // The game declares SpeakerGuid and ListenerGuid as Guid, and XmlSerializer throws on an
+    // empty one, so the whole conversation fails to load. "Add node" and every importer make
+    // nodes with neither set.
+    [Fact]
+    public void Serialize_NewNodeWithoutSpeakerOrListener_WritesNoEmptyGuid()
+    {
+        var blank = Node(5, speaker: "") with { ListenerGuid = "" };
+        var xml   = Poe1ConversationSerializer.Serialize(TwoNodeXml, new ConversationEditSnapshot([Node(0), Node(1), blank]));
+
+        AssertNoEmptyGuid(xml);
+        var saved = Poe1ConversationParser.ParseXml(xml).Single(n => n.NodeId == 5);
+        Assert.Equal("", saved.SpeakerGuid);
+        Assert.Equal(SpeakerCategory.Npc, saved.SpeakerCategory);   // zeros would read back as Narrator
+    }
+
+    [Fact]
+    public void Serialize_ExistingNodeWithSpeakerCleared_WritesNoEmptyGuid()
+    {
+        var cleared = Node(0, speaker: "") with { ListenerGuid = "" };
+
+        AssertNoEmptyGuid(Poe1ConversationSerializer.Serialize(TwoNodeXml, new ConversationEditSnapshot([cleared, Node(1)])));
+    }
+
+    private static void AssertNoEmptyGuid(string xml) =>
+        Assert.DoesNotContain(XDocument.Parse(xml).Descendants(),
+            e => e.Name.LocalName is "SpeakerGuid" or "ListenerGuid" && e.Value.Length == 0);
 }
