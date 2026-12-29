@@ -466,7 +466,7 @@ Legend window can be moved outside the editor (useful on a second monitor).
 | `Delete` | Delete selected node |
 | `F5` | Test Patch |
 | `Shift+F5` | End Test and Restore Game Files |
-| `F6` / `Shift+F6` | Move to the next / previous pane (Conversations, Canvas, Node Details) |
+| `F6` / `Shift+F6` | Move to the next / previous open pane, from left to right |
 | `Ctrl+Shift+B` | Restore Backup (all conversations) |
 | `Escape` | Clear search / close browser flyout |
 

@@ -266,7 +266,7 @@
     <sys:String x:Key="Legend_Shortcut_Del_Desc">delete selected node</sys:String>
     <sys:String x:Key="Legend_Shortcut_F5_Desc">test patch</sys:String>
     <sys:String x:Key="Legend_Shortcut_ShiftF5_Desc">end the test and restore the game files</sys:String>
-    <sys:String x:Key="Legend_Shortcut_F6_Desc">move to the next pane: Conversations, Canvas, Node Details (Shift+F6 goes back)</sys:String>
+    <sys:String x:Key="Legend_Shortcut_F6_Desc">move to the next open pane, from left to right (Shift+F6 goes back)</sys:String>
     <sys:String x:Key="Legend_Shortcut_CtrlShiftB">Ctrl+Shift+B</sys:String>
     <sys:String x:Key="Legend_Shortcut_CtrlShiftB_Desc">restore the backup taken when you first opened the game folder</sys:String>
 
@@ -1720,6 +1720,9 @@ Remove it from the recent list?</sys:String>
     <sys:String x:Key="AutomationName_ParameterHelp">Parameter help</sys:String>
     <sys:String x:Key="AutomationName_ZoomIn">Zoom in</sys:String>
     <sys:String x:Key="AutomationName_Minimap">Canvas overview</sys:String>
+    <!-- Read out when Tab or F6 lands on the canvas with no node selected -->
+    <sys:String x:Key="AutomationName_Canvas">Conversation canvas</sys:String>
+    <sys:String x:Key="AutomationHelp_Canvas">Arrow keys move between lines. L steps through the selected line's links. Enter opens the line in Node Details.</sys:String>
     <sys:String x:Key="AutomationName_ZoomOut">Zoom out</sys:String>
     <sys:String x:Key="AutomationName_JumpToRoot">Jump to root node</sys:String>
     <sys:String x:Key="AutomationName_AddAnnotation">Add annotation</sys:String>
