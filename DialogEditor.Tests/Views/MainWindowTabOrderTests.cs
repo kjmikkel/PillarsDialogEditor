@@ -64,16 +64,23 @@ public class MainWindowTabOrderTests : IDisposable
         typeof(MainWindow).GetMethod("BuildDock", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(window, [vm]);
         Dispatcher.UIThread.RunJobs();
         var stops = Walk(window);
-        window.Close();
-        for (var i = 0; i < stops.Count; i++) _out.WriteLine($"{i + 1}: {Describe(stops[i])}");
-
+        // Read before closing: styles that set a name let go of it when the window closes.
         var names = stops.Select(c => ControlAutomationPeer.CreatePeerForElement(c).GetName()).ToList();
+        for (var i = 0; i < stops.Count; i++) _out.WriteLine($"{i + 1}: {Describe(stops[i])}");
+        window.Close();
+
         int At(string name)
         {
             var i = names.IndexOf(name);
             Assert.True(i >= 0, $"'{name}' is not a Tab stop: {string.Join(" → ", names)}");
             return i;
         }
+
+        // GitHub issue 385: Tab onto the canvas announced nothing about what it is.
+        // A type name is what a button with a picture for content reports when nobody named it.
+        var unnamed = stops.Zip(names).Where(s => string.IsNullOrWhiteSpace(s.Second) || s.Second.StartsWith("Avalonia."));
+        Assert.True(!unnamed.Any(), "Tab stops without a name: "
+            + string.Join(", ", unnamed.Select(s => $"{s.First.GetType().Name} '{s.First.Name}'")));
 
         Assert.Equal("File", names[0]);
         var order = new[]

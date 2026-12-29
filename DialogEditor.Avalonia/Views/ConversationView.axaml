@@ -215,6 +215,8 @@
                                  KeyUp="Editor_KeyUp"
                                  GotFocus="Editor_GotFocus"
                                  PointerPressed="Editor_PointerPressed"
+                                 AutomationProperties.Name="{DynamicResource AutomationName_Canvas}"
+                                 AutomationProperties.HelpText="{DynamicResource AutomationHelp_Canvas}"
                                  IsTabStop="True">
                 <ctrl:CanvasEditor.ContextMenu>
                     <ContextMenu AutomationProperties.AutomationId="CanvasContextMenu">

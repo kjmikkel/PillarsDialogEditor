@@ -19,8 +19,8 @@ using Xunit;
 
 namespace DialogEditor.Tests.Views;
 
-/// GitHub issue 262: F6 / Shift+F6 move focus between the panes (Conversations → Canvas →
-/// Node Details), the platform's pane key. Ending a test moved to Shift+F5, beside F5.
+/// GitHub issue 262: F6 / Shift+F6 move focus between the open panes, left to right: the
+/// platform's pane key. Ending a test moved to Shift+F5, beside F5.
 public class MainWindowPaneCycleTests : IDisposable
 {
     private readonly string _settingsPath;
@@ -65,7 +65,7 @@ public class MainWindowPaneCycleTests : IDisposable
     private static Type? FocusedPane(Window w)
     {
         var focused = w.FocusManager?.GetFocusedElement() as Visual;
-        Type[] panes = [typeof(GameBrowserView), typeof(ConversationView), typeof(NodeDetailView)];
+        Type[] panes = [typeof(GameBrowserView), typeof(GameStateView), typeof(ConversationView), typeof(NodeDetailView), typeof(ConditionSearchView)];
         return panes.FirstOrDefault(t => focused?.GetSelfAndVisualAncestors().Any(a => a.GetType() == t) == true);
     }
 
@@ -82,6 +82,34 @@ public class MainWindowPaneCycleTests : IDisposable
             Press(RawInputModifiers.None);  Assert.Equal(typeof(NodeDetailView),   FocusedPane(w));
             Press(RawInputModifiers.None);  Assert.Equal(typeof(GameBrowserView),  FocusedPane(w));
             Press(RawInputModifiers.Shift); Assert.Equal(typeof(NodeDetailView),   FocusedPane(w));
+        }
+        finally { w.Close(); }
+    }
+
+    // GitHub issue 385: F6 only knew the three default tabs, so it skipped a side whose other tab was active.
+    [AvaloniaFact]
+    public void F6_StopsAtWhicheverTabIsActiveOnEachSide()
+    {
+        var w = Open();
+        try
+        {
+            void Click(string handler) => typeof(MainWindow)
+                .GetMethod(handler, BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(w, [null, null]);
+            void Press(RawInputModifiers m) { w.KeyPress(Key.F6, m, PhysicalKey.F6, null); Dispatcher.UIThread.RunJobs(); }
+
+            Click("ShowGameStateTool_Click");
+            Click("ShowConditionSearchTool_Click");
+            Dispatcher.UIThread.RunJobs();
+            w.UpdateLayout();
+            Assert.Contains(w.GetVisualDescendants(), v => v is GameStateView);
+            Assert.Contains(w.GetVisualDescendants(), v => v is ConditionSearchView);
+            w.GetVisualDescendants().OfType<ConversationView>().Single().FocusEditor();
+
+            Press(RawInputModifiers.None);  Assert.Equal(typeof(ConditionSearchView), FocusedPane(w));
+            Press(RawInputModifiers.None);  Assert.Equal(typeof(GameStateView),       FocusedPane(w));
+            Press(RawInputModifiers.None);  Assert.Equal(typeof(ConversationView),    FocusedPane(w));
+            Press(RawInputModifiers.Shift); Assert.Equal(typeof(GameStateView),       FocusedPane(w));
+            Press(RawInputModifiers.Shift); Assert.Equal(typeof(ConditionSearchView), FocusedPane(w));
         }
         finally { w.Close(); }
     }

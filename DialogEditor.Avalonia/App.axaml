@@ -82,6 +82,13 @@
         <Style Selector="dock|ToolTabStrip /template/ ScrollViewer#PART_ScrollViewer">
             <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
         </Style>
+
+        <!-- GitHub issue 385: these two put focus on the text box in their template, which has no name of
+             its own, so a screen reader said only "edit". It takes the name and help of its owner. -->
+        <Style Selector="AutoCompleteBox /template/ TextBox#PART_TextBox, NumericUpDown /template/ TextBox#PART_TextBox">
+            <Setter Property="AutomationProperties.Name" Value="{Binding (AutomationProperties.Name), RelativeSource={RelativeSource TemplatedParent}}"/>
+            <Setter Property="AutomationProperties.HelpText" Value="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource TemplatedParent}}"/>
+        </Style>
     </Application.Styles>
 
     <Application.Resources>

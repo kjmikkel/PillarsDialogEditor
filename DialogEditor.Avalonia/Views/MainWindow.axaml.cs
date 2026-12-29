@@ -404,27 +404,31 @@ public partial class MainWindow : Window
     private ConversationView? FindCanvasView() => FindDockedView<ConversationView>();
 
     /// F6 / Shift+F6 (GitHub issue 262): move focus to the next or previous pane in reading
-    /// order. Each pane names the control to land on; a pane that is closed, or whose control
-    /// can't take focus and has no other Tab stop, is skipped.
+    /// order. All five are listed, and one that isn't showing is skipped: closed, or behind the
+    /// other tab on its side (GitHub issue 385). A null target lands on the pane's first Tab stop,
+    /// as does a target that can't take focus.
     private void CyclePane(bool backwards)
     {
-        (Control? View, string Target)[] panes =
+        (Control? View, string? Target)[] panes =
         [
-            (FindDockedView<GameBrowserView>(), "FilterBox"),
-            (FindCanvasView(),                  "Editor"),
-            (FindDetailView(),                  "DefaultTextBox"),
+            (FindDockedView<GameBrowserView>(),     "FilterBox"),
+            (FindDockedView<GameStateView>(),       null),
+            (FindCanvasView(),                      "Editor"),
+            (FindDetailView(),                      "DefaultTextBox"),
+            (FindDockedView<ConditionSearchView>(), null),
         ];
         var current = Array.FindIndex(panes, p => p.View?.IsKeyboardFocusWithin == true);
         for (var step = 1; step <= panes.Length; step++)
         {
             var (view, target) = panes[PaneCycle.Next(current, step, panes.Length, backwards)];
-            if (view is not null && FocusPane(view, target)) return;
+            if (view is { IsEffectivelyVisible: true } && FocusPane(view, target)) return;
         }
     }
 
-    private static bool FocusPane(Control view, string target)
+    private static bool FocusPane(Control view, string? target)
     {
-        if (view.FindControl<Control>(target) is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true } preferred
+        if (target is not null
+            && view.FindControl<Control>(target) is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true } preferred
             && preferred.Focus(NavigationMethod.Tab))
             return true;
         // Fall back to the pane's first Tab stop, if it has one inside it.
