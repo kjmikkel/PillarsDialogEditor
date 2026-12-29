@@ -5,7 +5,12 @@ namespace DialogEditor.Avalonia.Views;
 
 public partial class TextTagValidationWindow : Window
 {
-    public TextTagValidationWindow() => InitializeComponent();
+    public TextTagValidationWindow()
+    {
+        InitializeComponent();
+        HintBar.AttachTo(this);
+        CloseButton.Click += (_, _) => Close();
+    }
 
     public TextTagValidationWindow(TextTagValidationViewModel viewModel) : this()
         => DataContext = viewModel;

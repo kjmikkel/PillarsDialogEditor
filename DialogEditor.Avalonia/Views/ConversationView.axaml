@@ -192,13 +192,13 @@
                 IsVisible="{Binding ShowStartNodeWarning}">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
-                    <Button Content="{DynamicResource Canvas_ChooseStartNode}"
+                    <Button Classes="secondary" Content="{DynamicResource Canvas_ChooseStartNode}"
                             Command="{Binding ChooseStartNodeCommand}"
                             IsVisible="{Binding CanMakeStartNode}"
                             ToolTip.Tip="{DynamicResource ToolTip_ChooseStartNode}"
                             AutomationProperties.Name="{DynamicResource Canvas_ChooseStartNode}"
                             AutomationProperties.HelpText="{DynamicResource ToolTip_ChooseStartNode}"/>
-                    <Button Content="{DynamicResource Canvas_CancelChooseStartNode}"
+                    <Button Classes="secondary" Content="{DynamicResource Canvas_CancelChooseStartNode}"
                             Command="{Binding CancelChooseStartNodeCommand}"
                             IsVisible="{Binding IsChoosingStartNode}"
                             ToolTip.Tip="{DynamicResource ToolTip_CancelChooseStartNode}"

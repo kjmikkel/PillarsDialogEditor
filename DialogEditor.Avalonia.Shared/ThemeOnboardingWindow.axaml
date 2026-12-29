@@ -117,25 +117,22 @@
                             </Border>
                         </StackPanel>
 
-                        <!-- Button-style samples. Decorative only (IsEnabled="False"): they
-                             demonstrate the retinted button brushes but trigger nothing, so
-                             they carry no tooltip/AutomationProperties. -->
+                        <!-- Button-style samples. A picture of buttons, not buttons: they can't be
+                             clicked, focused or read out, so they carry no tooltip. Not
+                             IsEnabled="False", which painted all three the same grey (issue 389). -->
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="{DynamicResource ThemeOnboarding_Button_Primary}"
-                                    Background="{DynamicResource Brush.Button.Primary.Background}"
-                                    Foreground="{DynamicResource Brush.Text.OnAccent}"
-                                    BorderThickness="0" Padding="12,5" FontSize="{DynamicResource FontSize.Label}"
-                                    IsEnabled="False"/>
-                            <Button Content="{DynamicResource ThemeOnboarding_Button_Destructive}"
-                                    Background="{DynamicResource Brush.Button.Destructive.Background}"
-                                    Foreground="{DynamicResource Brush.Text.OnAccent}"
-                                    BorderThickness="0" Padding="12,5" FontSize="{DynamicResource FontSize.Label}"
-                                    IsEnabled="False"/>
-                            <Button Content="{DynamicResource ThemeOnboarding_Button_Plain}"
-                                    Background="{DynamicResource Brush.Toolbar.Button.Background}"
-                                    Foreground="{DynamicResource Brush.Toolbar.Button.Foreground}"
-                                    BorderThickness="0" Padding="12,5" FontSize="{DynamicResource FontSize.Label}"
-                                    IsEnabled="False"/>
+                            <Button Classes="primary" Content="{DynamicResource ThemeOnboarding_Button_Primary}"
+                                    Padding="12,5" FontSize="{DynamicResource FontSize.Label}"
+                                    Focusable="False" IsHitTestVisible="False"
+                                    AutomationProperties.AccessibilityView="Raw"/>
+                            <Button Classes="destructive" Content="{DynamicResource ThemeOnboarding_Button_Destructive}"
+                                    Padding="12,5" FontSize="{DynamicResource FontSize.Label}"
+                                    Focusable="False" IsHitTestVisible="False"
+                                    AutomationProperties.AccessibilityView="Raw"/>
+                            <Button Classes="secondary" Content="{DynamicResource ThemeOnboarding_Button_Plain}"
+                                    Padding="12,5" FontSize="{DynamicResource FontSize.Label}"
+                                    Focusable="False" IsHitTestVisible="False"
+                                    AutomationProperties.AccessibilityView="Raw"/>
                         </StackPanel>
 
                     </StackPanel>

@@ -65,7 +65,7 @@
                     Background="{DynamicResource Brush.Button.Confirm.Background}"
                     Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
                     Padding="16,6" Margin="8,0,0,0"/>
-            <Button Content="{DynamicResource RepBalance_Cancel}"
+            <Button Classes="secondary" Content="{DynamicResource RepBalance_Cancel}"
                     Command="{Binding CancelCommand}"
                     IsVisible="{Binding IsBusy}"
                     ToolTip.Tip="{DynamicResource RepBalance_Tip_Cancel}"
@@ -155,9 +155,12 @@
 
         <!-- ── Status line + focus hint bar ──────────────────────────────────── -->
         <StackPanel Grid.Row="2">
-            <TextBlock Text="{Binding StatusText}"
-                       Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}"
-                       Margin="0,6,0,0"/>
+            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}"/>
+                <Button Classes="secondary" Grid.Column="1" x:Name="CloseButton"
+                        Content="{DynamicResource Button_Close}" Padding="16,5" Margin="8,0,0,0"/>
+            </Grid>
             <shared:FocusHintBar x:Name="HintBar"/>
         </StackPanel>
 

@@ -651,12 +651,12 @@
                                ToolTip.Tip="{DynamicResource ToolTip_AliasShared}"
                                Margin="0,1,0,2"/>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4" IsVisible="{Binding !IsReadingMode}">
-                        <Button Content="{DynamicResource NodeDetail_AliasChange}"
+                        <Button Classes="secondary" Content="{DynamicResource NodeDetail_AliasChange}"
                                 Command="{Binding PickVoAliasCommand}"
                                 Padding="6,2"
                                 ToolTip.Tip="{DynamicResource ToolTip_AliasChange}"
                                 AutomationProperties.HelpText="{DynamicResource ToolTip_AliasChange}"/>
-                        <Button Content="{DynamicResource NodeDetail_AliasClear}"
+                        <Button Classes="secondary" Content="{DynamicResource NodeDetail_AliasClear}"
                                 Command="{Binding ClearVoAliasCommand}"
                                 Padding="6,2" Margin="4,0,0,0"
                                 ToolTip.Tip="{DynamicResource ToolTip_AliasClear}"
@@ -667,7 +667,7 @@
                 <!-- Entry point when no alias is set (PoE2 only — hidden on PoE1
                      where ExternalVO is empty on all 40,991 shipped nodes). -->
                 <StackPanel IsVisible="{Binding !IsReadingMode}">
-                <Button Content="{DynamicResource NodeDetail_ReuseVoButton}"
+                <Button Classes="secondary" Content="{DynamicResource NodeDetail_ReuseVoButton}"
                         Command="{Binding PickVoAliasCommand}"
                         IsVisible="{Binding CanStartVoAliasPick}"
                         Padding="6,2" Margin="0,2,0,4"
@@ -689,13 +689,13 @@
                                FontSize="{DynamicResource FontSize.Small}"
                                VerticalAlignment="Center"/>
                     <!-- Play buttons — only when vgmstream-cli is present and the file is found -->
-                    <Button Content="{Binding PlayPrimaryLabel}"
+                    <Button Classes="secondary" Content="{Binding PlayPrimaryLabel}"
                             Command="{Binding PlayPrimaryCommand}"
                             IsVisible="{Binding CanPlayAudio}"
                             ToolTip.Tip="{Binding PlayPrimaryTooltip}"
                             AutomationProperties.HelpText="{Binding PlayPrimaryTooltip}"
                             Margin="8,0,0,0" Padding="6,2"/>
-                    <Button Content="{Binding PlayFemLabel}"
+                    <Button Classes="secondary" Content="{Binding PlayFemLabel}"
                             Command="{Binding PlayFemCommand}"
                             IsVisible="{Binding CanPlayFem}"
                             ToolTip.Tip="{Binding PlayFemTooltip}"
@@ -706,13 +706,13 @@
                 <!-- Import button — visible for all PoE2 nodes (even before HasVO is set);
                      disabled when the project is unsaved so the tooltip explains why. -->
                 <StackPanel IsVisible="{Binding !IsReadingMode}">
-                <Button Content="🎤"
+                <Button Classes="secondary" Content="{DynamicResource NodeDetail_ImportVoButton}"
                         Command="{Binding ImportVoCommand}"
                         IsVisible="{Binding IsVoImportVisible}"
                         ToolTip.Tip="{Binding ImportVoTooltip}"
                         AutomationProperties.Name="{DynamicResource AutomationName_VoImport}"
                         AutomationProperties.HelpText="{Binding ImportVoTooltip}"
-                        Margin="0,2,0,4" Padding="8,3"/>
+                        Margin="0,2,0,4" Padding="6,2"/>
                 </StackPanel>
                     </StackPanel>
                 </Expander>

@@ -16,5 +16,6 @@ public partial class TagReferenceWindow : Window
     {
         InitializeComponent();
         DataContext = viewModel;
+        CloseButton.Click += (_, _) => Close();
     }
 }

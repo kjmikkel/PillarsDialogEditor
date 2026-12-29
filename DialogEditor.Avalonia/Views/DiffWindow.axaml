@@ -28,7 +28,10 @@
         </Style>
     </Window.Styles>
 
-    <DockPanel Margin="12">
+    <!-- Close and the hint bar sit outside the DockPanel: docked inside it they would have to be declared
+         before the lists, and so come before them in the Tab order. -->
+    <Grid RowDefinitions="*,Auto,Auto" Margin="12">
+    <DockPanel>
 
         <!-- ── Endpoint selectors ─────────────────────────────────────── -->
         <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
@@ -99,7 +102,7 @@
                            Foreground="{DynamicResource Brush.Text.Primary}"
                            FontSize="{DynamicResource FontSize.Label}"
                            VerticalAlignment="Center"/>
-                <Button Grid.Column="1"
+                <Button Classes="secondary" Grid.Column="1"
                         Content="{DynamicResource DiffIntro_GotIt}"
                         Click="IntroBanner_GotIt_Click"
                         ToolTip.Tip="{DynamicResource ToolTip_DiffIntro_GotIt}"
@@ -119,11 +122,11 @@
         <!-- ── Apply bar ──────────────────────────────────────────────── -->
         <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush.Surface.Inset}" Padding="8,6" Margin="0,6,0,0">
             <DockPanel>
-                <Button DockPanel.Dock="Right" Content="{DynamicResource Diff_BringInButton}"
+                <Button Classes="secondary" DockPanel.Dock="Right" Content="{DynamicResource Diff_BringInButton}"
                         Command="{Binding ApplyCommand}"
                         ToolTip.Tip="{DynamicResource ToolTip_Diff_BringIn}"
                         AutomationProperties.HelpText="{DynamicResource ToolTip_Diff_BringIn}"/>
-                <Button DockPanel.Dock="Right" Content="{DynamicResource Diff_UndoBringIn}"
+                <Button Classes="secondary" DockPanel.Dock="Right" Content="{DynamicResource Diff_UndoBringIn}"
                         Click="UndoBringIn_Click" Margin="0,0,8,0"
                         ToolTip.Tip="{DynamicResource ToolTip_Diff_UndoBringIn}"
                         AutomationProperties.HelpText="{DynamicResource ToolTip_Diff_UndoBringIn}"/>
@@ -163,9 +166,6 @@
                 </ItemsControl>
             </StackPanel>
         </Expander>
-
-        <!-- Focus hint bar (Gaps item 13) -->
-        <shared:FocusHintBar DockPanel.Dock="Bottom" x:Name="HintBar"/>
 
         <!-- ── Main area: list + detail ───────────────────────────────── -->
         <Grid>
@@ -256,7 +256,7 @@
                     <TextBlock Text="{DynamicResource Diff_LegendChanged}" Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Small}" VerticalAlignment="Center"/>
                     <Border Width="10" Height="10" Background="{DynamicResource Brush.Text.Status.Removed}" VerticalAlignment="Center"/>
                     <TextBlock Text="{DynamicResource Diff_LegendRemoved}" Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Small}" VerticalAlignment="Center"/>
-                    <Button Content="{DynamicResource Diff_HelpButton}" Click="Help_Click"
+                    <Button Classes="secondary" Content="{DynamicResource Diff_HelpButton}" Click="Help_Click"
                             AutomationProperties.Name="{DynamicResource AutomationName_DiffHelp}"
                             ToolTip.Tip="{DynamicResource ToolTip_Diff_Help}"
                             AutomationProperties.HelpText="{DynamicResource ToolTip_Diff_Help}"/>
@@ -377,4 +377,11 @@
         </Grid>
 
     </DockPanel>
+    <Button Classes="secondary" Grid.Row="1" x:Name="CloseButton"
+            Content="{DynamicResource Button_Close}"
+            HorizontalAlignment="Right" Padding="16,5" Margin="0,8,0,0"/>
+
+    <!-- Focus hint bar (Gaps item 13) -->
+    <shared:FocusHintBar Grid.Row="2" x:Name="HintBar"/>
+    </Grid>
 </Window>

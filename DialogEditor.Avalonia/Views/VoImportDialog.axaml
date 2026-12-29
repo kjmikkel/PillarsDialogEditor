@@ -82,13 +82,13 @@
                            Text="{DynamicResource VoImport_NoFileChosen}"
                            Foreground="{DynamicResource Brush.Text.Secondary}"
                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                <Button    Grid.Column="2" Content="{DynamicResource VoImport_Browse}"
+                <Button Classes="secondary"    Grid.Column="2" Content="{DynamicResource VoImport_Browse}"
                            Click="BrowsePrimary_Click"
                            ToolTip.Tip="{DynamicResource ToolTip_VoImportBrowse_Primary}"
                            AutomationProperties.HelpText="{DynamicResource ToolTip_VoImportBrowse_Primary}"
                            AutomationProperties.Name="{DynamicResource AutomationName_VoImportBrowse_Primary}"
                            Margin="6,0,4,0"/>
-                <Button    Grid.Column="3" x:Name="ClearPrimaryButton"
+                <Button Classes="secondary"    Grid.Column="3" x:Name="ClearPrimaryButton"
                            Content="{DynamicResource VoImport_Clear}"
                            Click="ClearPrimary_Click"
                            IsVisible="False"
@@ -131,13 +131,13 @@
                            Text="{DynamicResource VoImport_NoFileChosen}"
                            Foreground="{DynamicResource Brush.Text.Secondary}"
                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                <Button    Grid.Column="2" Content="{DynamicResource VoImport_Browse}"
+                <Button Classes="secondary"    Grid.Column="2" Content="{DynamicResource VoImport_Browse}"
                            Click="BrowseFem_Click"
                            ToolTip.Tip="{DynamicResource ToolTip_VoImportBrowse_Fem}"
                            AutomationProperties.HelpText="{DynamicResource ToolTip_VoImportBrowse_Fem}"
                            AutomationProperties.Name="{DynamicResource AutomationName_VoImportBrowse_Fem}"
                            Margin="6,0,4,0"/>
-                <Button    Grid.Column="3" x:Name="ClearFemButton"
+                <Button Classes="secondary"    Grid.Column="3" x:Name="ClearFemButton"
                            Content="{DynamicResource VoImport_Clear}"
                            Click="ClearFem_Click"
                            IsVisible="False"
@@ -181,7 +181,7 @@
             <TextBlock Text="{DynamicResource VoImport_NoWwise}"
                        Foreground="{DynamicResource Brush.Severity.Warning}"
                        FontSize="{DynamicResource FontSize.Small}"/>
-            <Button    x:Name="DownloadWwiseButton"
+            <Button Classes="secondary"    x:Name="DownloadWwiseButton"
                        Content="{DynamicResource VoImport_DownloadWwise}"
                        Click="DownloadWwise_Click"
                        HorizontalAlignment="Left"
@@ -192,10 +192,10 @@
 
         <!-- OK / Cancel -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button x:Name="OkButton"
+            <Button Classes="primary" x:Name="OkButton"
                     Content="{DynamicResource VoImport_ImportButton}"
                     Click="Ok_Click" IsDefault="True" IsEnabled="False"/>
-            <Button Content="{DynamicResource Button_Cancel}" Click="Cancel_Click" IsCancel="True"/>
+            <Button Classes="secondary" Content="{DynamicResource Button_Cancel}" Click="Cancel_Click" IsCancel="True"/>
         </StackPanel>
 
     </StackPanel>

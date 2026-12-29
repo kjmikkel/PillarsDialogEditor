@@ -17,7 +17,7 @@
         <!-- Always there, off until there is something to undo, so nothing below jumps when Clear all
              is pressed. Wraps, because the panel can be narrower than the two labels in some languages. -->
         <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
-          <Button Content="{DynamicResource GameState_ClearAll}" Command="{Binding ClearAllCommand}"
+          <Button Classes="secondary" Content="{DynamicResource GameState_ClearAll}" Command="{Binding ClearAllCommand}"
                   Padding="14,6"
                   AutomationProperties.Name="{DynamicResource GameState_ClearAll}"
                   ToolTip.Tip="{DynamicResource GameState_Tip_ClearAll}"

@@ -6,6 +6,7 @@
         Icon="avares://DialogEditor.Avalonia/Assets/app.ico"
         Width="600" Height="680" MinWidth="440" MinHeight="360" CanResize="True"
         ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
         shared:EscapeCloses.IsEnabled="True">
     <Window.Resources>
         <!-- One shared row template for all three sections. -->
@@ -40,7 +41,8 @@
         </DataTemplate>
     </Window.Resources>
 
-    <DockPanel Margin="14,12">
+    <Grid RowDefinitions="*,Auto" Margin="14,12">
+    <DockPanel>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
             <!-- Min, not fixed, sizes (issue 177): the text follows the font scale. -->
             <TextBox MinWidth="280"
@@ -94,4 +96,8 @@
             </StackPanel>
         </ScrollViewer>
     </DockPanel>
+    <Button Classes="secondary" Grid.Row="1" x:Name="CloseButton"
+            Content="{DynamicResource Button_Close}"
+            HorizontalAlignment="Right" Padding="16,5" Margin="0,8,0,0"/>
+    </Grid>
 </Window>

@@ -27,6 +27,7 @@ public partial class SpeakerLineBrowserWindow : Window
     {
         InitializeComponent();
         HintBar.AttachTo(this);
+        CloseButton.Click += (_, _) => Close();
     }
 
     public SpeakerLineBrowserWindow(SpeakerLineBrowserViewModel vm) : this()

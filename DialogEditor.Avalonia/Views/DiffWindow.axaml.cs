@@ -13,6 +13,7 @@ public partial class DiffWindow : Window
     {
         InitializeComponent();
         HintBar.AttachTo(this);
+        CloseButton.Click += (_, _) => Close();
         if (!AppSettings.DiffWindowSeen)
         {
             AppSettings.DiffWindowSeen = true;
@@ -28,8 +29,10 @@ public partial class DiffWindow : Window
     private void Help_Click(object? sender, RoutedEventArgs e)
     {
         if (_helpWindow is null || !_helpWindow.IsVisible)
+        {
             _helpWindow = new DiffHelpWindow();
-        _helpWindow.Show();
+            _helpWindow.Show(this);
+        }
         _helpWindow.Activate();
     }
 

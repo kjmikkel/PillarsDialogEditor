@@ -101,13 +101,13 @@
         <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
                     Orientation="Horizontal" HorizontalAlignment="Right"
                     Spacing="8" Margin="0,8,0,0">
-            <Button x:Name="OkButton"
+            <Button Classes="primary" x:Name="OkButton"
                     Content="{DynamicResource AliasPicker_OkButton}"
                     Click="Ok_Click" IsDefault="True"
                     IsEnabled="{Binding SelectedRow.IsPickable, FallbackValue=False}"
                     ToolTip.Tip="{DynamicResource ToolTip_AliasPickerOk}"
                     AutomationProperties.HelpText="{DynamicResource ToolTip_AliasPickerOk}"/>
-            <Button Content="{DynamicResource AliasPicker_CancelButton}"
+            <Button Classes="secondary" Content="{DynamicResource AliasPicker_CancelButton}"
                     Click="Cancel_Click" IsCancel="True"/>
         </StackPanel>
     </Grid>
