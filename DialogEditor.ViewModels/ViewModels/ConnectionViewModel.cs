@@ -145,6 +145,11 @@ public partial class ConnectionViewModel : ObservableObject
     /// Where the number sits: a point on this link's own curve near the source (see <see cref="LinkLabelGeometry"/>).
     public LayoutPoint LinkPositionLabelPoint => LinkLabelGeometry.LabelPoint(Source.Anchor, Target.Anchor);
 
+    /// Where the ✕ of a link that cannot fire sits (GitHub issue 386): the middle of the link. The curve is
+    /// symmetrical about the midpoint of its ends, so it always passes through it.
+    public LayoutPoint CannotFireMarkPoint =>
+        new((Source.Anchor.X + Target.Anchor.X) / 2, (Source.Anchor.Y + Target.Anchor.Y) / 2);
+
     // The canvas attaches these while the link is in Connections and detaches when it leaves. The
     // connectors outlive a deleted link, so the link must not subscribe on its own.
     internal void AttachAnchors()
@@ -161,8 +166,9 @@ public partial class ConnectionViewModel : ObservableObject
 
     private void OnAnchorChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(ConnectorViewModel.Anchor))
-            OnPropertyChanged(nameof(LinkPositionLabelPoint));
+        if (e.PropertyName != nameof(ConnectorViewModel.Anchor)) return;
+        OnPropertyChanged(nameof(LinkPositionLabelPoint));
+        OnPropertyChanged(nameof(CannotFireMarkPoint));
     }
 
     /// Screen-reader name of the link: its two ends, so a writer can tell the links of a node apart (issue 361).

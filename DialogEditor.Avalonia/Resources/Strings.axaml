@@ -221,7 +221,7 @@
     <sys:String x:Key="Legend_Never">ShowNever</sys:String>
     <sys:String x:Key="Legend_Never_Desc"> — never shown to the player</sys:String>
     <sys:String x:Key="Legend_CannotFire">Can't fire</sys:String>
-    <sys:String x:Key="Legend_CannotFire_Desc"> — ruled out by the game state or an earlier link</sys:String>
+    <sys:String x:Key="Legend_CannotFire_Desc"> (✕) — ruled out by the game state or an earlier link</sys:String>
 
     <!-- ─── Legend panel — node type descriptions ─────────────────────── -->
     <sys:String x:Key="Legend_NpcLine">NPC line</sys:String>
@@ -237,7 +237,7 @@
     <sys:String x:Key="Legend_ShowOnce_Help">This colour marks connections that are shown to the player only once and hidden after they're selected.</sys:String>
     <sys:String x:Key="Legend_Always_Help">This colour marks connections that remain available to the player even after selection.</sys:String>
     <sys:String x:Key="Legend_Never_Help">This colour marks connections that are never shown to the player.</sys:String>
-    <sys:String x:Key="Legend_CannotFire_Help">Faded connections cannot fire under the game state assumed in View ▸ Game State, because the link's own conditions, or the conditions on the line it leads to, definitely fail. Links whose conditions the state cannot settle stay at full strength. A connection also fades when an earlier link from the same line always passes, because the game takes the first link that passes.</sys:String>
+    <sys:String x:Key="Legend_CannotFire_Help">Faded connections with a ✕ cannot fire under the game state assumed in View ▸ Game State, because the link's own conditions, or the conditions on the line it leads to, definitely fail. Links whose conditions the state cannot settle stay at full strength. A connection also fades when an earlier link from the same line always passes, because the game takes the first link that passes.</sys:String>
     <sys:String x:Key="Legend_NpcLine_Help">This colour marks NPC dialogue lines on the canvas.</sys:String>
     <sys:String x:Key="Legend_PlayerChoice_Help">This colour marks player choice options on the canvas, also marked with a ✦ symbol.</sys:String>
     <sys:String x:Key="Legend_Narrator_Help">This colour marks narrator text nodes on the canvas.</sys:String>

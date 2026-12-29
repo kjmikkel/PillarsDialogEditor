@@ -45,6 +45,7 @@ Palette.Dark	Palette.Canvas.Base	#FF2B2B2B
 Palette.Dark	Palette.Canvas.Grid	#FF3A3A3A
 Palette.Dark	Palette.Connection.Base	#FFAAAAAA
 Palette.Dark	Palette.Connection.Highlight	#FFFFFFFF
+Palette.Dark	Palette.Connection.Never	#FF808080
 Palette.Dark	Palette.Control.Background	#FF333333
 Palette.Dark	Palette.Cream.100	#FFFFF8DC
 Palette.Dark	Palette.Crimson.700	#FF7B241C
@@ -151,6 +152,7 @@ Palette.Light	Palette.Canvas.Base	#FFE4E4E0
 Palette.Light	Palette.Canvas.Grid	#FFCFCFCA
 Palette.Light	Palette.Connection.Base	#FF4F4F4F
 Palette.Light	Palette.Connection.Highlight	#FF000000
+Palette.Light	Palette.Connection.Never	#FF757575
 Palette.Light	Palette.Control.Background	#FFD6D6D4
 Palette.Light	Palette.Cream.100	#FFFFF8DC
 Palette.Light	Palette.Crimson.700	#FF7B241C
@@ -257,6 +259,7 @@ Palette.Colourblind	Palette.Canvas.Base	#FF2B2B2B
 Palette.Colourblind	Palette.Canvas.Grid	#FF3A3A3A
 Palette.Colourblind	Palette.Connection.Base	#FFAAAAAA
 Palette.Colourblind	Palette.Connection.Highlight	#FFFFFFFF
+Palette.Colourblind	Palette.Connection.Never	#FF808080
 Palette.Colourblind	Palette.Control.Background	#FF333333
 Palette.Colourblind	Palette.Cream.100	#FFFFF8DC
 Palette.Colourblind	Palette.Crimson.700	#FF7B241C
@@ -363,6 +366,7 @@ Palette.HighContrast	Palette.Canvas.Base	#FF3A3A3A
 Palette.HighContrast	Palette.Canvas.Grid	#FF4A4A4A
 Palette.HighContrast	Palette.Connection.Base	#FFAAAAAA
 Palette.HighContrast	Palette.Connection.Highlight	#FFFFFFFF
+Palette.HighContrast	Palette.Connection.Never	#FF9A9A9A
 Palette.HighContrast	Palette.Control.Background	#FF4D4D4D
 Palette.HighContrast	Palette.Cream.100	#FFFFFFFF
 Palette.HighContrast	Palette.Crimson.700	#FF7B241C

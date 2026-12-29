@@ -176,7 +176,8 @@ public class PaletteContrastTests
         Assert.True(vsResting >= 1.8, $"{palette}: highlighted vs resting link {vsResting:F2}:1 < 1.8:1");
     }
 
-    // Spec §6: a Never link is the faintest link, but it must still be visible on the backdrop.
+    // Spec §6: a Never link is the faintest link, but it must still be visible on the backdrop: 3:1,
+    // as for every other link (GitHub issue 386; it was held to 1.5:1 before).
     [AvaloniaTheory]
     [InlineData("Palette.Dark")]
     [InlineData("Palette.Light")]
@@ -185,10 +186,11 @@ public class PaletteContrastTests
     public void NeverConnection_IsVisibleOnTheCanvas(string palette)
     {
         var dict = PaletteHarness.Load(palette);
-        // Brush.Connection.Never is Palette.Neutral.335 in every palette (Tokens.axaml).
-        var ratio = Wcag.ContrastRatio(PaletteHarness.Color(dict, "Palette.Neutral.335"),
-                                       PaletteHarness.Color(dict, "Palette.Canvas.Base"));
-        Assert.True(ratio >= 1.5, $"{palette}: Never link on canvas {ratio:F2}:1 < 1.5:1");
+        var canvas  = PaletteHarness.Color(dict, "Palette.Canvas.Base");
+        var never   = Wcag.ContrastRatio(PaletteHarness.Color(dict, "Palette.Connection.Never"), canvas);
+        var resting = Wcag.ContrastRatio(PaletteHarness.Color(dict, "Palette.Connection.Base"),  canvas);
+        Assert.True(never >= 3.0, $"{palette}: Never link on canvas {never:F2}:1 < 3:1");
+        Assert.True(never < resting, $"{palette}: Never link ({never:F2}:1) is not fainter than a resting one ({resting:F2}:1)");
     }
 
     // Spec §7: the card outline (Brush.Node.Border, a translucent overlay in Dark/Light/Colourblind)
