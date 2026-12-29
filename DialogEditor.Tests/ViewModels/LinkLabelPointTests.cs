@@ -71,6 +71,26 @@ public class LinkLabelPointTests
         Assert.Equal(2, raised);
     }
 
+    // GitHub issue 386: the curve's middle is the midpoint of its ends, whichever way it bends.
+    [Fact]
+    public void CannotFireMark_SitsHalfwayAlongTheLink_AndFollowsIt()
+    {
+        var canvas = new ConversationViewModel(new StubDispatcher());
+        var src = MakeNode(0); var a = MakeNode(1);
+        canvas.Nodes.Add(src); canvas.Nodes.Add(a);
+        src.Output.Anchor = new LayoutPoint(300, 100);
+        a.Input.Anchor = new LayoutPoint(700, 200);
+        var link = new ConnectionViewModel(src.Output, a.Input);
+        canvas.Connections.Add(link);
+        Assert.Equal(new LayoutPoint(500, 150), link.CannotFireMarkPoint);
+
+        var raised = new List<string?>();
+        link.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+        a.Input.Anchor = new LayoutPoint(700, 400);
+        Assert.Contains(nameof(ConnectionViewModel.CannotFireMarkPoint), raised);
+        Assert.Equal(new LayoutPoint(500, 250), link.CannotFireMarkPoint);
+    }
+
     [Fact]
     public void RemovedLink_StopsListeningToTheAnchors()
     {

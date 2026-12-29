@@ -69,7 +69,11 @@
                     AutomationProperties.HelpText="{DynamicResource Legend_Always_Help}">
                 <!-- Grid, not a horizontal StackPanel: the text gets the width left of the swatch and wraps (issue 190). -->
                 <Grid ColumnDefinitions="Auto,*">
-                    <Border Width="34" Height="2.5" Background="{DynamicResource Brush.Connection.Always}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <!-- Dashed as on the canvas (ConversationView, Connection.always). -->
+                    <Border Width="34" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Line Classes="always" StartPoint="0,1" EndPoint="34,1" StrokeThickness="2" StrokeDashArray="10,2,2,2"
+                              Stroke="{DynamicResource Brush.Connection.Always}"/>
+                    </Border>
                     <TextBlock FontSize="{DynamicResource FontSize.Body}" VerticalAlignment="Center" TextWrapping="Wrap" Grid.Column="1">
                         <Run FontWeight="Bold" Text="{DynamicResource Legend_Always}" Foreground="{DynamicResource Brush.Text.Secondary}"/>
                         <Run Text="{DynamicResource Legend_Always_Desc}" Foreground="{DynamicResource Brush.Text.Muted}"/>
@@ -82,7 +86,11 @@
                     AutomationProperties.HelpText="{DynamicResource Legend_Never_Help}">
                 <!-- Grid, not a horizontal StackPanel: the text gets the width left of the swatch and wraps (issue 190). -->
                 <Grid ColumnDefinitions="Auto,*">
-                    <Border Width="34" Height="2.5" Background="{DynamicResource Brush.Connection.Never}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <!-- Dashed as on the canvas (ConversationView, Connection.never). -->
+                    <Border Width="34" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Line Classes="never" StartPoint="0,1" EndPoint="34,1" StrokeThickness="2" StrokeDashArray="4,3"
+                              Stroke="{DynamicResource Brush.Connection.Never}"/>
+                    </Border>
                     <TextBlock FontSize="{DynamicResource FontSize.Body}" VerticalAlignment="Center" TextWrapping="Wrap" Grid.Column="1">
                         <Run FontWeight="Bold" Text="{DynamicResource Legend_Never}" Foreground="{DynamicResource Brush.Text.Secondary}"/>
                         <Run Text="{DynamicResource Legend_Never_Desc}" Foreground="{DynamicResource Brush.Text.Muted}"/>
@@ -94,7 +102,14 @@
                     ToolTip.Tip="{DynamicResource Legend_CannotFire_Help}"
                     AutomationProperties.HelpText="{DynamicResource Legend_CannotFire_Help}">
                 <Grid ColumnDefinitions="Auto,*">
-                    <Border Width="34" Height="2.5" Opacity="0.35" Background="{DynamicResource Brush.Connection.Default}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <!-- The line and ✕ of a faded link, as the canvas draws them (ConversationView, Connection.cannotFire). -->
+                    <Panel Width="34" Margin="0,0,10,0">
+                        <Border Height="2.5" Opacity="0.7" Background="{DynamicResource Brush.Connection.Default}" VerticalAlignment="Center"/>
+                        <Ellipse Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                 Fill="{DynamicResource Brush.Surface.Window}"/>
+                        <Path Classes="cannotFireMark" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Data="M0,0 L8,8 M0,8 L8,0" Stroke="{DynamicResource Brush.Connection.Default}" StrokeThickness="2" StrokeLineCap="Round"/>
+                    </Panel>
                     <TextBlock FontSize="{DynamicResource FontSize.Body}" VerticalAlignment="Center" TextWrapping="Wrap" Grid.Column="1">
                         <Run FontWeight="Bold" Text="{DynamicResource Legend_CannotFire}" Foreground="{DynamicResource Brush.Text.Secondary}"/>
                         <Run Text="{DynamicResource Legend_CannotFire_Desc}" Foreground="{DynamicResource Brush.Text.Muted}"/>

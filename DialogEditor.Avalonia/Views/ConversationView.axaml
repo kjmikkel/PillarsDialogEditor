@@ -86,9 +86,27 @@
             <Setter Property="StrokeThickness" Value="4.5"/>
         </Style>
         <!-- Links the assumed game state rules out (View > Game State, GitHub issue 32), or hidden by an earlier link that always passes (issue 353). Opacity rather than
-             a new brush so the fade composes with the always/never/highlighted classes. -->
+             a new brush so the fade composes with the always/never/highlighted classes. Each kind has its own value
+             because the colours start from different strengths: each fades as far as it can and still be at least 3:1
+             on the canvas in every theme (GitHub issue 386, FadedLinkTests). ShowNever has nothing to spare, so its
+             ✕ mark alone says it can't fire. -->
         <Style Selector="nodify|Connection.cannotFire">
-            <Setter Property="Opacity" Value="0.35"/>
+            <Setter Property="Opacity" Value="0.7"/>
+        </Style>
+        <Style Selector="nodify|Connection.cannotFire.always">
+            <Setter Property="Opacity" Value="0.85"/>
+        </Style>
+        <Style Selector="nodify|Connection.cannotFire.never">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="nodify|Connection.cannotFire.highlighted">
+            <Setter Property="Opacity" Value="0.6"/>
+        </Style>
+        <Style Selector="nodify|Connection.cannotFire.highlighted.always">
+            <Setter Property="Opacity" Value="0.95"/>
+        </Style>
+        <Style Selector="nodify|Connection.cannotFire.highlighted.never">
+            <Setter Property="Opacity" Value="0.7"/>
         </Style>
     </UserControl.Styles>
 
@@ -574,6 +592,23 @@
                              Sits on its own curve a short way from the source (every link of a node leaves the same
                              port, so a fixed offset would stack the numbers), beside the line and clear of the card and arrowhead. Not interactive, so it needs no tooltip; the order is
                              spoken through the Connection's help text instead. -->
+                        <!-- The mark of a link that can't fire (issue 386). The link's own tooltip and help text say why,
+                             so this is not interactive. A mark, not a dash pattern, so the link still shows whether it
+                             is ShowAlways or ShowNever. The canvas-coloured disc breaks the line, which makes the ✕ stand out. -->
+                        <Ellipse IsVisible="{Binding IsFaded}" IsHitTestVisible="False" Width="24" Height="24" Margin="-12,-12,0,0"
+                                 HorizontalAlignment="Left" VerticalAlignment="Top"
+                                 Fill="{DynamicResource Brush.Canvas.Background}">
+                            <Ellipse.RenderTransform>
+                                <TranslateTransform X="{Binding CannotFireMarkPoint.X}" Y="{Binding CannotFireMarkPoint.Y}"/>
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Path Classes="cannotFireMark" IsVisible="{Binding IsFaded}" IsHitTestVisible="False"
+                              HorizontalAlignment="Left" VerticalAlignment="Top"
+                              Data="M-6,-6 L6,6 M-6,6 L6,-6" Stroke="{DynamicResource Brush.Connection.Default}" StrokeThickness="3" StrokeLineCap="Round">
+                            <Path.RenderTransform>
+                                <TranslateTransform X="{Binding CannotFireMarkPoint.X}" Y="{Binding CannotFireMarkPoint.Y}"/>
+                            </Path.RenderTransform>
+                        </Path>
                         <!-- The chip fills with the canvas colour so the number stays legible where other links cross it. -->
                         <Border IsVisible="{Binding ShowLinkPosition}"
                                 IsHitTestVisible="False"
