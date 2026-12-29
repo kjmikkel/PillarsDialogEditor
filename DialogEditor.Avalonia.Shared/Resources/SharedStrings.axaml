@@ -109,6 +109,7 @@
     <sys:String x:Key="ToolTip_MoveEntryUp">Move up: mods are installed top to bottom, so a mod lower in the list wins where two mods change the same line (in modding terms, it is later in the load order)</sys:String>
     <sys:String x:Key="ToolTip_MoveEntryDown">Move down: a mod lower in the list wins where two mods change the same line (in modding terms, it is later in the load order)</sys:String>
     <sys:String x:Key="ToolTip_RemoveEntry">Remove this mod from the list. It is uninstalled the next time you click Install mods.</sys:String>
+    <sys:String x:Key="ToolTip_PatchConflicts">Every line that two of your mods both change, and which two mods they are. The mod lower in the list above wins. Scroll with the mouse wheel, the arrow keys or Page Up and Page Down.</sys:String>
     <sys:String x:Key="ToolTip_ApplyPatches">Put the game's original files back, then install every mod in the list, top to bottom (the load order). Where two mods change the same line, the lower one wins. To uninstall a mod, remove it from the list and click Install mods again.</sys:String>
 
     <!-- FileType descriptions (used by file pickers) -->
@@ -120,6 +121,7 @@
     <sys:String x:Key="AutomationName_MovePatchUp">Move mod up</sys:String>
     <sys:String x:Key="AutomationName_MovePatchDown">Move mod down</sys:String>
     <sys:String x:Key="AutomationName_RemovePatch">Remove mod</sys:String>
+    <sys:String x:Key="AutomationName_PatchConflicts">Lines changed by more than one mod</sys:String>
 
     <!-- ─── Theme picker (Layer 2) — shared by editor and standalone PatchManager ── -->
     <sys:String x:Key="Settings_Theme">Theme</sys:String>
