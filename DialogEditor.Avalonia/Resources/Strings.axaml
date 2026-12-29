@@ -1334,6 +1334,8 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Status_ProjectGitConflictUnparseable">'{0}' has git merge conflicts too complex to resolve here — resolve them in your git tool, then reopen.</sys:String>
     <!-- {0} = project name -->
     <sys:String x:Key="Status_ProjectGitConflictResolved">Resolved git conflicts in '{0}'. Review and save to write the merged project to disk.</sys:String>
+    <!-- Git left conflict markers, but the two sides contradict each other nowhere. {0} = project name -->
+    <sys:String x:Key="Status_ProjectGitConflictCombined">Combined both git versions of '{0}'; nothing in them conflicted. Review and save to write the merged project to disk.</sys:String>
     <sys:String x:Key="Status_ProjectGitConflictCancelled">Conflict resolution cancelled — project not opened.</sys:String>
     <!-- Resolve Conflicts refused while there are unsaved edits (issue 234): saving them first would
          write this side over the conflicted file and lose the other branch's version. -->

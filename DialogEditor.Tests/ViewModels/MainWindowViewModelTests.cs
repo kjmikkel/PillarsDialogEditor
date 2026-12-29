@@ -197,6 +197,28 @@ public class MainWindowViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task LoadProject_SidesPatchDifferentConversations_OpensBothUnsaved()
+    {
+        // Nothing contested, so there is nothing to ask, but opening only the local side
+        // lost the other one at the next save.
+        var path   = TempProjectPath();
+        var mine   = DialogProject.Empty("ConfProj").WithPatch(GreetingProject("mine").Patches["greeting"]);
+        var theirs = DialogProject.Empty("ConfProj").WithPatch(
+            GreetingProject("theirs").Patches["greeting"] with { ConversationName = "farewell" });
+        File.WriteAllText(path, ConflictedBlob(mine, theirs));
+
+        var vm = MakeVm();
+        vm.ShowGitConflictResolution = _ => throw new Xunit.Sdk.XunitException("nothing to resolve");
+        await InvokeLoadProjectAsync(vm, path);
+
+        Assert.True(vm.IsModified);   // the file still holds the conflict markers
+        Assert.Equal("Status_ProjectGitConflictCombined", vm.StatusText);
+
+        vm.SaveProjectCommand.Execute(null);
+        Assert.Equal(["farewell", "greeting"], DialogProjectSerializer.LoadFromFile(path).Patches.Keys.Order());
+    }
+
+    [Fact]
     public async Task LoadProject_GitConflictCancelled_DoesNotOpen()
     {
         var path = TempProjectPath();

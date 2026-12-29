@@ -63,10 +63,10 @@ public static class Poe1ConversationSerializer
     {
         node.SetAttributeValue(Xsi + "type",
             NodeTypeFamily.Resolve((string?)node.Attribute(Xsi + "type"), snap.SpeakerCategory, XsiType(snap)));
-        SetOrAdd(node, "SpeakerGuid",    snap.SpeakerGuid);
-        SetOrAdd(node, "ListenerGuid",   snap.ListenerGuid);
-        SetEnumOrRemove(node, "DisplayType", snap.DisplayType);
-        SetEnumOrRemove(node, "Persistence", snap.Persistence);
+        SetOrRemove(node, "SpeakerGuid",  snap.SpeakerGuid);
+        SetOrRemove(node, "ListenerGuid", snap.ListenerGuid);
+        SetOrRemove(node, "DisplayType",  snap.DisplayType);
+        SetOrRemove(node, "Persistence",  snap.Persistence);
         SetOrAdd(node, "ActorDirection", snap.ActorDirection);
         SetOrAdd(node, "Comments",       snap.Comments);
         SetOrAdd(node, "VOFilename",     snap.ExternalVO);
@@ -116,8 +116,8 @@ public static class Poe1ConversationSerializer
     private static XElement BuildNewNode(NodeEditSnapshot snap) => new("FlowChartNode",
         new XAttribute(Xsi + "type", XsiType(snap)),
         new XElement("NodeID",       snap.NodeId),
-        new XElement("SpeakerGuid",  snap.SpeakerGuid),
-        new XElement("ListenerGuid", snap.ListenerGuid),
+        ElementOrNull("SpeakerGuid",  snap.SpeakerGuid),
+        ElementOrNull("ListenerGuid", snap.ListenerGuid),
         // No original XML to merge with — every link on a brand-new node is new.
         new XElement("Links", snap.Links.Select(BuildNewLink)),
         new XElement("Conditionals",
@@ -126,8 +126,8 @@ public static class Poe1ConversationSerializer
         BuildScriptListXml("OnEnterScripts",  snap.Scripts, ScriptCategory.Enter),
         BuildScriptListXml("OnExitScripts",   snap.Scripts, ScriptCategory.Exit),
         BuildScriptListXml("OnUpdateScripts", snap.Scripts, ScriptCategory.Update),
-        EnumElementOrNull("DisplayType", snap.DisplayType),
-        EnumElementOrNull("Persistence", snap.Persistence),
+        ElementOrNull("DisplayType", snap.DisplayType),
+        ElementOrNull("Persistence", snap.Persistence),
         new XElement("ActorDirection", snap.ActorDirection),
         new XElement("Comments",       snap.Comments),
         new XElement("VOFilename",     snap.ExternalVO));
@@ -227,17 +227,20 @@ public static class Poe1ConversationSerializer
         else parent.Add(new XElement(name, value));
     }
 
-    // Enum-typed game fields (DisplayType, Persistence) must never be written empty (issue 111):
-    // "" is not a valid enum value, so the game's XmlSerializer rejects the whole file.
+    // Enum- and Guid-typed game fields (DisplayType, Persistence, SpeakerGuid, ListenerGuid) must
+    // never be written empty (issue 111): "" is not a valid value of either type, so the game's
+    // XmlSerializer rejects the whole file.
     // The parser yields "" when the element was absent (e.g. a BankNode), and an absent
-    // element lets the game's DialogueNode constructor default apply (Conversation / None).
-    private static void SetEnumOrRemove(XElement parent, string name, string value)
+    // element lets the game's constructor default apply (Conversation / None / Guid.Empty).
+    // An unset speaker is left out rather than written as zeros, which the parser reads back as
+    // the Narrator: the node would change speaker category on the next open.
+    private static void SetOrRemove(XElement parent, string name, string value)
     {
         if (string.IsNullOrEmpty(value)) parent.Element(name)?.Remove();
         else SetOrAdd(parent, name, value);
     }
 
-    private static XElement? EnumElementOrNull(string name, string value) =>
+    private static XElement? ElementOrNull(string name, string value) =>
         string.IsNullOrEmpty(value) ? null : new XElement(name, value);
 
     public static void SaveToFile(string path, ConversationEditSnapshot snapshot)

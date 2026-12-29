@@ -1,3 +1,6 @@
+using DialogEditor.Core.Editing;
+using DialogEditor.Core.Models;
+using DialogEditor.Core.Serialization;
 using DialogEditor.Tests.GameData;
 using DialogEditor.Tests.Helpers;
 
@@ -32,6 +35,20 @@ public sealed class Poe1CanonicalModGameModelTests(BuiltPoe1Mod mod) : IClassFix
 
     [GameInstallFact(GameInstallFactAttribute.Poe1Variable)]
     public void EveryInstalledFile_LoadsInTheGamesOwnModel() => GameSeen();   // throws on the first file the game rejects
+
+    // What "Add node" and the importers make: an NPC line with no speaker or listener chosen yet.
+    [GameInstallFact(GameInstallFactAttribute.Poe1Variable)]
+    public void NewNodeWithNoSpeaker_LoadsInTheGamesOwnModel()
+    {
+        const string blank = """<?xml version="1.0" encoding="utf-8"?><ConversationData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><NextNodeID>0</NextNodeID><Nodes /></ConversationData>""";
+        var node = new NodeEditSnapshot(0, false, SpeakerCategory.Npc, "", "", "text", "",
+            "Conversation", "None", "", "", "", false, false, [], [], []);
+        var xml = Poe1ConversationSerializer.Serialize(blank, new ConversationEditSnapshot([node]));
+
+        var seen = RoundTripChecks.Poe1GameCanonical(RoundTripChecks.Poe1GameSerializer(Install), xml);   // throws when rejected
+
+        Assert.Contains($"<SpeakerGuid>{Guid.Empty}</SpeakerGuid>", seen);
+    }
 
     // Steps with a KnownIssue fail in the editor's own view too; Poe1ScenarioStepTests
     // carries their skipped tests. GameOnlyIssues are steps that hold for the editor's

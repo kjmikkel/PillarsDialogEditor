@@ -130,9 +130,10 @@ public static class GitMergeAnalyzer
             conflicts.AddRange(granular);
     }
 
-    // True when theirs has any added node, deletion, modified field, or translation
+    // True when theirs has any added node, deletion, modified field, link edit, or translation
     // that mine lacks and that no whole-node conflict (delete-vs-edit / add-add) covers
     // — i.e. content the granular merge (mine base + per-node overlays) would lose.
+    // Node comments are not checked: MergeBuilder keeps both sides' (they never reach the game).
     private static bool HasUncoveredTheirsContent(
         ConversationPatch mine, ConversationPatch theirs,
         Dictionary<(int NodeId, string Field), string> mineFields,
@@ -160,6 +161,13 @@ public static class GitMergeAnalyzer
             if (!wholeCovered.Contains(key.NodeId) && !mineTr.ContainsKey(key))
                 return true;
 
+        // Compared by value, not only by target: the same link edited two ways has no per-link
+        // conflict kind of its own, so it needs the whole-conversation choice as well.
+        var mineLinks = BuildLinkEdits(mine);
+        foreach (var edit in BuildLinkEdits(theirs))
+            if (!wholeCovered.Contains(edit.NodeId) && !mineLinks.Contains(edit))
+                return true;
+
         return false;
     }
 
@@ -178,6 +186,22 @@ public static class GitMergeAnalyzer
             foreach (var t in list)
                 map[(t.NodeId, lang)] = t;   // last-wins
         return map;
+    }
+
+    // Every link a patch adds, deletes or modifies, JSON-encoded so conditions compare by value.
+    private static HashSet<(int NodeId, string Edit, string Value)> BuildLinkEdits(ConversationPatch patch)
+    {
+        var set = new HashSet<(int, string, string)>();
+        foreach (var mod in patch.ModifiedNodes)
+        {
+            foreach (var l in mod.AddedLinks)
+                set.Add((mod.NodeId, nameof(mod.AddedLinks), JsonSerializer.Serialize(l)));
+            foreach (var l in mod.DeletedLinks)
+                set.Add((mod.NodeId, nameof(mod.DeletedLinks), JsonSerializer.Serialize(l)));
+            foreach (var l in mod.ModifiedLinks)
+                set.Add((mod.NodeId, nameof(mod.ModifiedLinks), JsonSerializer.Serialize(l)));
+        }
+        return set;
     }
 
     // (nodeId, field) -> comparable value. FieldChanges contribute their `To`
