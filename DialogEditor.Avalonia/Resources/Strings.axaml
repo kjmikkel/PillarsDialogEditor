@@ -196,6 +196,9 @@
     <sys:String x:Key="PropertyRow_Comments">Comments</sys:String>
     <sys:String x:Key="PropertyRow_HasVO">Has VO</sys:String>
     <sys:String x:Key="PropertyRow_HideSpeaker">Hide speaker</sys:String>
+    <!-- Reading mode: the value after "Has VO" and "Hide speaker" -->
+    <sys:String x:Key="Value_Yes">Yes</sys:String>
+    <sys:String x:Key="Value_No">No</sys:String>
 
     <!-- ─── Legend panel — section headers ────────────────────────────── -->
     <!-- Title bar of the legend overlay (all-caps panel header) -->

@@ -883,9 +883,9 @@ public partial class NodeDetailViewModel : ObservableObject
     public bool IsListenerGuidBoxVisible => !IsReadingMode && (!HasSpeakerData || ShowListenerGuidBox || IsUnknownGuid(_node?.ListenerGuid));
     public bool ShowGuidToggles => HasSpeakerData && !IsReadingMode;
 
-    // Editing without the game's names, the GUID box does the job. Reading mode has no GUID box, so the
-    // picker shows whatever name is known, which always includes the built-in Player and Narrator.
-    public bool ShowSpeakerPickers => HasSpeakerData || IsReadingMode;
+    // Editing without the game's names, the GUID box does the job. Reading mode shows the name as plain
+    // text instead (GitHub issue 387).
+    public bool ShowSpeakerPickers => HasSpeakerData && !IsReadingMode;
 
     // Reading mode shows a speaker by name or not at all: without its GUID box, a row with no known
     // name would be an empty search field. The header still gives the speaker category.

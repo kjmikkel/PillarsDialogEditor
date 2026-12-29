@@ -215,7 +215,7 @@ public class NodeDetailViewReadingModeTests
                 Assert.Equal(!reading, LabelShows(view, (string)R(key)!));
 
             Assert.True(Field<TextBox>(view, "PropertyRow_Comments").IsEffectivelyVisible);
-            Assert.True(Field<ComboBox>(view, "PropertyRow_DisplayType").IsEffectivelyVisible);
+            Assert.True(LabelShows(view, (string)R("PropertyRow_DisplayType")!));
         }
         finally { SpeakerNameService.Register(new Dictionary<string, string>()); }
     }
@@ -230,17 +230,14 @@ public class NodeDetailViewReadingModeTests
         {
             var view = Show(reading: true, speaker: "aaaa", listener: "c0a1c0a1-0000-4000-8000-000000000000");
 
-            var shown = Assert.Single(view.GetLogicalDescendants().OfType<AutoCompleteBox>(), b => b.IsEffectivelyVisible);
-            Assert.Equal("Serafen", (shown.SelectedItem as SpeakerEntry)?.Name);
-            Assert.Equal(R("PropertyRow_Speaker"), global::Avalonia.Automation.AutomationProperties.GetName(shown));
-            Assert.True(LabelShows(view, (string)R("PropertyRow_Speaker")!));
+            Assert.Equal("Serafen", ValueAfter(view, "PropertyRow_Speaker"));
             Assert.False(LabelShows(view, (string)R("PropertyRow_Listener")!));
         }
         finally { SpeakerNameService.Register(new Dictionary<string, string>()); }
     }
 
     // Found by running the app: "Player" and "Narrator" are known even when the game supplies no
-    // names, so the row showed, but its picker was still waiting for the game's own names.
+    // names, so the row showed, but its value was still waiting for the game's own names.
     [AvaloniaFact]
     public void ABuiltInName_ShowsUnderItsLabel_InReadingMode_WhenTheGameSuppliesNoNames()
     {
@@ -249,11 +246,65 @@ public class NodeDetailViewReadingModeTests
 
         var view = Show(reading: true, speaker: player, listener: player);
 
-        var shown = view.GetLogicalDescendants().OfType<AutoCompleteBox>().Where(b => b.IsEffectivelyVisible).ToList();
-        Assert.Equal(["Player", "Player"], shown.Select(b => (b.SelectedItem as SpeakerEntry)?.Name));
+        Assert.Equal("Player", ValueAfter(view, "PropertyRow_Speaker"));
+        Assert.Equal("Player", ValueAfter(view, "PropertyRow_Listener"));
         // Editing mode still offers only the GUID box here: there is no list worth picking from.
         Assert.DoesNotContain(Show(reading: false, speaker: player).GetLogicalDescendants().OfType<AutoCompleteBox>(),
                               b => b.IsEffectivelyVisible);
+    }
+
+    // GitHub issue 387: facts a reader came for were pale text in disabled boxes. Each is now plain text
+    // after its label, in the order a screen reader meets them.
+    private static string? ValueAfter(NodeDetailView view, string labelKey)
+    {
+        var texts = view.GetLogicalDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).ToList();
+        var label = Assert.Single(texts, t => t.Text == (string)R(labelKey)!);
+        var value = texts[texts.IndexOf(label) + 1];
+        Assert.True(value.IsEffectivelyEnabled);
+        return value.Text;
+    }
+
+    [AvaloniaFact]
+    public void Facts_ArePlainText_NotDisabledControls_InReadingMode()
+    {
+        SpeakerNameService.Register(new Dictionary<string, string> { ["aaaa"] = "Serafen" });
+        try
+        {
+            var link = new ConnectionViewModel(new ConnectorViewModel(), new ConnectorViewModel())
+                { QuestionNodeTextDisplay = "ShowNever", RandomWeight = 3 };
+            var view = Show(reading: true, speaker: "aaaa", listener: "aaaa", links: [link]);
+            var vm = (NodeDetailViewModel)view.DataContext!;
+
+            Assert.DoesNotContain(view.GetLogicalDescendants().OfType<Control>(), c => c.IsEffectivelyVisible
+                && c is ComboBox or CheckBox or NumericUpDown or AutoCompleteBox);
+
+            Assert.Equal(vm.NodeTypeString, ValueAfter(view, "PropertyRow_Type"));
+            Assert.Equal(vm.SpeakerCategoryString, ValueAfter(view, "PropertyRow_SpeakerCategory"));
+            Assert.Equal("Serafen", ValueAfter(view, "PropertyRow_Speaker"));
+            Assert.Equal("Serafen", ValueAfter(view, "PropertyRow_Listener"));
+            Assert.Equal(Loc.Get("Option_DisplayConversation"), ValueAfter(view, "PropertyRow_DisplayType"));
+            Assert.Equal(R("Value_No"), ValueAfter(view, "PropertyRow_HideSpeaker"));
+            Assert.Equal(R("Value_No"), ValueAfter(view, "PropertyRow_HasVO"));
+            Assert.Equal("ShowNever", ValueAfter(view, "Link_DisplayLabel"));
+            Assert.Equal("3", ValueAfter(view, "Label_LinkWeight"));
+
+            vm.HasVO = vm.HideSpeaker = true;
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(R("Value_Yes"), ValueAfter(view, "PropertyRow_HideSpeaker"));
+            Assert.Equal(R("Value_Yes"), ValueAfter(view, "PropertyRow_HasVO"));
+        }
+        finally { SpeakerNameService.Register(new Dictionary<string, string>()); }
+    }
+
+    [AvaloniaFact]
+    public void Facts_AreControlsAgain_InEditingMode()
+    {
+        var view = Show(reading: false);
+        foreach (var key in new[] { "PropertyRow_Type", "PropertyRow_SpeakerCategory", "PropertyRow_DisplayType", "AutomationName_LinkQTD" })
+            Assert.True(Field<ComboBox>(view, key).IsEffectivelyVisible, key);
+        Assert.Equal(2, view.GetLogicalDescendants().OfType<CheckBox>().Count(c => c.IsEffectivelyVisible));
+        Assert.True(Field<NumericUpDown>(view, "Label_LinkWeight").IsEffectivelyVisible);
+        Assert.DoesNotContain(view.GetLogicalDescendants().OfType<TextBlock>(), t => t.Classes.Contains("reading-value") && t.IsEffectivelyVisible);
     }
 
     [AvaloniaFact]

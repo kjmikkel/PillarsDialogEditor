@@ -30,6 +30,20 @@
             <Setter Property="FontSize"    Value="{DynamicResource FontSize.Caption}"/>
             <Setter Property="Margin"      Value="0,4,0,2"/>
         </Style>
+        <!-- GitHub issue 387: Reading mode shows a value as plain text in place of the control that edits
+             it. A disabled control is pale text on grey: hard to read, and it looks locked or broken. -->
+        <Style Selector="TextBlock.reading-value">
+            <Setter Property="Foreground"   Value="{DynamicResource Brush.Text.Primary}"/>
+            <Setter Property="FontSize"     Value="{DynamicResource FontSize.Small}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin"       Value="0,0,0,4"/>
+        </Style>
+        <Style Selector="TextBlock.yes-no">
+            <Setter Property="Text" Value="{DynamicResource Value_No}"/>
+        </Style>
+        <Style Selector="TextBlock.yes-no.yes">
+            <Setter Property="Text" Value="{DynamicResource Value_Yes}"/>
+        </Style>
         <Style Selector="TextBox.detail-field">
             <Setter Property="Background"      Value="{DynamicResource Brush.Surface.Card}"/>
             <Setter Property="Foreground"      Value="{DynamicResource Brush.Text.Primary}"/>
@@ -273,7 +287,12 @@
                                                        Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Caption}"
                                                        VerticalAlignment="Center" Margin="0,0,4,0"/>
                                             <!-- Min, not fixed, sizes (issue 177): the text follows the font scale. -->
+                                            <TextBlock Classes="reading-value" Grid.Column="2" VerticalAlignment="Center" Margin="0"
+                                                       IsVisible="{Binding $parent[ItemsControl].DataContext.IsReadingMode}"
+                                                       Text="{Binding QuestionNodeTextDisplay, Converter={StaticResource QTDDisplay},
+                                                              ConverterParameter={DynamicResource Option_QTD_Default}}"/>
                                             <ComboBox Grid.Column="2"
+                                                      IsVisible="{Binding !$parent[ItemsControl].DataContext.IsReadingMode}"
                                                       IsEnabled="{Binding $parent[ItemsControl].DataContext.IsEditable}"
                                                       SelectedItem="{Binding QuestionNodeTextDisplay, Mode=TwoWay}"
                                                       ItemsSource="{x:Static vm:ConnectionViewModel.QTDOptions}"
@@ -296,7 +315,12 @@
                                                        Text="{DynamicResource Label_LinkWeight}"
                                                        Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Caption}"
                                                        VerticalAlignment="Center" Margin="6,0,4,0"/>
+                                            <TextBlock Classes="reading-value" VerticalAlignment="Center" Margin="0"
+                                                       IsVisible="{Binding $parent[ItemsControl].DataContext.IsReadingMode}"
+                                                       Text="{Binding RandomWeight}"
+                                                       ToolTip.Tip="{DynamicResource ToolTip_LinkWeight}"/>
                                             <NumericUpDown
+                                                           IsVisible="{Binding !$parent[ItemsControl].DataContext.IsReadingMode}"
                                                            IsEnabled="{Binding $parent[ItemsControl].DataContext.IsEditable}"
                                                            Value="{Binding RandomWeight, Mode=TwoWay, Converter={StaticResource WeightDecimal}}"
                                                            Minimum="0" Maximum="100"
@@ -364,7 +388,9 @@
                     <StackPanel>
 
                 <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_Type}"/>
-                <ComboBox Classes="detail-combo" IsEnabled="{Binding IsEditable}"
+                <TextBlock Classes="reading-value" IsVisible="{Binding IsReadingMode}"
+                           Text="{Binding NodeTypeString}"/>
+                <ComboBox Classes="detail-combo" IsEnabled="{Binding IsEditable}" IsVisible="{Binding !IsReadingMode}"
                           ItemsSource="{x:Static vm:NodeDetailViewModel.NodeTypeOptions}"
                           SelectedItem="{Binding NodeTypeString, Mode=TwoWay}"
                           ToolTip.Tip="{DynamicResource ToolTip_NodeType}"
@@ -372,7 +398,9 @@
                           AutomationProperties.Name="{DynamicResource PropertyRow_Type}"/>
 
                 <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_SpeakerCategory}"/>
-                <ComboBox Classes="detail-combo" IsEnabled="{Binding IsEditable}"
+                <TextBlock Classes="reading-value" IsVisible="{Binding IsReadingMode}"
+                           Text="{Binding SpeakerCategoryString}"/>
+                <ComboBox Classes="detail-combo" IsEnabled="{Binding IsEditable}" IsVisible="{Binding !IsReadingMode}"
                           ItemsSource="{x:Static vm:NodeDetailViewModel.SpeakerCategoryOptions}"
                           SelectedItem="{Binding SpeakerCategoryString, Mode=TwoWay}"
                           ToolTip.Tip="{DynamicResource ToolTip_SpeakerCategory}"
@@ -398,6 +426,8 @@
                 </Grid>
                 <!-- In a panel of its own because the box already binds IsVisible to ShowSpeakerPickers. -->
                 <StackPanel IsVisible="{Binding ShowSpeakerRow}">
+                <TextBlock Classes="reading-value" IsVisible="{Binding IsReadingMode}"
+                           Text="{Binding SelectedSpeakerEntry.Name}"/>
                 <AutoCompleteBox Classes="detail-field" IsEnabled="{Binding IsEditable}"
                                  ItemsSource="{Binding AvailableSpeakers}"
                                  SelectedItem="{Binding SelectedSpeakerEntry, Mode=TwoWay}"
@@ -433,6 +463,8 @@
                 </Grid>
                 <!-- In a panel of its own because the box already binds IsVisible to ShowSpeakerPickers. -->
                 <StackPanel IsVisible="{Binding ShowListenerRow}">
+                <TextBlock Classes="reading-value" IsVisible="{Binding IsReadingMode}"
+                           Text="{Binding SelectedListenerEntry.Name}"/>
                 <AutoCompleteBox Classes="detail-field" IsEnabled="{Binding IsEditable}"
                                  ItemsSource="{Binding AvailableSpeakers}"
                                  SelectedItem="{Binding SelectedListenerEntry, Mode=TwoWay}"
@@ -478,7 +510,10 @@
                      localises each one, so a translated UI never writes a translated word into
                      the model (issue 132). A value outside them ("Unknown(7)", or none at all)
                      selects nothing and is shown as the placeholder instead. -->
-                <ComboBox Classes="detail-combo" IsEnabled="{Binding IsEditable}"
+                <TextBlock Classes="reading-value" IsVisible="{Binding IsReadingMode}"
+                           Text="{Binding DisplayType, Converter={StaticResource OptionLabel}, ConverterParameter=Option_Display}"
+                           ToolTip.Tip="{Binding DisplayType, Converter={StaticResource OptionLabel}, ConverterParameter=ToolTip_Option_Display}"/>
+                <ComboBox Classes="detail-combo" IsEnabled="{Binding IsEditable}" IsVisible="{Binding !IsReadingMode}"
                           ItemsSource="{x:Static vm:NodeDetailViewModel.DisplayTypeOptions}"
                           SelectedItem="{Binding DisplayType, Mode=TwoWay}"
                           PlaceholderText="{Binding DisplayTypeUnlisted, Converter={StaticResource OptionLabel}, ConverterParameter=Option_Display}"
@@ -551,7 +586,11 @@
                          AutomationProperties.Name="{DynamicResource PropertyRow_ActorDirection}"/>
                 </StackPanel>
 
-                <CheckBox Classes="detail-check" IsEnabled="{Binding IsEditable}"
+                <StackPanel IsVisible="{Binding IsReadingMode}">
+                    <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_HideSpeaker}"/>
+                    <TextBlock Classes="reading-value yes-no" Classes.yes="{Binding HideSpeaker}"/>
+                </StackPanel>
+                <CheckBox Classes="detail-check" IsEnabled="{Binding IsEditable}" IsVisible="{Binding !IsReadingMode}"
                           IsChecked="{Binding HideSpeaker, Mode=TwoWay}"
                           Content="{DynamicResource PropertyRow_HideSpeaker}"
                           ToolTip.Tip="{DynamicResource ToolTip_HideSpeaker}"
@@ -579,7 +618,11 @@
                     </Expander.Header>
                     <StackPanel>
 
-                <CheckBox Classes="detail-check" IsEnabled="{Binding IsEditable}"
+                <StackPanel IsVisible="{Binding IsReadingMode}">
+                    <TextBlock Classes="field-label" Text="{DynamicResource PropertyRow_HasVO}"/>
+                    <TextBlock Classes="reading-value yes-no" Classes.yes="{Binding HasVO}"/>
+                </StackPanel>
+                <CheckBox Classes="detail-check" IsEnabled="{Binding IsEditable}" IsVisible="{Binding !IsReadingMode}"
                           IsChecked="{Binding HasVO, Mode=TwoWay}"
                           Content="{DynamicResource PropertyRow_HasVO}"
                           ToolTip.Tip="{DynamicResource ToolTip_HasVO}"
