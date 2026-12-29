@@ -75,7 +75,7 @@
                        Foreground="{DynamicResource Brush.Text.Muted}"
                        VerticalAlignment="Center"
                        TextWrapping="Wrap"/>
-            <Button Grid.Column="1" Background="{DynamicResource Brush.Button.Primary.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
+            <Button Classes="primary" Grid.Column="1"
                     x:Name="ExportButton"
                     Content="{DynamicResource ExportConversations_Export}"
                     Command="{Binding ExportCommand}"

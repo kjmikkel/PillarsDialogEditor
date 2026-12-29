@@ -46,17 +46,16 @@
         </Border>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button x:Name="ForceButton"
+            <Button Classes="caution" x:Name="ForceButton"
                     Content="{DynamicResource ConflictDialog_Force}"
                     ToolTip.Tip="{DynamicResource ConflictDialog_ForceTooltip}"
                     AutomationProperties.HelpText="{DynamicResource ConflictDialog_ForceTooltip}"
-                    Background="{DynamicResource Brush.Button.Caution.Background}" Foreground="{DynamicResource Brush.Text.OnAccent}" BorderThickness="0"
                     Padding="16,6" FontSize="{DynamicResource FontSize.Body}"/>
             <Button Classes="secondary" x:Name="CancelButton"
                     Content="{DynamicResource ConflictDialog_Cancel}"
                     ToolTip.Tip="{DynamicResource ConflictDialog_CancelTooltip}"
                     AutomationProperties.HelpText="{DynamicResource ConflictDialog_CancelTooltip}"
-                    Padding="16,6" FontSize="{DynamicResource FontSize.Body}" IsCancel="True"/>
+                    Padding="16,6" FontSize="{DynamicResource FontSize.Body}" IsCancel="True" IsDefault="True"/>
         </StackPanel>
 
         <!-- Focus hint bar (Gaps item 16) -->

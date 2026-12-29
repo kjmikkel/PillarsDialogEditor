@@ -54,15 +54,11 @@
             <Setter Property="Padding"          Value="6,4"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
-        <!-- Layout only: the colours come from Button.secondary (Resources/Buttons.axaml, issue 179). -->
+        <!-- Layout only: the colours come from Button.primary and .secondary (Resources/Buttons.axaml). -->
         <Style Selector="Button.footer-btn">
             <Setter Property="Padding"         Value="20,6"/>
             <Setter Property="FontSize"        Value="{DynamicResource FontSize.Body}"/>
             <Setter Property="MinWidth"        Value="90"/>
-        </Style>
-        <Style Selector="Button.footer-btn.primary">
-            <Setter Property="Background" Value="{DynamicResource Brush.Button.Primary.Background}"/>
-            <Setter Property="Foreground" Value="White"/>
         </Style>
     </Window.Styles>
 
@@ -180,10 +176,11 @@
                                                                Classes="param-label"
                                                                Text="{Binding Name}"
                                                                ToolTip.Tip="{Binding Name}"/>
-                                                    <!-- Text input (shown when not an enum type) -->
+                                                    <!-- Text input (shown when not an enum type). Saved as it is typed: Enter presses OK
+                                                         without moving focus (issue 388). -->
                                                     <TextBox Grid.Column="1"
                                                              Classes="param-input"
-                                                             Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                             Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                              IsVisible="{Binding IsText}"
                                                              ToolTip.Tip="{Binding TypeHint}"
                                                              AutomationProperties.HelpText="{Binding TypeHint}"
@@ -285,7 +282,7 @@
         <!-- Footer -->
         <Border Grid.Row="1" Background="{DynamicResource Brush.Surface.Panel}" Padding="14,10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                <Button Classes="footer-btn primary"
+                <Button Classes="footer-btn primary" IsDefault="True"
                         Content="{DynamicResource ConditionEditor_OK}"
                         Command="{Binding ConfirmCommand}"
                         ToolTip.Tip="{DynamicResource ToolTip_ConditionEditorOK}"

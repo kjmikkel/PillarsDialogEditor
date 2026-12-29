@@ -37,4 +37,39 @@
         <Setter Property="BorderBrush" Value="{DynamicResource Brush.Button.Secondary.Border}"/>
     </Style>
 
+    <!-- What a button risks (issue 388): primary is the ordinary action, caution goes ahead despite a
+         risk, destructive loses data. As with secondary, set no colours on the element, and the states
+         are restyled because Fluent's own hover brush would turn the red to grey just as the pointer
+         arrives. The hover edge takes the place of a second fill per kind. DialogButtonKindTests fails
+         the build on a button that paints one of these fills by hand. -->
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{DynamicResource Brush.Button.Primary.Background}"/>
+    </Style>
+    <Style Selector="Button.caution">
+        <Setter Property="Background" Value="{DynamicResource Brush.Button.Caution.Background}"/>
+    </Style>
+    <Style Selector="Button.destructive">
+        <Setter Property="Background" Value="{DynamicResource Brush.Button.Destructive.Background}"/>
+    </Style>
+    <Style Selector="Button.primary, Button.caution, Button.destructive">
+        <Setter Property="Foreground"      Value="{DynamicResource Brush.Text.OnAccent}"/>
+        <Setter Property="BorderBrush"     Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"  Value="{DynamicResource Brush.Button.Primary.Background}"/>
+        <Setter Property="Foreground"  Value="{DynamicResource Brush.Text.OnAccent}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Text.Primary}"/>
+    </Style>
+    <Style Selector="Button.caution:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.caution:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"  Value="{DynamicResource Brush.Button.Caution.Background}"/>
+        <Setter Property="Foreground"  Value="{DynamicResource Brush.Text.OnAccent}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Text.Primary}"/>
+    </Style>
+    <Style Selector="Button.destructive:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.destructive:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background"  Value="{DynamicResource Brush.Button.Destructive.Background}"/>
+        <Setter Property="Foreground"  Value="{DynamicResource Brush.Text.OnAccent}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Text.Primary}"/>
+    </Style>
+
 </Styles>

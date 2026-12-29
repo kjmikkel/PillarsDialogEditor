@@ -23,6 +23,7 @@ public partial class App : Application
         // Every window follows the font scale and fits the screen (issue 177). Outside the
         // desktop-lifetime branch so headless tests get the same behaviour.
         WindowSizing.Register();
+        WindowKeys.Register();
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
