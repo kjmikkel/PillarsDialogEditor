@@ -62,12 +62,12 @@
                         <TextBlock Text="{DynamicResource GitConflictWindow_MineHeader}"
                                    Foreground="{DynamicResource Brush.Conflict.Mine.Foreground}" FontSize="{DynamicResource FontSize.Body}" FontWeight="Bold"/>
                         <TextBlock Text="{DynamicResource GitConflict_DefaultTextLabel}"
-                                   Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}"
+                                   Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"
                                    IsVisible="{Binding HasFemaleRow}"/>
                         <TextBlock x:Name="MineDiffText"
                                    FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
                         <TextBlock Text="{DynamicResource GitConflict_FemaleTextLabel}"
-                                   Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}"
+                                   Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"
                                    IsVisible="{Binding HasFemaleRow}"/>
                         <TextBlock x:Name="MineFemaleDiffText"
                                    FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"
@@ -86,12 +86,12 @@
                         <TextBlock Text="{DynamicResource GitConflictWindow_TheirsHeader}"
                                    Foreground="{DynamicResource Brush.Conflict.Theirs.Foreground}" FontSize="{DynamicResource FontSize.Body}" FontWeight="Bold"/>
                         <TextBlock Text="{DynamicResource GitConflict_DefaultTextLabel}"
-                                   Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}"
+                                   Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"
                                    IsVisible="{Binding HasFemaleRow}"/>
                         <TextBlock x:Name="TheirsDiffText"
                                    FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"/>
                         <TextBlock Text="{DynamicResource GitConflict_FemaleTextLabel}"
-                                   Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}"
+                                   Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"
                                    IsVisible="{Binding HasFemaleRow}"/>
                         <TextBlock x:Name="TheirsFemaleDiffText"
                                    FontSize="{DynamicResource FontSize.Body}" TextWrapping="Wrap"

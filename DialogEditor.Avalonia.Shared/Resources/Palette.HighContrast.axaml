@@ -37,6 +37,12 @@
     <!-- Ink — dark-on-light node-card text (cards are white in HC) -->
     <Color x:Key="Palette.Ink.Strong">#FF000000</Color>
     <Color x:Key="Palette.Ink.Muted">#FF2A2A2A</Color>
+    <!-- Text on a bright severity or diff fill: white can't be read on most of them. -->
+    <Color x:Key="Palette.Ink.OnSignal">#FF000000</Color>
+    <!-- Placeholder text in an empty box: AA in every state of the box, yet quieter than typed text. -->
+    <Color x:Key="Palette.Placeholder">#FFB0B0B0</Color>
+    <!-- Laid over a row under the pointer. Faint, because every step costs the row's text contrast. -->
+    <Color x:Key="Palette.Row.Hover">#33FFFFFF</Color>
 
     <!-- Line / Control — bright dividers + visible control backgrounds (the §3 split; gated >=4.5) -->
     <Color x:Key="Palette.Line.Subtle">#FF8C8C8C</Color>
@@ -105,7 +111,7 @@
 
     <!-- Annotation box colours — high contrast variants (bright strokes, low fill opacity). -->
     <Color x:Key="Palette.Annotation.Yellow.Fill">#20FFC04D</Color>
-    <Color x:Key="Palette.Annotation.Yellow.Header">#60FFC04D</Color>
+    <Color x:Key="Palette.Annotation.Yellow.Header">#48FFC04D</Color>  <!-- thinner than the other headers: yellow is the brightest under the white title -->
     <Color x:Key="Palette.Annotation.Yellow.Stroke">#FFFFCA00</Color>
     <Color x:Key="Palette.Annotation.Red.Fill">#20FF6B6B</Color>
     <Color x:Key="Palette.Annotation.Red.Header">#60FF3333</Color>

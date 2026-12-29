@@ -10,6 +10,24 @@
         <conv:AnnotationColorConverter x:Key="AnnotationColor"/>
     </UserControl.Resources>
 
+    <!-- The title is edited in white on the note's own colour. Fluent fills a focused or hovered box with
+         the theme's white or black, and in Light that was white on white. Neither placeholder
+         can be a paler colour (the shared one drops to 2.7:1 on a note), so italics set them apart from
+         typed text. -->
+    <UserControl.Styles>
+        <Style Selector="TextBox#TitleEdit:focus /template/ Border#PART_BorderElement, TextBox#TitleEdit:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="TextBox#TitleEdit:not(:disabled) /template/ TextBlock#PART_Watermark">
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.OnAccent}"/>
+            <Setter Property="FontStyle"  Value="Italic"/>
+        </Style>
+        <Style Selector="TextBox#BodyEdit:not(:disabled) /template/ TextBlock#PART_Watermark">
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}"/>
+            <Setter Property="FontStyle"  Value="Italic"/>
+        </Style>
+    </UserControl.Styles>
+
     <!-- Outer grid layers the decorative border (non-hit-testable) behind the interactive
          content. This allows pointer events on the body area to fall through to nodes
          beneath when not in edit mode, while the fill/stroke still renders. -->

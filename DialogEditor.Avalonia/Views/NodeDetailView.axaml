@@ -9,7 +9,7 @@
 
     <UserControl.Styles>
         <Style Selector="TextBlock.group-header">
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Muted}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Hint}"/>
             <Setter Property="FontSize"   Value="{DynamicResource FontSize.Caption}"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Margin"     Value="0,10,0,3"/>
@@ -17,7 +17,7 @@
         <!-- Condition verdict under the assumed game state: muted = can't tell, success = passes,
              warning = fails. Reuses the existing text brushes; no new colour tokens. -->
         <Style Selector="TextBlock.verdict">
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Muted}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Hint}"/>
         </Style>
         <Style Selector="TextBlock.verdict.pass">
             <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Status.Success}"/>
@@ -102,7 +102,7 @@
                 <TextBlock IsVisible="{Binding HasAttribution}"
                            Text="{Binding LastEditedSummary}"
                            ToolTip.Tip="{Binding LastEditedTooltip}"
-                           Foreground="{DynamicResource Brush.Text.Muted}"
+                           Foreground="{DynamicResource Brush.Text.Hint}"
                            FontSize="{DynamicResource FontSize.Caption}"
                            TextWrapping="Wrap" Margin="0,1,0,2"/>
 
@@ -245,7 +245,7 @@
                                                     CommandParameter="{Binding}"
                                                     IsVisible="{Binding !$parent[ItemsControl].DataContext.IsReadingMode}"
                                                     Background="Transparent" BorderThickness="0"
-                                                    Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Caption}" Padding="4,1"
+                                                    Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Caption}" Padding="4,1"
                                                     ToolTip.Tip="{DynamicResource ToolTip_DeleteLink}"
                                                     AutomationProperties.HelpText="{DynamicResource ToolTip_DeleteLink}"/>
                                         </Grid>
@@ -377,7 +377,7 @@
                         <Grid ColumnDefinitions="Auto,*">
                             <TextBlock Text="{DynamicResource Label_GroupIdentity}"
                                        FontWeight="SemiBold" FontSize="{DynamicResource FontSize.Caption}"
-                                       Foreground="{DynamicResource Brush.Text.Muted}"/>
+                                       Foreground="{DynamicResource Brush.Text.Hint}"/>
                             <TextBlock Grid.Column="1" Text="{Binding IdentitySummary}"
                                        FontSize="{DynamicResource FontSize.Caption}"
                                        Foreground="{DynamicResource Brush.Text.Caption}"
@@ -495,7 +495,7 @@
                         <Grid ColumnDefinitions="Auto,*">
                             <TextBlock Text="{DynamicResource Label_GroupDisplay}"
                                        FontWeight="SemiBold" FontSize="{DynamicResource FontSize.Caption}"
-                                       Foreground="{DynamicResource Brush.Text.Muted}"/>
+                                       Foreground="{DynamicResource Brush.Text.Hint}"/>
                             <TextBlock Grid.Column="1" Text="{Binding DisplaySummary}"
                                        FontSize="{DynamicResource FontSize.Caption}"
                                        Foreground="{DynamicResource Brush.Text.Caption}"
@@ -608,7 +608,7 @@
                         <Grid ColumnDefinitions="Auto,*">
                             <TextBlock Text="{DynamicResource Label_GroupVoice}"
                                        FontWeight="SemiBold" FontSize="{DynamicResource FontSize.Caption}"
-                                       Foreground="{DynamicResource Brush.Text.Muted}"/>
+                                       Foreground="{DynamicResource Brush.Text.Hint}"/>
                             <TextBlock Grid.Column="1" Text="{Binding VoiceSummary}"
                                        FontSize="{DynamicResource FontSize.Caption}"
                                        Foreground="{DynamicResource Brush.Text.Caption}"
@@ -641,12 +641,12 @@
                                ToolTip.Tip="{Binding VoAliasDescription}"/>
                     <SelectableTextBlock Text="{Binding VoAliasRawPath}"
                                FontFamily="Consolas,Courier New,monospace"
-                               Foreground="{DynamicResource Brush.Text.Muted}"
+                               Foreground="{DynamicResource Brush.Text.Hint}"
                                FontSize="{DynamicResource FontSize.Caption}"
                                ToolTip.Tip="{DynamicResource ToolTip_AliasRawPath}"
                                Margin="0,1,0,0"/>
                     <TextBlock Text="{Binding VoAliasSharedText}"
-                               Foreground="{DynamicResource Brush.Text.Muted}"
+                               Foreground="{DynamicResource Brush.Text.Hint}"
                                FontSize="{DynamicResource FontSize.Caption}"
                                ToolTip.Tip="{DynamicResource ToolTip_AliasShared}"
                                Margin="0,1,0,2"/>
@@ -727,7 +727,7 @@
                         <Grid ColumnDefinitions="Auto,*">
                             <TextBlock Text="{DynamicResource Label_GroupLogic}"
                                        FontWeight="SemiBold" FontSize="{DynamicResource FontSize.Caption}"
-                                       Foreground="{DynamicResource Brush.Text.Muted}"/>
+                                       Foreground="{DynamicResource Brush.Text.Hint}"/>
                             <TextBlock Grid.Column="1" Text="{Binding LogicSummary}"
                                        FontSize="{DynamicResource FontSize.Caption}"
                                        Foreground="{DynamicResource Brush.Text.Caption}"
@@ -740,7 +740,7 @@
                 <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0">
                     <TextBlock Grid.Column="0"
                                Text="{Binding ScriptSummary}"
-                               Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}"
+                               Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"
                                VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis"/>
                     <Button Classes="secondary" Grid.Column="1"
@@ -759,7 +759,7 @@
                     <!-- Summary: show count + first condition names -->
                     <TextBlock Grid.Column="0"
                                Text="{Binding ConditionSummary}"
-                               Foreground="{DynamicResource Brush.Text.Muted}" FontSize="{DynamicResource FontSize.Small}"
+                               Foreground="{DynamicResource Brush.Text.Hint}" FontSize="{DynamicResource FontSize.Small}"
                                VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis"/>
                     <Button Classes="secondary" Grid.Column="1"
@@ -792,7 +792,7 @@
                         <Grid ColumnDefinitions="Auto,*">
                             <TextBlock Text="{DynamicResource Label_GroupNotes}"
                                        FontWeight="SemiBold" FontSize="{DynamicResource FontSize.Caption}"
-                                       Foreground="{DynamicResource Brush.Text.Muted}"/>
+                                       Foreground="{DynamicResource Brush.Text.Hint}"/>
                             <TextBlock Grid.Column="1" Text="{Binding NotesSummary}"
                                        FontSize="{DynamicResource FontSize.Caption}"
                                        Foreground="{DynamicResource Brush.Text.Caption}"

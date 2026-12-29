@@ -101,10 +101,15 @@
 
                     <!-- ── Playthrough stats ─────────────────────────────────────── -->
                     <StackPanel Spacing="4" IsVisible="{Binding HasPathStats}">
-                        <TextBlock Text="{DynamicResource PathStats_NoStartNode}"
-                                   IsVisible="{Binding PathStatsNoStartNode}"
-                                   Foreground="{DynamicResource Brush.Validation.Text}"
-                                   FontSize="{DynamicResource FontSize.Small}" TextWrapping="Wrap"/>
+                        <!-- In the warning box, as the same message further down: the yellow is made for that
+                             dark fill and can't be read on Light's window. -->
+                        <Border Background="{DynamicResource Brush.Validation.Background}" BorderBrush="{DynamicResource Brush.Validation.Border}" BorderThickness="1"
+                                CornerRadius="2" Padding="6,4"
+                                IsVisible="{Binding PathStatsNoStartNode}">
+                            <TextBlock Text="{DynamicResource PathStats_NoStartNode}"
+                                       Foreground="{DynamicResource Brush.Validation.Text}"
+                                       FontSize="{DynamicResource FontSize.Small}" TextWrapping="Wrap"/>
+                        </Border>
                         <!-- The reading speed sits here rather than in Settings because it is only
                              meaningful next to the times it changes: the writer adjusts it and reads
                              the result in the same glance. Changing it re-runs the analysis. -->
@@ -413,7 +418,7 @@
                                             AutomationProperties.Name="{Binding SeverityLabel}"
                                             HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Kind, Converter={StaticResource FlowIssueSeverityGlyph}}"
-                                                   FontSize="{DynamicResource FontSize.Small}" Foreground="{DynamicResource Brush.Text.OnAccent}"
+                                                   FontSize="{DynamicResource FontSize.Small}" Foreground="{DynamicResource Brush.Text.OnSeverity}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <!-- Kind label -->

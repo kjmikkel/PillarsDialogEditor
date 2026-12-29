@@ -26,6 +26,14 @@
         <Style Selector="ListBoxItem:selected ToggleButton.diff-conversation">
             <Setter Property="Foreground" Value="{DynamicResource Brush.Selection.Foreground}"/>
         </Style>
+        <!-- The kind of change has no other sign in this list than its square's colour, and the squares
+             can't be told from the highlight in every theme. A rim keeps them apart from it. -->
+        <Style Selector="Border.diff-swatch">
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected Border.diff-swatch">
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Selection.Foreground}"/>
+        </Style>
     </Window.Styles>
 
     <!-- Close and the hint bar sit outside the DockPanel: docked inside it they would have to be declared
@@ -220,7 +228,7 @@
                                                         <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
                                                                   ToolTip.Tip="{DynamicResource ToolTip_Diff_BringIn}"
                                                                   AutomationProperties.HelpText="{DynamicResource ToolTip_Diff_BringIn}"/>
-                                                        <Border Width="9" Height="9" VerticalAlignment="Center"
+                                                        <Border Width="11" Height="11" VerticalAlignment="Center" Classes="diff-swatch"
                                                                 Background="{Binding Kind, Converter={StaticResource DiffStatusToBrushConverter}}"/>
                                                         <TextBlock Text="{Binding NodeId, StringFormat={StaticResource Diff_NodeLine}}" Classes="list-secondary" FontSize="{DynamicResource FontSize.Label}" VerticalAlignment="Center"/>
                                                     </StackPanel>
@@ -250,11 +258,11 @@
                                  IsChecked="{Binding CanvasMode, Converter={StaticResource EnumToBool}, ConverterParameter=AppliedPreview, Mode=TwoWay}"
                                  ToolTip.Tip="{DynamicResource ToolTip_Diff_ViewToggle}"
                                  AutomationProperties.HelpText="{DynamicResource ToolTip_Diff_ViewToggle}"/>
-                    <Border Width="10" Height="10" Background="{DynamicResource Brush.Text.Status.Added}" VerticalAlignment="Center"/>
+                    <Border Width="10" Height="10" Background="{DynamicResource Brush.Diff.Added.Fill}" VerticalAlignment="Center"/>
                     <TextBlock Text="{DynamicResource Diff_LegendAdded}" Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Small}" VerticalAlignment="Center"/>
-                    <Border Width="10" Height="10" Background="{DynamicResource Brush.Text.Status.Changed}" VerticalAlignment="Center"/>
+                    <Border Width="10" Height="10" Background="{DynamicResource Brush.Diff.Changed.Fill}" VerticalAlignment="Center"/>
                     <TextBlock Text="{DynamicResource Diff_LegendChanged}" Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Small}" VerticalAlignment="Center"/>
-                    <Border Width="10" Height="10" Background="{DynamicResource Brush.Text.Status.Removed}" VerticalAlignment="Center"/>
+                    <Border Width="10" Height="10" Background="{DynamicResource Brush.Diff.Removed.Fill}" VerticalAlignment="Center"/>
                     <TextBlock Text="{DynamicResource Diff_LegendRemoved}" Foreground="{DynamicResource Brush.Text.Muted.Light}" FontSize="{DynamicResource FontSize.Small}" VerticalAlignment="Center"/>
                     <Button Classes="secondary" Content="{DynamicResource Diff_HelpButton}" Click="Help_Click"
                             AutomationProperties.Name="{DynamicResource AutomationName_DiffHelp}"

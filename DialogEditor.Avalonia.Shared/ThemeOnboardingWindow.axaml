@@ -105,14 +105,14 @@
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <Border Background="{DynamicResource Brush.Severity.Warning}" CornerRadius="10" Padding="8,3">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="⚠" Foreground="{DynamicResource Brush.Text.OnAccent}" FontSize="{DynamicResource FontSize.Label}"/>
-                                    <TextBlock Text="{DynamicResource ThemeOnboarding_Badge_Warning}" Foreground="{DynamicResource Brush.Text.OnAccent}" FontSize="{DynamicResource FontSize.Label}"/>
+                                    <TextBlock Text="⚠" Foreground="{DynamicResource Brush.Text.OnSeverity}" FontSize="{DynamicResource FontSize.Label}"/>
+                                    <TextBlock Text="{DynamicResource ThemeOnboarding_Badge_Warning}" Foreground="{DynamicResource Brush.Text.OnSeverity}" FontSize="{DynamicResource FontSize.Label}"/>
                                 </StackPanel>
                             </Border>
                             <Border Background="{DynamicResource Brush.Severity.Error}" CornerRadius="10" Padding="8,3">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="⛔" Foreground="{DynamicResource Brush.Text.OnAccent}" FontSize="{DynamicResource FontSize.Label}"/>
-                                    <TextBlock Text="{DynamicResource ThemeOnboarding_Badge_Error}" Foreground="{DynamicResource Brush.Text.OnAccent}" FontSize="{DynamicResource FontSize.Label}"/>
+                                    <TextBlock Text="⛔" Foreground="{DynamicResource Brush.Text.OnSeverity}" FontSize="{DynamicResource FontSize.Label}"/>
+                                    <TextBlock Text="{DynamicResource ThemeOnboarding_Badge_Error}" Foreground="{DynamicResource Brush.Text.OnSeverity}" FontSize="{DynamicResource FontSize.Label}"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>

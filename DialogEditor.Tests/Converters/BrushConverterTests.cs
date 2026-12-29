@@ -26,12 +26,12 @@ public class BrushConverterTests
 
     [AvaloniaFact]
     public void BoolToFemaleTextBrush_False_ReturnsDimBrush()
-        => Assert.Equal(Color.FromRgb(0x55, 0x55, 0x55),
+        => Assert.Equal(Color.FromRgb(0x99, 0x99, 0x99),
             BrushColor(new BoolToFemaleTextBrushConverter().Convert(false, typeof(ISolidColorBrush), null, Inv)));
 
     [AvaloniaFact]
     public void BoolToFemaleTextBrush_Null_ReturnsDimBrush()
-        => Assert.Equal(Color.FromRgb(0x55, 0x55, 0x55),
+        => Assert.Equal(Color.FromRgb(0x99, 0x99, 0x99),
             BrushColor(new BoolToFemaleTextBrushConverter().Convert(null, typeof(ISolidColorBrush), null, Inv)));
 
     // ── BoolToNewConversationBrushConverter ───────────────────────────────
@@ -54,19 +54,19 @@ public class BrushConverterTests
     // ── FlowIssueKindToSeverityBrushConverter ─────────────────────────────
 
     [AvaloniaTheory]
-    [InlineData(FlowIssueKind.Unreachable,              0xd3, 0x3f, 0x2f)] // Red
-    [InlineData(FlowIssueKind.PlayerDeadEnd,            0xb8, 0x76, 0x0a)] // Amber
-    [InlineData(FlowIssueKind.EmptyText,                0xb8, 0x76, 0x0a)]
-    [InlineData(FlowIssueKind.NoIncomingLinks,          0xb8, 0x76, 0x0a)]
-    [InlineData(FlowIssueKind.BarkTextTooLong,          0xb8, 0x76, 0x0a)]
-    [InlineData(FlowIssueKind.BarkHasPlayerChoiceChild, 0xb8, 0x76, 0x0a)]
+    [InlineData(FlowIssueKind.Unreachable,              0xf0, 0x6a, 0x5c)] // Red
+    [InlineData(FlowIssueKind.PlayerDeadEnd,            0xd0, 0x8c, 0x1e)] // Amber
+    [InlineData(FlowIssueKind.EmptyText,                0xd0, 0x8c, 0x1e)]
+    [InlineData(FlowIssueKind.NoIncomingLinks,          0xd0, 0x8c, 0x1e)]
+    [InlineData(FlowIssueKind.BarkTextTooLong,          0xd0, 0x8c, 0x1e)]
+    [InlineData(FlowIssueKind.BarkHasPlayerChoiceChild, 0xd0, 0x8c, 0x1e)]
     public void FlowIssueKindToSeverityBrush_ReturnsExpectedColor(FlowIssueKind kind, byte r, byte g, byte b)
         => Assert.Equal(Color.FromRgb(r, g, b),
             BrushColor(new FlowIssueKindToSeverityBrushConverter().Convert(kind, typeof(ISolidColorBrush), null, Inv)));
 
     [AvaloniaFact]
     public void FlowIssueKindToSeverityBrush_NonKindValue_ReturnsAmber()
-        => Assert.Equal(Color.FromRgb(0xb8, 0x76, 0x0a),
+        => Assert.Equal(Color.FromRgb(0xd0, 0x8c, 0x1e),
             BrushColor(new FlowIssueKindToSeverityBrushConverter().Convert("not-a-kind", typeof(ISolidColorBrush), null, Inv)));
 
     // ── PropertyValueStyleToBrushConverter ────────────────────────────────
@@ -155,7 +155,7 @@ public class BrushConverterTests
 
     [AvaloniaFact]
     public void DiffStatusToBrush_Added_ReturnsGreen()
-        => Assert.Equal(Color.Parse("#3a7a3a"),
+        => Assert.Equal(Color.Parse("#5db55d"),
             BrushColor(new DiffStatusToBrushConverter().Convert(DiffStatus.Added, typeof(IBrush), null, Inv)));
 
     [AvaloniaFact]
@@ -165,7 +165,7 @@ public class BrushConverterTests
 
     [AvaloniaFact]
     public void DiffStatusToBrush_Removed_ReturnsRed()
-        => Assert.Equal(Color.Parse("#7a2a2a"),
+        => Assert.Equal(Color.Parse("#ec6a6a"),
             BrushColor(new DiffStatusToBrushConverter().Convert(DiffStatus.Removed, typeof(IBrush), null, Inv)));
 
     [AvaloniaFact]

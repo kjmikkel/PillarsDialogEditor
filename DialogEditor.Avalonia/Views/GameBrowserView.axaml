@@ -97,6 +97,9 @@
                 <Style Selector="TextBlock.conversationLabel">
                     <Setter Property="Foreground" Value="{Binding IsNew, Converter={StaticResource BoolToNewConversationBrush}}"/>
                 </Style>
+                <Style Selector="TextBlock.editedMark">
+                    <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Status.Changed}"/>
+                </Style>
                 <Style Selector="TextBlock.selectedRow">
                     <Setter Property="Foreground" Value="{DynamicResource Brush.Selection.Foreground}"/>
                 </Style>
@@ -130,8 +133,8 @@
                                    Cursor="Hand"
                                    Tapped="ConversationItem_Tapped"/>
                         <TextBlock Grid.Column="1" Text="●" Classes="editedMark"
+                                   Classes.selectedRow="{Binding $parent[TreeViewItem].IsSelected}"
                                    IsVisible="{Binding IsEdited}"
-                                   Foreground="{DynamicResource Brush.Text.Status.Changed}"
                                    FontSize="{DynamicResource FontSize.Small}"
                                    VerticalAlignment="Center" Margin="4,0,0,0"
                                    ToolTip.Tip="{DynamicResource Browser_EditedInProject}"/>
