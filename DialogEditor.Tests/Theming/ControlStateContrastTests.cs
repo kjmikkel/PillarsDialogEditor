@@ -177,8 +177,8 @@ public class ControlStateContrastTests
         });
 
     // A switched-on control is told from a switched-off one by its fill, so the fill has to show against
-    // whatever it sits on (WCAG 1.4.11), not only carry a readable mark. Check boxes and radio buttons are
-    // measured under the pointer only: at rest their fill is the control library's accent.
+    // whatever it sits on (WCAG 1.4.11), not only carry a readable mark. It also keeps one colour in every
+    // state: a tick that changed from white to black under the pointer looked like a change of setting.
     [AvaloniaTheory]
     [MemberData(nameof(ThemeCases))]
     public void SwitchedOnFill_StandsOutFromEverySurface(string theme, double _, double graphic) =>
@@ -192,14 +192,18 @@ public class ControlStateContrastTests
                 var radio  = new RadioButton { IsChecked = true };
                 using var host = Show(new Border { Background = Token(surface), Child = new StackPanel { Children = { toggle, ticked, partly, radio } } });
                 var behind = ColourOf(surface);
+                var switchedOn = ((ISolidColorBrush)Application.Current!.FindResource("ToggleButtonBackgroundChecked")!).Color;
 
-                void Check(string what, Control control, IEnumerable<string[]> states, Func<IBrush?> fill, Func<IBrush?>? mark)
+                void Check(string what, Control control, Func<IBrush?> fill, Func<IBrush?>? rim, Func<IBrush?>? mark)
                 {
-                    foreach (var state in states)
+                    foreach (var state in States)
                         InState(control, state, () =>
                         {
                             var where = $"{what} on {surface} {string.Join("", state)}";
                             var on = ((ISolidColorBrush)fill()!).Color;
+                            if (on != switchedOn) failures.Add($"{where}: fill is {on}");
+                            if (rim is not null && ((ISolidColorBrush)rim()!).Color is var edgeColour && edgeColour != on)
+                                failures.Add($"{where}: rim is {edgeColour}, fill {on}");
                             if (Wcag.ContrastRatio(Wcag.Over(on, behind), behind) is var edge && edge < graphic)
                                 failures.Add($"{where}: fill {edge:F2} < {graphic:F1}");
                             if (mark is not null && Wcag.ContrastRatio(((ISolidColorBrush)mark()!).Color, on) is var ink && ink < graphic)
@@ -207,13 +211,13 @@ public class ControlStateContrastTests
                         });
                 }
 
-                string[][] hover = [[":pointerover"]];
                 var face = Part<global::Avalonia.Controls.Presenters.ContentPresenter>(toggle, "PART_ContentPresenter");
-                Check("toggle", toggle, States, () => face.Background, null); // its text is measured below
+                Check("toggle", toggle, () => face.Background, null, null); // its text is measured below
                 foreach (var (name, box) in new[] { ("ticked box", ticked), ("part-ticked box", partly) })
-                    Check(name, box, hover, () => Part<Border>(box, "NormalRectangle").Background,
+                    Check(name, box, () => Part<Border>(box, "NormalRectangle").Background, () => Part<Border>(box, "NormalRectangle").BorderBrush,
                           () => Part<global::Avalonia.Controls.Shapes.Path>(box, "CheckGlyph").Fill);
-                Check("radio button", radio, hover, () => Part<global::Avalonia.Controls.Shapes.Ellipse>(radio, "CheckOuterEllipse").Fill,
+                Check("radio button", radio, () => Part<global::Avalonia.Controls.Shapes.Ellipse>(radio, "CheckOuterEllipse").Fill,
+                      () => Part<global::Avalonia.Controls.Shapes.Ellipse>(radio, "CheckOuterEllipse").Stroke,
                       () => Part<global::Avalonia.Controls.Shapes.Ellipse>(radio, "CheckGlyph").Fill);
             }
         });

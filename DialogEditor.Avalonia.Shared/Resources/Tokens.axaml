@@ -327,13 +327,38 @@
     <SolidColorBrush x:Key="ToggleButtonForegroundChecked"                        Color="{StaticResource Palette.Ink.OnSignal}"/>
     <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver"             Color="{StaticResource Palette.Ink.OnSignal}"/>
     <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed"                 Color="{StaticResource Palette.Ink.OnSignal}"/>
-    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver"        Color="{StaticResource Palette.Sky.450}"/>
-    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminatePointerOver"  Color="{StaticResource Palette.Sky.450}"/>
-    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver"        Color="{StaticResource Palette.Sky.450}"/>
-    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver"       Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <!-- Ticks and radio dots: fill, rim and mark, the same in every state. With only the hovered ones set, a
+         tick changed from white to black under the pointer, which looked like a change of setting. -->
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminate" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminatePointerOver" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminatePressed" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeIndeterminate" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeIndeterminatePointerOver" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeIndeterminatePressed" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminate" Color="{StaticResource Palette.Ink.OnSignal}"/>
     <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminatePointerOver" Color="{StaticResource Palette.Ink.OnSignal}"/>
-    <SolidColorBrush x:Key="RadioButtonCheckGlyphFillPointerOver"                 Color="{StaticResource Palette.Ink.OnSignal}"/>
-    <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePointerOver"               Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminatePressed" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPressed" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStrokePointerOver" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStrokePressed" Color="{StaticResource Palette.Sky.450}"/>
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphFill" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphFillPointerOver" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphFillPressed" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphStroke" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePointerOver" Color="{StaticResource Palette.Ink.OnSignal}"/>
+    <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePressed" Color="{StaticResource Palette.Ink.OnSignal}"/>
     <SolidColorBrush x:Key="HyperlinkButtonForeground"                   Color="{StaticResource Palette.Sky.350}"/>
     <SolidColorBrush x:Key="HyperlinkButtonForegroundPointerOver"        Color="{StaticResource Palette.Sky.350}"/>
     <SolidColorBrush x:Key="HyperlinkButtonForegroundPressed"            Color="{StaticResource Palette.Sky.350}"/>
