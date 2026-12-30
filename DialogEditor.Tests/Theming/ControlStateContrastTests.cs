@@ -9,9 +9,11 @@ using Avalonia.VisualTree;
 using DialogEditor.Avalonia.Shared.Theming;
 using DialogEditor.Avalonia.Views;
 using DialogEditor.Core.GameData;
+using DialogEditor.Patch.Diff;
 using DialogEditor.Tests.Helpers;
 using DialogEditor.ViewModels;
 using DialogEditor.ViewModels.Resources;
+using DialogEditor.ViewModels.Services;
 
 namespace DialogEditor.Tests.Theming;
 
@@ -174,6 +176,78 @@ public class ControlStateContrastTests
             }
         });
 
+    // A switched-on control is told from a switched-off one by its fill, so the fill has to show against
+    // whatever it sits on (WCAG 1.4.11), not only carry a readable mark. It also keeps one colour in every
+    // state: a tick that changed from white to black under the pointer looked like a change of setting.
+    [AvaloniaTheory]
+    [MemberData(nameof(ThemeCases))]
+    public void SwitchedOnFill_StandsOutFromEverySurface(string theme, double _, double graphic) =>
+        InTheme(theme, failures =>
+        {
+            foreach (var surface in new[] { "Surface.Window", "Surface.Panel", "Surface.Card", "Surface.Subtle", "Surface.Header" })
+            {
+                var toggle = new ToggleButton { Content = "t", IsChecked = true };
+                var ticked = new CheckBox { IsChecked = true };
+                var partly = new CheckBox { IsThreeState = true, IsChecked = null };
+                var radio  = new RadioButton { IsChecked = true };
+                using var host = Show(new Border { Background = Token(surface), Child = new StackPanel { Children = { toggle, ticked, partly, radio } } });
+                var behind = ColourOf(surface);
+                var switchedOn = ((ISolidColorBrush)Application.Current!.FindResource("ToggleButtonBackgroundChecked")!).Color;
+
+                void Check(string what, Control control, Func<IBrush?> fill, Func<IBrush?>? rim, Func<IBrush?>? mark)
+                {
+                    foreach (var state in States)
+                        InState(control, state, () =>
+                        {
+                            var where = $"{what} on {surface} {string.Join("", state)}";
+                            var on = ((ISolidColorBrush)fill()!).Color;
+                            if (on != switchedOn) failures.Add($"{where}: fill is {on}");
+                            if (rim is not null && ((ISolidColorBrush)rim()!).Color is var edgeColour && edgeColour != on)
+                                failures.Add($"{where}: rim is {edgeColour}, fill {on}");
+                            if (Wcag.ContrastRatio(Wcag.Over(on, behind), behind) is var edge && edge < graphic)
+                                failures.Add($"{where}: fill {edge:F2} < {graphic:F1}");
+                            if (mark is not null && Wcag.ContrastRatio(((ISolidColorBrush)mark()!).Color, on) is var ink && ink < graphic)
+                                failures.Add($"{where}: mark {ink:F2} < {graphic:F1}");
+                        });
+                }
+
+                var face = Part<global::Avalonia.Controls.Presenters.ContentPresenter>(toggle, "PART_ContentPresenter");
+                Check("toggle", toggle, () => face.Background, null, null); // its text is measured below
+                foreach (var (name, box) in new[] { ("ticked box", ticked), ("part-ticked box", partly) })
+                    Check(name, box, () => Part<Border>(box, "NormalRectangle").Background, () => Part<Border>(box, "NormalRectangle").BorderBrush,
+                          () => Part<global::Avalonia.Controls.Shapes.Path>(box, "CheckGlyph").Fill);
+                Check("radio button", radio, () => Part<global::Avalonia.Controls.Shapes.Ellipse>(radio, "CheckOuterEllipse").Fill,
+                      () => Part<global::Avalonia.Controls.Shapes.Ellipse>(radio, "CheckOuterEllipse").Stroke,
+                      () => Part<global::Avalonia.Controls.Shapes.Ellipse>(radio, "CheckGlyph").Fill);
+            }
+        });
+
+    // Compare Versions shows an expanded conversation as a switched-on chip. On the selected row the chip
+    // has to show against the highlight, by its fill or by an edge of its own.
+    [AvaloniaTheory]
+    [MemberData(nameof(ThemeCases))]
+    public void ExpandedConversation_ShowsOnTheSelectedRow(string theme, double _, double graphic) =>
+        InTheme(theme, failures =>
+        {
+            AppSettings.DiffWindowSeen = true; // or the window opens its help on top
+            var window = new DiffWindow();
+            var list = window.FindControl<ListBox>("ChangedList")!;
+            list.ItemsSource = new[] { new ConversationChangeViewModel(new ConversationChange("conv", [1], [], [])) { IsExpanded = true } };
+            using var host = Show(window);
+            list.SelectedIndex = 0;
+            Dispatcher.UIThread.RunJobs();
+            var chip = list.ContainerFromIndex(0)!.GetVisualDescendants().OfType<ToggleButton>().Single(t => t.Classes.Contains("diff-conversation"));
+            var face = Part<global::Avalonia.Controls.Presenters.ContentPresenter>(chip, "PART_ContentPresenter");
+            var row = ColourOf("Selection.Background");
+            double Against(IBrush? brush) => brush is ISolidColorBrush b ? Wcag.ContrastRatio(Wcag.Over(b.Color, row), row) : 1;
+            foreach (var state in States)
+                InState(chip, state, () =>
+                {
+                    var best = Math.Max(Against(face.Background), face.BorderThickness.Left >= 1 ? Against(face.BorderBrush) : 1);
+                    if (best < graphic) failures.Add($"{string.Join("", state)}: {best:F2} < {graphic:F1}");
+                });
+        });
+
     // ── Toggles and links ────────────────────────────────────────────────
 
     [AvaloniaTheory]
@@ -315,6 +389,9 @@ public class ControlStateContrastTests
         window.UpdateLayout();
         return new Host(window);
     }
+
+    private static T Part<T>(Control control, string name) where T : Control =>
+        control.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
 
     private static Visual Typed(TextBox box) =>
         box.GetVisualDescendants().OfType<global::Avalonia.Controls.Presenters.TextPresenter>().Single();

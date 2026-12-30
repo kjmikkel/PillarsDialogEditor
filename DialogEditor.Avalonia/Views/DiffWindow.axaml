@@ -22,9 +22,17 @@
              its own selected rule, declared after the resting one. -->
         <Style Selector="ToggleButton.diff-conversation">
             <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Emphasis}"/>
+            <!-- Room for the selected row's rim below, so that it doesn't move the name when it appears. -->
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
         </Style>
         <Style Selector="ListBoxItem:selected ToggleButton.diff-conversation">
             <Setter Property="Foreground" Value="{DynamicResource Brush.Selection.Foreground}"/>
+        </Style>
+        <!-- An expanded conversation is a switched-on chip, and in Light its fill is close to the highlight.
+             On the selected row it takes a rim, as the squares below do. -->
+        <Style Selector="ListBoxItem:selected ToggleButton.diff-conversation:checked /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Selection.Foreground}"/>
         </Style>
         <!-- The kind of change has no other sign in this list than its square's colour, and the squares
              can't be told from the highlight in every theme. A rim keeps them apart from it. -->
@@ -214,7 +222,7 @@
                                                  conversation name (issue 181). The UIA Name is set explicitly because a
                                                  TextBlock child no longer supplies it. -->
                                             <ToggleButton IsChecked="{Binding IsExpanded, Mode=TwoWay}"
-                                                          Background="Transparent" Classes="diff-conversation" BorderThickness="0" Padding="4,0"
+                                                          Background="Transparent" Classes="diff-conversation" Padding="3,0"
                                                           AutomationProperties.Name="{Binding Name}"
                                                           ToolTip.Tip="{DynamicResource ToolTip_Diff_ExpandConversation}"
                                                           AutomationProperties.HelpText="{DynamicResource ToolTip_Diff_ExpandConversation}">
