@@ -10,7 +10,9 @@ namespace DialogEditor.Patch.Diff;
 ///
 /// NOTE — the diff is **patch-relative**, not effective-conversation-relative.
 /// A node is "in" a version only if that version's patch contributes something
-/// for it (an add/modify/delete/translation). Two consequences to be aware of:
+/// for it (an add/modify/translation). A deletion is the exception: a node only one version
+/// deletes is Removed or Added, since the other version has it whether or not its patch says
+/// so. Two consequences to be aware of:
 ///   • A node that version A's patch modifies but version B's patch leaves at the
 ///     game-base value is reported **Removed** (present in A's patch, absent from
 ///     B's) even though the node still exists in B — it has merely *reverted to
@@ -34,11 +36,25 @@ public static class ProjectDiff
             var sigA = Signatures(a.Patches.GetValueOrDefault(name));
             var sigB = Signatures(b.Patches.GetValueOrDefault(name));
 
-            var added    = sigB.Keys.Where(id => !sigA.ContainsKey(id)).OrderBy(id => id).ToList();
-            var removed  = sigA.Keys.Where(id => !sigB.ContainsKey(id)).OrderBy(id => id).ToList();
-            var modified = sigB.Keys
-                .Where(id => sigA.TryGetValue(id, out var s) && !string.Equals(s, sigB[id], StringComparison.Ordinal))
-                .OrderBy(id => id).ToList();
+            var deletedA = DeletedIds(a, name);
+            var deletedB = DeletedIds(b, name);
+
+            var added    = new List<int>();
+            var removed  = new List<int>();
+            var modified = new List<int>();
+            foreach (var id in sigA.Keys.Union(sigB.Keys).Order())
+            {
+                // Deletions first: they are in the patch, but the node isn't in the conversation
+                // (GitHub issue 411).
+                var goneA = deletedA.Contains(id);
+                var goneB = deletedB.Contains(id);
+                if (goneA && goneB) continue;
+                if (goneB) removed.Add(id);
+                else if (goneA) added.Add(id);
+                else if (!sigA.TryGetValue(id, out var s)) added.Add(id);
+                else if (!sigB.TryGetValue(id, out var t)) removed.Add(id);
+                else if (!string.Equals(s, t, StringComparison.Ordinal)) modified.Add(id);
+            }
 
             if (added.Count + removed.Count + modified.Count > 0)
                 changes.Add(new ConversationChange(name, added, removed, modified));
@@ -46,6 +62,9 @@ public static class ProjectDiff
 
         return changes.OrderBy(c => c.Name, StringComparer.Ordinal).ToList();
     }
+
+    private static HashSet<int> DeletedIds(DialogProject p, string conversation) =>
+        p.Patches.GetValueOrDefault(conversation)?.DeletedNodeIds.ToHashSet() ?? [];
 
     /// True when the node's recorded link order differs between the two versions
     /// (a missing record counts as "no order"). Lets the diff detail say "Links reordered"

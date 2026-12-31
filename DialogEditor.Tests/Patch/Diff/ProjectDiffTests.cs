@@ -38,6 +38,52 @@ public class ProjectDiffTests
         Assert.Equal([2], change.Removed);
     }
 
+    // GitHub issue 411: a deletion is a contribution to the patch, but the node itself is gone.
+    private static DialogProject WithDeleted(params int[] ids) =>
+        DialogProject.Empty("p").WithPatch(
+            new ConversationPatch("greeting", ConversationPatch.CurrentSchemaVersion, [], ids, []));
+
+    private static DialogProject WithModified(int id) =>
+        DialogProject.Empty("p").WithPatch(
+            new ConversationPatch("greeting", ConversationPatch.CurrentSchemaVersion, [], [],
+                [new NodeModification(id, new Dictionary<string, FieldChange>(), [], []) { UpdatedLinkOrder = [1, 2] }]));
+
+    [Fact]
+    public void NodeDeletedInBOnly_IsRemoved()
+    {
+        var change = Assert.Single(ProjectDiff.Diff(DialogProject.Empty("p"), WithDeleted(2)));
+        Assert.Equal([2], change.Removed);
+        Assert.Empty(change.Added);
+    }
+
+    [Fact]
+    public void NodeDeletedInAOnly_IsAdded()
+    {
+        var change = Assert.Single(ProjectDiff.Diff(WithDeleted(2), DialogProject.Empty("p")));
+        Assert.Equal([2], change.Added);
+        Assert.Empty(change.Removed);
+    }
+
+    [Fact]
+    public void NodeModifiedInA_DeletedInB_IsRemoved()
+    {
+        var change = Assert.Single(ProjectDiff.Diff(WithModified(2), WithDeleted(2)));
+        Assert.Equal([2], change.Removed);
+        Assert.Empty(change.Modified);
+    }
+
+    [Fact]
+    public void NodeDeletedInA_ModifiedInB_IsAdded()
+    {
+        var change = Assert.Single(ProjectDiff.Diff(WithDeleted(2), WithModified(2)));
+        Assert.Equal([2], change.Added);
+        Assert.Empty(change.Modified);
+    }
+
+    [Fact]
+    public void NodeDeletedInBoth_IsNoChange() =>
+        Assert.Empty(ProjectDiff.Diff(WithDeleted(2), WithDeleted(2)));
+
     [Fact]
     public void SameNodeDifferentContent_IsModified()
     {

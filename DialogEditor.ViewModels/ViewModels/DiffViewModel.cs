@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DialogEditor.Core.Editing;
 using DialogEditor.Core.GameData;
+using DialogEditor.Core.Layout;
 using DialogEditor.Core.Models;
 using DialogEditor.Patch;
 using DialogEditor.Patch.Diff;
@@ -487,6 +488,7 @@ public partial class DiffViewModel : ObservableObject
 
                 if (removedSet.Count > 0)
                 {
+                    var ghosts = new List<ConversationNode>();
                     foreach (var leftNode in leftConv.Nodes)
                     {
                         if (!removedSet.Contains(leftNode.NodeId)) continue;
@@ -500,7 +502,9 @@ public partial class DiffViewModel : ObservableObject
                         ghost.Output.Owner = ghost;
                         ghost.DiffStatus   = DiffStatus.Removed;
                         vm.Nodes.Add(ghost);
+                        ghosts.Add(leftNode);
                     }
+                    if (ghosts.Count > 0) LayOutWithRemoved(vm, rightConv, leftConv, ghosts);
                 }
             }
             catch (Exception ex)
@@ -532,6 +536,30 @@ public partial class DiffViewModel : ObservableObject
             _leftTextById.Clear();
             _rightTextById.Clear();
         }
+    }
+
+    /// Lays the canvas out again with the removed nodes in it: Load only places the nodes it is
+    /// given, so removed ones all sat at the origin on top of each other (GitHub issue 412).
+    /// The old version's links to them count too, so each lands about where it used to be.
+    private static void LayOutWithRemoved(ConversationViewModel vm, Conversation right, Conversation left,
+        IReadOnlyList<ConversationNode> removed)
+    {
+        var cards      = vm.Nodes.ToDictionary(n => n.NodeId);
+        var removedIds = removed.Select(n => n.NodeId).ToHashSet();
+        var leftLinks  = left.Nodes.ToDictionary(n => n.NodeId, n => n.Links);
+
+        var nodes = right.Nodes
+            .Select(n => n with
+            {
+                Links = [.. n.Links, .. leftLinks.GetValueOrDefault(n.NodeId, []).Where(l => removedIds.Contains(l.ToNodeId))],
+            })
+            .Concat(removed)
+            .Select(n => n with { Links = [.. n.Links.Where(l => cards.ContainsKey(l.ToNodeId))] })
+            .ToList();
+
+        AutoLayoutService.Apply(nodes,
+            id => CardMetrics.EstimateHeight(cards[id].DefaultText),
+            (id, x, y) => cards[id].Location = new LayoutPoint(x, y));
     }
 
     // Reconstructs each diff side once per candidate language and caches each
