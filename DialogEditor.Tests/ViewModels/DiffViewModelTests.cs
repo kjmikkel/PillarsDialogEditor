@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using DialogEditor.Core.Editing;
 using DialogEditor.Core.GameData;
+using DialogEditor.Core.Layout;
 using DialogEditor.Core.Models;
 using DialogEditor.Patch;
 using DialogEditor.Patch.Diff;
@@ -667,6 +668,57 @@ public class DiffViewModelTests : IDisposable
 
         // Step 3: detail must be null
         Assert.Null(vm.SelectedNodeDetail);
+    }
+
+    // ── Removed nodes on the canvas (GitHub issues 411 and 412) ───────────────
+
+    private DiffViewModel OpenDiff(ConversationPatch left, ConversationPatch right)
+    {
+        var file     = new ConversationFile("greeting", "", "/fake/greeting.conversation", "/fake/greeting.stringtable");
+        var provider = new StubProvider(file, new ConversationEditSnapshot([NodeT(1), NodeT(2), NodeT(3)]));
+        var path     = WriteTempProject(DialogProject.Empty("p").WithPatch(left));
+        var git      = MakeFakeGit(Path.GetDirectoryName(Path.GetFullPath(path))!,
+            refContent: DialogProjectSerializer.Serialize(DialogProject.Empty("p").WithPatch(right)), branchOutput: "main\n");
+        var vm = new DiffViewModel(git, new StubDispatcher(), path, provider, "en");
+        vm.Selected = vm.Changes.Single();
+        return vm;
+    }
+
+    private static ConversationPatch Patch(NodeEditSnapshot[] added, int[] deleted) =>
+        new("greeting", ConversationPatch.CurrentSchemaVersion, added, deleted, []);
+
+    [Fact]
+    public void BaseGameNodeDeletedInTheOtherVersion_IsDrawnAsRemoved()
+    {
+        var vm = OpenDiff(Patch([NodeT(7)], []), Patch([NodeT(7)], [2]));
+
+        Assert.Equal(DiffStatus.Removed, vm.DiffCanvas!.Nodes.Single(n => n.NodeId == 2).DiffStatus);
+    }
+
+    [Fact]
+    public void RemovedNodes_OverlapNoOtherCard()
+    {
+        var vm = OpenDiff(Patch([NodeT(7), NodeT(8), NodeT(9)], []), Patch([NodeT(7)], []));
+
+        var nodes = vm.DiffCanvas!.Nodes;
+        Assert.Equal(2, nodes.Count(n => n.DiffStatus == DiffStatus.Removed));
+        foreach (var a in nodes)
+            foreach (var b in nodes.Where(b => b.NodeId > a.NodeId))
+                Assert.False(
+                    Math.Abs(a.Location.X - b.Location.X) < CardMetrics.Width
+                    && a.Location.Y < b.Location.Y + CardMetrics.EstimateHeight(b.DefaultText)
+                    && b.Location.Y < a.Location.Y + CardMetrics.EstimateHeight(a.DefaultText),
+                    $"node {a.NodeId} at {a.Location} overlaps node {b.NodeId} at {b.Location}");
+    }
+
+    [Fact]
+    public void RemovedNode_SitsAfterTheNodeThatLinkedToIt()
+    {
+        var parent = NodeT(7) with { Links = [new LinkEditSnapshot(7, 8, 1, "", false)] };
+        var vm = OpenDiff(Patch([parent, NodeT(8)], []), Patch([NodeT(7)], []));
+
+        var nodes = vm.DiffCanvas!.Nodes;
+        Assert.True(nodes.Single(n => n.NodeId == 8).Location.X > nodes.Single(n => n.NodeId == 7).Location.X);
     }
 
     // ── Test D — selecting a removed (ghost) node shows the removed placeholder ─
