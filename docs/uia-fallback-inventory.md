@@ -218,6 +218,6 @@ so `WindowInventory` asks Win32 instead: `ShowDialog` disables the owner's nativ
 [#17](https://github.com/kjmikkel/PillarsDialogEditor/issues/17). At that point
 `WindowInventory.Walk` should read the property and the Win32 check should go.
 
-*How it fails if the assumption breaks:* an owned **modeless** window would be treated as
-modal and over-refused. That direction is deliberate — the alternative is acting into a
-blocked window and reporting success, which is the failure this server exists to prevent.
+*Known limit:* while a real modal is open, a modeless window with the same owner is flagged as
+modal too. That only allows acting on it, which is right: `ShowDialog` disables the owner, not
+the owner's other windows.
