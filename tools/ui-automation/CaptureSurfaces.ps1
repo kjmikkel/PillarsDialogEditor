@@ -7,6 +7,7 @@
 # Ready-made captures built on this library:
 #     Capture-Canvas.ps1             — canvas, as opened + fit-to-screen (#82)
 #     Capture-ConversationsDock.ps1  — Conversations dock, collapsed + expanded (#85)
+#     Capture-Readme.ps1             — the README and Nexus screenshot (#70)
 #
 # Why these helpers exist (learned while capturing for #82/#85):
 #   * A capture run changes the user's settings.json. Invoke-CaptureMatrix always

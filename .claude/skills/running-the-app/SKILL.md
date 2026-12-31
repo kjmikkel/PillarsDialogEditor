@@ -100,6 +100,8 @@ For theme × font-scale sweeps, don't hand-roll the loop. Use
 # Every dock, pane and secondary window it can open, one PNG each (issue #86).
 # Self-contained: canonical PoE2 fixture + canonical mod project in a scratch git repo.
 ./tools/ui-automation/Capture-Windows.ps1 -OutDir $env:TEMP\windows -Only settings,about
+# The README and Nexus screenshot, docs/images/canvas.png (issue #70): original text only
+./tools/ui-automation/Capture-Readme.ps1 -OutDir $env:TEMP\readme
 ```
 
 Pass array parameters (`-Only`, `-Themes`, `-FontScales`) from inside pwsh or through
