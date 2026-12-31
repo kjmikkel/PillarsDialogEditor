@@ -79,6 +79,15 @@
         <Style Selector="nodify|Connection.highlighted.never">
             <Setter Property="Stroke" Value="{DynamicResource Brush.Connection.Highlighted.Never}"/>
         </Style>
+        <!-- An old link of a removed node, in Compare Versions (GitHub issue 414). After the styles above, so it reads
+             as removed whatever kind it was and also when highlighted, which only thickens it. Dots, because both
+             dash patterns are taken; the − badge in ConnectionTemplate is the sign that doesn't rely on colour. -->
+        <Style Selector="nodify|Connection.removed">
+            <Setter Property="Stroke" Value="{DynamicResource Brush.Diff.Removed.Fill}"/>
+            <!-- The arrowhead: Nodify fills it blue, which stands out on a dotted line. -->
+            <Setter Property="Fill" Value="{DynamicResource Brush.Diff.Removed.Fill}"/>
+            <Setter Property="StrokeDashArray" Value="1,3"/>
+        </Style>
         <!-- Keyboard focus on a link (L / Shift+L, issue 361): thicker still than the highlighted stroke, in the highlight
              colour, so the focused link is the obvious one among its node's links. -->
         <Style Selector="nodify|Connection:focus-visible">
@@ -562,9 +571,10 @@
                             Classes.never="{Binding IsNever}"
                             Classes.highlighted="{Binding IsHighlighted}"
                             Classes.cannotFire="{Binding IsFaded}"
+                            Classes.removed="{Binding IsRemoved}"
                             AutomationProperties.Name="{Binding AutomationName}"
                             AutomationProperties.HelpText="{Binding LinkAutomationHelpText}"
-                            ToolTip.Tip="{Binding FadedToolTip}">
+                            ToolTip.Tip="{Binding LinkToolTip}">
                             <ctrl:CanvasConnection.ContextMenu>
                                 <ContextMenu AutomationProperties.AutomationId="ConnectionContextMenu">
                                     <ctrl:AccessibleMenuItem Header="{DynamicResource Menu_MoveLinkEarlier}"
@@ -602,16 +612,28 @@
                                  HorizontalAlignment="Left" VerticalAlignment="Top"
                                  Fill="{DynamicResource Brush.Canvas.Background}">
                             <Ellipse.RenderTransform>
-                                <TranslateTransform X="{Binding CannotFireMarkPoint.X}" Y="{Binding CannotFireMarkPoint.Y}"/>
+                                <TranslateTransform X="{Binding MidPoint.X}" Y="{Binding MidPoint.Y}"/>
                             </Ellipse.RenderTransform>
                         </Ellipse>
                         <Path Classes="cannotFireMark" IsVisible="{Binding IsFaded}" IsHitTestVisible="False"
                               HorizontalAlignment="Left" VerticalAlignment="Top"
                               Data="M-6,-6 L6,6 M-6,6 L6,-6" Stroke="{DynamicResource Brush.Connection.Default}" StrokeThickness="3" StrokeLineCap="Round">
                             <Path.RenderTransform>
-                                <TranslateTransform X="{Binding CannotFireMarkPoint.X}" Y="{Binding CannotFireMarkPoint.Y}"/>
+                                <TranslateTransform X="{Binding MidPoint.X}" Y="{Binding MidPoint.Y}"/>
                             </Path.RenderTransform>
                         </Path>
+                        <!-- The mark of a removed link (GitHub issue 414): the same badge the removed cards carry. -->
+                        <Panel Classes="removedLinkMark" IsVisible="{Binding IsRemoved}" IsHitTestVisible="False"
+                               Width="18" Height="18" Margin="-9,-9,0,0"
+                               HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Panel.RenderTransform>
+                                <TranslateTransform X="{Binding MidPoint.X}" Y="{Binding MidPoint.Y}"/>
+                            </Panel.RenderTransform>
+                            <Ellipse Fill="{DynamicResource Brush.Diff.Removed.Fill}"/>
+                            <TextBlock Text="{Binding Source={x:Static vm:DiffStatus.Removed}, Converter={StaticResource DiffStatusToGlyph}}"
+                                       Foreground="{DynamicResource Brush.Diff.Glyph}" FontWeight="Bold" FontSize="{DynamicResource Canvas.FontSize.Badge}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Panel>
                         <!-- The chip fills with the canvas colour so the number stays legible where other links cross it. -->
                         <Border IsVisible="{Binding ShowLinkPosition}"
                                 IsHitTestVisible="False"

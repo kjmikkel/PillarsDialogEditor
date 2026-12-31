@@ -504,7 +504,11 @@ public partial class DiffViewModel : ObservableObject
                         vm.Nodes.Add(ghost);
                         ghosts.Add(leftNode);
                     }
-                    if (ghosts.Count > 0) LayOutWithRemoved(vm, rightConv, leftConv, ghosts);
+                    if (ghosts.Count > 0)
+                    {
+                        LayOutWithRemoved(vm, rightConv, leftConv, ghosts);
+                        AddRemovedLinks(vm, leftConv, ghosts);
+                    }
                 }
             }
             catch (Exception ex)
@@ -560,6 +564,25 @@ public partial class DiffViewModel : ObservableObject
         AutoLayoutService.Apply(nodes,
             id => CardMetrics.EstimateHeight(cards[id].DefaultText),
             (id, x, y) => cards[id].Location = new LayoutPoint(x, y));
+    }
+
+    /// Draws the old version's links that start or end at a removed node (GitHub issue 414). A link whose other
+    /// end has no card is left out, as Load does. They go first because links are painted in this order: links
+    /// into one node share an arrowhead, and a removed one on top would recolour the live one's.
+    private static void AddRemovedLinks(ConversationViewModel vm, Conversation left,
+        IReadOnlyList<ConversationNode> removed)
+    {
+        var cards      = vm.Nodes.ToDictionary(n => n.NodeId);
+        var removedIds = removed.Select(n => n.NodeId).ToHashSet();
+
+        var at = 0;
+        foreach (var link in left.Nodes.SelectMany(n => n.Links))
+        {
+            if (!removedIds.Contains(link.FromNodeId) && !removedIds.Contains(link.ToNodeId)) continue;
+            if (!cards.TryGetValue(link.FromNodeId, out var from) || !cards.TryGetValue(link.ToNodeId, out var to)) continue;
+            vm.Connections.Insert(at++, new ConnectionViewModel(from.Output, to.Input,
+                link.QuestionNodeTextDisplay, link.RandomWeight, link.Conditions) { IsRemoved = true });
+        }
     }
 
     // Reconstructs each diff side once per candidate language and caches each

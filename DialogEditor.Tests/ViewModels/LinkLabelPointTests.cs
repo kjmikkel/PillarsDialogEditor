@@ -82,13 +82,13 @@ public class LinkLabelPointTests
         a.Input.Anchor = new LayoutPoint(700, 200);
         var link = new ConnectionViewModel(src.Output, a.Input);
         canvas.Connections.Add(link);
-        Assert.Equal(new LayoutPoint(500, 150), link.CannotFireMarkPoint);
+        Assert.Equal(new LayoutPoint(500, 150), link.MidPoint);
 
         var raised = new List<string?>();
         link.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
         a.Input.Anchor = new LayoutPoint(700, 400);
-        Assert.Contains(nameof(ConnectionViewModel.CannotFireMarkPoint), raised);
-        Assert.Equal(new LayoutPoint(500, 250), link.CannotFireMarkPoint);
+        Assert.Contains(nameof(ConnectionViewModel.MidPoint), raised);
+        Assert.Equal(new LayoutPoint(500, 250), link.MidPoint);
     }
 
     [Fact]
