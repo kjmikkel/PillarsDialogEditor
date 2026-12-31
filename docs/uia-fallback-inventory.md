@@ -207,16 +207,16 @@ recursively, every inspecting and acting tool takes an optional `window` argumen
 One genuine fallback came out of it, recorded here for the same reason as the others —
 so it can be retired when the platform improves:
 
-**Modality is inferred from tree position, not read from the platform.** Avalonia's window
+**Modality is read from the owner's native window, not from UIA.** Avalonia's window
 peer reports `WindowPattern.IsModal` as `false` even for a live `ShowDialog` window, and
 leaves the owner's `IsEnabled` at `true`. Both signals a UIA client would use are absent,
-so `WindowInventory` infers modality from ownership instead: `ShowDialog` nests the window
-under its owner, `.Show()` leaves it at root, and every `.Show()` call in this app is the
-ownerless overload — so the two coincide exactly here, and only here.
+so `WindowInventory` asks Win32 instead: `ShowDialog` disables the owner's native window
+(`IsWindowEnabled` is false), `Show(owner)` doesn't. Ownership alone was the signal until
+#389 opened tool windows with `Show(this)`, which made each of them count as modal.
 
 *Retire when:* Avalonia's `WindowAutomationPeer` implements `IsModal`, tracked as
 [#17](https://github.com/kjmikkel/PillarsDialogEditor/issues/17). At that point
-`WindowInventory.Walk` should read the property and the ownership inference should go.
+`WindowInventory.Walk` should read the property and the Win32 check should go.
 
 *How it fails if the assumption breaks:* an owned **modeless** window would be treated as
 modal and over-refused. That direction is deliberate — the alternative is acting into a

@@ -86,7 +86,8 @@ Two measurements behind the design, both taken against the running app rather th
 a `ShowDialog` window is a **child of its owner** in the UIA tree (not a root sibling, so
 enumerating root children alone misses every modal), and Avalonia reports
 `WindowPattern.IsModal` as **false** even for a live modal while the owner stays
-`IsEnabled=true` — so modality is inferred from ownership. See
+`IsEnabled=true`. So a window counts as modal when Windows has disabled its owner's native
+window (`IsWindowEnabled`), which `ShowDialog` does and `Show(owner)` doesn't. See
 [#16](https://github.com/kjmikkel/PillarsDialogEditor/issues/16) and
 [#17](https://github.com/kjmikkel/PillarsDialogEditor/issues/17).
 
