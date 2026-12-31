@@ -46,12 +46,21 @@ public sealed class SettingsGuard(string settingsPath, string backupPath)
         return "Settings restored from backup.";
     }
 
-    public void SetLastProjectPath(string path)
+    public void SetLastProjectPath(string path) => Set("LastProjectPath", path);
+
+    /// <summary>
+    /// Start in Editing mode (EditorMode.Editing = 1; settings store the enum as a number). With
+    /// no saved mode the app stops at the first-run mode chooser (issue 234) and automation never
+    /// reaches the main window; Reading mode hides the editing menus.
+    /// </summary>
+    public void SetEditingMode() => Set("Mode", 1);
+
+    private void Set(string key, JsonNode value)
     {
         if (!File.Exists(settingsPath)) return;
         var node = JsonNode.Parse(File.ReadAllText(settingsPath))
                    ?? throw new InvalidOperationException($"Unparseable settings file: {settingsPath}");
-        node["LastProjectPath"] = path;
+        node[key] = value;
         File.WriteAllText(settingsPath, node.ToJsonString(Indented));
     }
 }

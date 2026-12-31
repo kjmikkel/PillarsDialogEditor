@@ -16,9 +16,9 @@ public sealed class FakeWindowSource : IWindowSource
         _owned.TryGetValue(id, out var kids) ? kids : Array.Empty<RawWindow>();
 
     public RawWindow Add(string? ownerId, string title, string className, nint handle,
-        string automationId = "")
+        string automationId = "", bool acceptsInput = true)
     {
-        var w = new RawWindow($"w{_owned.Count}", title, automationId, className, handle);
+        var w = new RawWindow($"w{_owned.Count}", title, automationId, className, handle, acceptsInput);
         _owned[w.Id] = new List<RawWindow>();
         if (ownerId is null) _top.Add(w); else _owned[ownerId].Add(w);
         return w;
@@ -32,7 +32,7 @@ public sealed class FakeWindowSource : IWindowSource
     public static FakeWindowSource ProbeSnapshot()
     {
         var s = new FakeWindowSource();
-        var main = s.Add(null, "Pillars Dialog Editor", "MainWindow", 986482);
+        var main = s.Add(null, "Pillars Dialog Editor", "MainWindow", 986482, acceptsInput: false);
         s.Add(null, "About", "AboutWindow", 462358);
         s.Add(main.Id, "Settings", "SettingsWindow", 771231);
         return s;
@@ -63,14 +63,22 @@ public class WindowInventoryTests
     }
 
     [Fact]
-    public void MarksAnOwnedWindowAsModal()
+    public void MarksAWindowWhoseOwnerIsBlockedAsModal()
     {
-        // Avalonia reports neither WindowPattern.IsModal (always false) nor a disabled
-        // owner (IsEnabled stays true), so ownership is the only signal the platform
-        // actually gives us. Measured 2026-09-06.
         var settings = Inventory().Single(w => w.Title == "Settings");
 
         Assert.True(settings.IsModal);
+    }
+
+    [Fact]
+    public void LeavesAnOwnedModelessWindowUnflagged()
+    {
+        // Since issue 389 About opens with Show(this): owned, but the main window still takes input.
+        var s = new FakeWindowSource();
+        var main = s.Add(null, "Pillars Dialog Editor", "MainWindow", MainHandle);
+        s.Add(main.Id, "About", "AboutWindow", 462358);
+
+        Assert.False(Inventory(s).Single(w => w.Title == "About").IsModal);
     }
 
     [Fact]
@@ -97,8 +105,8 @@ public class WindowInventoryTests
         // Settings opens LanguageCodeDialog on top of itself, which is why GuardModal
         // allows any modal rather than only the outermost.
         var s = new FakeWindowSource();
-        var main = s.Add(null, "Pillars Dialog Editor", "MainWindow", MainHandle);
-        var settings = s.Add(main.Id, "Settings", "SettingsWindow", 771231);
+        var main = s.Add(null, "Pillars Dialog Editor", "MainWindow", MainHandle, acceptsInput: false);
+        var settings = s.Add(main.Id, "Settings", "SettingsWindow", 771231, acceptsInput: false);
         s.Add(settings.Id, "Language code", "LanguageCodeDialog", 881234);
 
         var inner = Inventory(s).Single(w => w.Title == "Language code");

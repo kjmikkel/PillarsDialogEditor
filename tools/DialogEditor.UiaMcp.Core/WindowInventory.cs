@@ -1,12 +1,15 @@
 namespace DialogEditor.UiaMcp.Core;
 
 /// <summary>A top-level or owned window as UIA reports it, before any interpretation.</summary>
+/// <param name="AcceptsInput">False while the OS has disabled the window (Win32 IsWindowEnabled),
+/// which ShowDialog does to its owner.</param>
 public record RawWindow(
     string Id,
     string Title,
     string AutomationId,
     string ClassName,
-    nint Handle);
+    nint Handle,
+    bool AcceptsInput = true);
 
 /// <summary>The seam between window enumeration and live UI Automation.</summary>
 public interface IWindowSource
@@ -25,20 +28,21 @@ public sealed class WindowInventory(IWindowSource source, nint mainHandle)
     }
 
     /// <summary>
-    /// Ownership IS the modality signal here, for want of a better one: Avalonia's window
-    /// peer reports WindowPattern.IsModal as false even for a live ShowDialog window, and
-    /// the owner's IsEnabled stays true. Both measured against the running app on
-    /// 2026-09-06. A ShowDialog window nests under its owner in the UIA tree while a
-    /// .Show() window is a root sibling, and every .Show() call in this app is the
-    /// ownerless overload — so nesting and modality coincide exactly.
+    /// A window is modal when its owner takes no input. Avalonia's window peer can't say so:
+    /// WindowPattern.IsModal is false even for a live ShowDialog window, and the owner's UIA
+    /// IsEnabled stays true (measured 2026-09-06). But ShowDialog disables the owner's native
+    /// window, and Show(owner) doesn't.
     ///
-    /// The failure mode if that ever stops holding is an owned MODELESS window being
-    /// treated as modal, which over-refuses rather than letting a false green through.
+    /// Ownership alone used to be the signal, until issue 389 opened the tool windows with
+    /// Show(this): every one of them then counted as modal and blocked the main window.
+    ///
+    /// While a real modal is open, a modeless window with the same owner is flagged too. That
+    /// only allows acting on it, which is right: ShowDialog doesn't disable that window.
     /// </summary>
     private void Walk(RawWindow w, bool isModal, List<WindowInfo> into)
     {
         into.Add(new WindowInfo(w.Id, w.Title, w.AutomationId, w.ClassName,
             IsMain: w.Handle == mainHandle, IsModal: isModal, Handle: w.Handle));
-        foreach (var owned in source.OwnedBy(w.Id)) Walk(owned, isModal: true, into);
+        foreach (var owned in source.OwnedBy(w.Id)) Walk(owned, isModal: !w.AcceptsInput, into);
     }
 }
