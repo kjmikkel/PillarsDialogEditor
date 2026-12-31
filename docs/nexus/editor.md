@@ -88,7 +88,7 @@ When a `v<ver>` release is published, on **both** pages:
 3. Add a changelog entry that links to the GitHub release.
 4. If the canvas looks different, retake the screenshot with
    `tools/ui-automation/Capture-Readme.ps1`, replace `docs/images/canvas.png` with its
-   `dark-1.00x-details.png`, and upload that here too.
+   `light-1.00x-details.png`, and upload that here too.
 
 These steps are also in the [release checklist](../release-checklist.md).
 
