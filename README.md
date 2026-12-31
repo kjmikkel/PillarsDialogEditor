@@ -18,7 +18,7 @@ original game files directly, making the workflow safe, reversible, and shareabl
 Linux builds yet: if you'd like one, say so on
 [issue #74](https://github.com/kjmikkel/PillarsDialogEditor/issues/74).
 
-<!-- Screenshot of the conversation canvas goes here (#70). -->
+![The editor with a short conversation open: the innkeeper's greeting, three player choices and what each leads to, laid out as linked cards, with the greeting's text and links open for editing on the right.](docs/images/canvas.png)
 
 1. **Download** the latest `PillarsDialogEditor-<version>.zip` from the
    [Releases page](https://github.com/kjmikkel/PillarsDialogEditor/releases/latest).

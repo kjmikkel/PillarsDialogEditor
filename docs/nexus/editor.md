@@ -24,8 +24,8 @@ section.
   > conditions and scripts on a node canvas, test in-game with one key, and share the
   > result as a mod. Your game files are backed up and can always be restored.
 
-- **Images:** a screenshot of the conversation canvas, the same one as at the top of the
-  README (#70). Not chosen yet.
+- **Images:** [`docs/images/canvas.png`](../images/canvas.png), the same screenshot as in
+  the README. Its dialogue is original, not the game's.
 - **Main file:** `PillarsDialogEditor-<ver>.zip` from the matching `v<ver>` GitHub release.
   Upload the same zip, don't rebuild it.
 - **Requirements:** Windows 10 or 11 (64-bit); there are no macOS or Linux builds. Nothing
@@ -86,7 +86,9 @@ When a `v<ver>` release is published, on **both** pages:
    previous one to *Old versions*.
 2. Set the page's version to `<ver>`.
 3. Add a changelog entry that links to the GitHub release.
-4. If the canvas looks different, retake the screenshot and replace the image.
+4. If the canvas looks different, retake the screenshot with
+   `tools/ui-automation/Capture-Readme.ps1`, replace `docs/images/canvas.png` with its
+   `light-1.00x-details.png`, and upload that here too.
 
 These steps are also in the [release checklist](../release-checklist.md).
 

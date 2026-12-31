@@ -126,8 +126,8 @@ function New-SourcePackage {
     # Directory.Packages.props is required: projects carry no package versions of
     # their own (Central Package Management), so without it nothing restores.
     # CONTRIBUTING.md and docs/building.md hold the build instructions the README links to
-    # (issue 70), so they keep their relative paths.
-    foreach ($file in @("README.md", "CONTRIBUTING.md", "docs/building.md", "VERSION", "PATCHER_VERSION", "LICENSE", "THIRD_PARTY_LICENSES.md", "Directory.Packages.props")) {
+    # (issue 70), so they keep their relative paths. canvas.png is the README's screenshot.
+    foreach ($file in @("README.md", "CONTRIBUTING.md", "docs/building.md", "docs/images/canvas.png", "VERSION", "PATCHER_VERSION", "LICENSE", "THIRD_PARTY_LICENSES.md", "Directory.Packages.props")) {
         $src = Join-Path $Root $file
         if (-not (Test-Path $src)) { continue }
         $target = Join-Path $stageDir $file
