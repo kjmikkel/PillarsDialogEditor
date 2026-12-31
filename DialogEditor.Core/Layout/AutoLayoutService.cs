@@ -109,7 +109,8 @@ public static class AutoLayoutService
 
             foreach (var link in node.Links)
             {
-                if (!layers.ContainsKey(link.ToNodeId))
+                // A link can point at a node the conversation doesn't have (GitHub issue 408): nothing to place.
+                if (nodeMap.ContainsKey(link.ToNodeId) && !layers.ContainsKey(link.ToNodeId))
                 {
                     layers[link.ToNodeId] = layers[current] + 1;
                     queue.Enqueue(link.ToNodeId);

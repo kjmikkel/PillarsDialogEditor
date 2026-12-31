@@ -54,7 +54,7 @@ public partial class ConversationView : UserControl
         Editor.SizeChanged += (_, e) => SizeMinimap(e.NewSize);
         SizeMinimap(default);
 
-        DataContextChanged += (_, _) => ResubscribeAnnotations();
+        DataContextChanged += (_, _) => { ResubscribeAnnotations(); FrameIfAlreadyLoaded(); };
         Loaded += (_, _) => { ResubscribeAnnotations(); SyncAllAnnotations(); };
     }
 
@@ -419,17 +419,32 @@ public partial class ConversationView : UserControl
         Editor.FitToScreen(new Rect(extent.X, extent.Y, widened, extent.Height));
     }
 
-    /// The lowest zoom (before font scale) a conversation opens at: below it card text is too
-    /// small to read, so a graph that only fits further out opens on its root instead (GitHub issue 246).
-    internal const double MinOpeningZoom = 0.6;
+    /// The lowest zoom (before font scale) a conversation opens at: a graph that only fits further
+    /// out opens on its root instead (GitHub issue 246). It is the zoom where cards show their full
+    /// text: at the earlier 0.6, even small conversations opened with one line per card (issue 82).
+    internal const double MinOpeningZoom = CardDetail.CompactBelowZoom;
 
     // Screen pixels between the root card and the canvas's left edge when opening on the root.
     private const double OpeningRootMargin = 24;
 
     // The cards only have their sizes (and ItemsExtent its value) after the next layout pass,
     // so frame once that has run rather than straight away.
-    private void OnConversationLoaded(object? sender, EventArgs e) =>
+    private void OnConversationLoaded(object? sender, EventArgs e)
+    {
+        _framedConversation = (sender as ConversationViewModel)?.ConversationName;
         Dispatcher.UIThread.Post(FrameConversation, DispatcherPriority.Background);
+    }
+
+    private string? _framedConversation = "";   // a view model that has loaded nothing has no name
+
+    // Compare Versions hands over a conversation that is already loaded, so its ConversationLoaded
+    // fired before this view could hear it (GitHub issue 409). Compared by name, not by view model:
+    // the applied preview rebuilds the same conversation on every tick, and the view must not jump.
+    private void FrameIfAlreadyLoaded()
+    {
+        if (DataContext is ConversationViewModel { Nodes.Count: > 0 } vm && vm.ConversationName != _framedConversation)
+            OnConversationLoaded(vm, EventArgs.Empty);
+    }
 
     /// GitHub issue 246: open a conversation on the whole graph, clear of the minimap, when that
     /// fits at a readable zoom; otherwise on the root node at that zoom. The default view

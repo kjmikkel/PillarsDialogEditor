@@ -103,8 +103,10 @@ The canvas zoom the user sees is `fontScale × userZoom`:
 
 - **Zoom range:** `MinViewportZoom` and `MaxViewportZoom` are multiplied by the font scale,
   so the range of user zoom stays the same.
-- **Opening a conversation:** the editor opens at zoom = font scale (100% user zoom), where it
-  opens at 1.0 today.
+- **Opening a conversation:** the editor frames the whole conversation (#246), but never opens
+  below 75% user zoom, where cards go compact (#221). A larger conversation opens on its root.
+  (Amended 2026-12-31. This first said 100%; #246 then set the minimum to 60%, so even small
+  conversations opened with one line per card.)
 - **Zoom in and out:** unchanged steps, multiplying the current zoom.
 - **Fit to screen:** chooses its own zoom, as now. When a fitted conversation is too large to
   read, the user zooms in, the same as at 1.0×.
