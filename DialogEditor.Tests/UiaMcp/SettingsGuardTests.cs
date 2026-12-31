@@ -109,4 +109,20 @@ public class SettingsGuardTests : IDisposable
         Assert.Contains("\"LastProjectPath\": \"\"", json);
         Assert.Contains("Light", json);
     }
+
+    // With no saved mode the app stops at the first-run mode chooser, and every GUI test fails to
+    // find the main menu; in Reading mode the editing menus are hidden.
+    [Theory]
+    [InlineData("""{"Theme":"Light"}""")]
+    [InlineData("""{"Theme":"Light","Mode":0}""")]
+    public void SetEditingModeSavesTheEditorsEditingMode(string settings)
+    {
+        File.WriteAllText(_settings, settings);
+
+        NewGuard().SetEditingMode();
+
+        using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(_settings));
+        Assert.Equal((int)DialogEditor.ViewModels.Services.EditorMode.Editing, json.RootElement.GetProperty("Mode").GetInt32());
+        Assert.Equal("Light", json.RootElement.GetProperty("Theme").GetString());
+    }
 }

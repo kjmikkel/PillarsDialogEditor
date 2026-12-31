@@ -10,15 +10,15 @@ namespace DialogEditor.UiaMcp;
 /// Two departures from what issue #16 proposed, both forced by what the app actually does
 /// — measured against the running app on 2026-09-06:
 ///
-/// 1. Root children are NOT the whole story. A window opened with ShowDialog(owner) is a
-///    CHILD of its owner in the UIA tree, not a sibling at root. Enumerating only
-///    RootElement's children finds About (.Show()) and misses Settings (ShowDialog) — that
-///    is, it misses precisely the ~18 modal dialogs that motivated the issue.
+/// 1. Root children are NOT the whole story. A window opened with an owner, ShowDialog(owner)
+///    or Show(owner), is a CHILD of its owner in the UIA tree, not a sibling at root.
+///    Enumerating only RootElement's children misses every dialog, which is what motivated
+///    the issue.
 ///
 /// 2. Modality cannot be read off the platform. WindowPattern.IsModal is false even for a
 ///    live ShowDialog window and the owner's IsEnabled stays true, because Avalonia's
-///    window peer implements neither. WindowInventory infers it from ownership instead;
-///    see its Walk() for why that holds here and how it fails safe.
+///    window peer implements neither. WindowInventory asks whether the OS has disabled the
+///    owner's native window instead; see its Walk().
 ///
 /// Same logging note as UiaTree: stdout is the JSON-RPC stream, so stderr is the log.
 /// </summary>
@@ -67,6 +67,6 @@ internal sealed class UiaWindowSource : IWindowSource
         _elements[id] = el;
         var c = el.Current;
         return new RawWindow(id, c.Name ?? "", c.AutomationId ?? "", c.ClassName ?? "",
-            c.NativeWindowHandle);
+            c.NativeWindowHandle, Win32.IsWindowEnabled(c.NativeWindowHandle));
     }
 }

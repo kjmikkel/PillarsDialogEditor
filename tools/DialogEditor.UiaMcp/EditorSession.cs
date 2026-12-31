@@ -58,6 +58,7 @@ internal sealed class EditorSession
 
         _guard.Backup();
         _guard.SetLastProjectPath(project == "none" ? "" : project);
+        _guard.SetEditingMode();
 
         _process = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true })
                    ?? throw new InvalidOperationException("Process.Start returned null.");

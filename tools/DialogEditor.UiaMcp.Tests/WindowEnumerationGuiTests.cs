@@ -32,7 +32,7 @@ public class WindowEnumerationGuiTests(EditorSessionFixture fixture) : IClassFix
         Assert.True(atRest[0].IsMain);
         Assert.False(atRest[0].IsModal);
 
-        // Help > About is .Show() — a top-level sibling of the main window.
+        // Help > About is Show(this): owned by the main window, but it doesn't block it.
         Open("Help", "About…");
         var withAbout = fixture.Session.Windows();
         Assert.Equal(2, withAbout.Count);

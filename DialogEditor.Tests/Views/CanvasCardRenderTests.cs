@@ -189,8 +189,42 @@ public class CanvasCardRenderTests
         try
         {
             Assert.Equal(CardMetrics.MaxBodyLines, body.MaxLines);
-            Assert.Equal(TextTrimming.CharacterEllipsis, body.TextTrimming);
             Assert.True(body.TextLayout.TextLines.Count <= CardMetrics.MaxBodyLines);
+        }
+        finally { w.Close(); }
+    }
+
+    // Issue 82: a cut line must say so. Avalonia only draws the "…" when the last visible line itself
+    // overflows, so lines that happened to wrap short of the edge just stopped. Several texts, because
+    // whether the plain ellipsis appears depends on where each one wraps.
+    [AvaloniaTheory]
+    [InlineData("I have carried this letter across three islands and two wars, and not once has anyone asked me who wrote it. You are the first. Sit down, then, and I will tell you about the lighthouse, the woman who kept it, and the night she let it go dark.")]
+    [InlineData("A long line of dialogue. A long line of dialogue. A long line of dialogue. A long line of dialogue. A long line of dialogue. A long line of dialogue. A long line of dialogue. A long line of dialogue.")]
+    [InlineData("One.\nTwo.\nThree.\nFour.\nFive.")]
+    [InlineData("I have <i>carried this letter</i> across three islands and two wars, and not once has anyone asked me who wrote it. You are the first. Sit down, then, <i>and I will tell you</i> about the lighthouse, the woman who kept it, and the night.")]
+    public void CardRender_TextPastFourLines_EndsInAnEllipsis(string text)
+    {
+        var (w, _, body) = Render(text);
+        try
+        {
+            var lines = body.TextLayout.TextLines;
+            Assert.Equal(CardMetrics.MaxBodyLines, lines.Count);
+            Assert.True(lines[^1].HasCollapsed, "the text is cut with no ellipsis");
+            Assert.True(lines[^1].Width <= body.Bounds.Width, "the ellipsis is outside the card");
+        }
+        finally { w.Close(); }
+    }
+
+    [AvaloniaTheory]
+    [InlineData("The harbour master keeps two ledgers: one for the crown, and one for the people who would rather the crown never asked.")]
+    [InlineData("One.\nTwo.\nThree.\nFour.")]
+    public void CardRender_TextThatFitsFourLines_HasNoEllipsis(string text)
+    {
+        var (w, _, body) = Render(text);
+        try
+        {
+            Assert.InRange(body.TextLayout.TextLines.Count, 1, CardMetrics.MaxBodyLines);
+            Assert.DoesNotContain(body.TextLayout.TextLines, l => l.HasCollapsed);
         }
         finally { w.Close(); }
     }
@@ -371,7 +405,7 @@ public class CanvasCardRenderTests
                 .Where(b => b.Width == 18 && b.Height == 18 && b.Margin.Top < 0).ToList();
             Assert.Equal(2, badges.Count);
             foreach (var badge in badges)
-                foreach (var anc in badge.GetVisualAncestors().OfType<Visual>().TakeWhile(a => a is not Nodify.ItemContainer))
+                foreach (var anc in badge.GetVisualAncestors().OfType<Visual>().TakeWhile(a => a is not Nodify.NodifyEditor))
                 {
                     if (anc is not Control c || !c.ClipToBounds) continue;
                     var tl = badge.TranslatePoint(new Point(0, 0), c)!.Value;

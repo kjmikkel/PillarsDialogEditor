@@ -23,6 +23,15 @@ public class AutoLayoutServiceTests
         Assert.Equal(CardMetrics.Width + CardMetrics.ColumnGap, p[1].X - p[0].X);
     }
 
+    // GitHub issue 408: a link can point at a node the conversation doesn't have, for example after
+    // bringing in a change without the nodes it links to.
+    [Fact]
+    public void Apply_LinkToAMissingNode_PlacesOnlyTheRealNodes()
+    {
+        var p = Layout(new[] { Node(0, 1, 99), Node(1) }, _ => 50);
+        Assert.Equal([0, 1], p.Keys.Order());
+    }
+
     [Fact]
     public void Apply_Siblings_SitRowGapBelowThePreviousCardsBottom()
     {

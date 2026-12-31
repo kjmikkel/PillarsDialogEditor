@@ -290,6 +290,9 @@
                         <Setter Property="AutomationProperties.Name" Value="{Binding AutomationName}"/>
                         <Setter Property="Focusable" Value="True"/>
                         <Setter Property="IsTabStop" Value="False"/>
+                        <!-- Like nodify|Node above: the corner badges sit half outside the card, and the container
+                             clipped off their top and right, taking most of the diff glyph with them (issue 82). -->
+                        <Setter Property="ClipToBounds" Value="False"/>
                     </ControlTheme>
                 </ctrl:CanvasEditor.ItemContainerTheme>
 
@@ -505,7 +508,7 @@
                                              elsewhere (Node Details' link list, Batch VO Import, VO Validation, the alias picker).
                                              MarkupText renders the game's <i>/<ispeech> markup as italic instead of showing the
                                              tags (GitHub issue 258); the edit field in Node Details keeps the raw text. -->
-                                        <TextBlock Classes="cardBody" beh:MarkupText.Source="{Binding DefaultText}"
+                                        <ctrl:CardTextBlock Classes="cardBody" beh:MarkupText.Source="{Binding DefaultText}"
                                                    IsVisible="{Binding !HasTextPlaceholder}"
                                                    TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
                                                    MaxLines="{Binding $parent[nodify:NodifyEditor].ViewportZoom, Converter={StaticResource CardDetailConverter}, ConverterParameter=lines}"
@@ -515,7 +518,7 @@
                                         <!-- Display-only hint for empty text (#84): kept out of DefaultText so it
                                              can never be saved, exported, searched or replaced. Muted + italic,
                                              matching the footer's secondary styling. -->
-                                        <TextBlock Text="{Binding TextPlaceholder}"
+                                        <ctrl:CardTextBlock Text="{Binding TextPlaceholder}"
                                                    IsVisible="{Binding HasTextPlaceholder}"
                                                    TextWrapping="Wrap" TextTrimming="CharacterEllipsis" FontStyle="Italic"
                                                    MaxLines="{Binding $parent[nodify:NodifyEditor].ViewportZoom, Converter={StaticResource CardDetailConverter}, ConverterParameter=lines}"
