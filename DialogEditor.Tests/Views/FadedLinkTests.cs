@@ -87,8 +87,8 @@ public class FadedLinkTests
 
             Assert.True(mark.IsVisible);
             var at = Assert.IsType<TranslateTransform>(mark.RenderTransform);
-            Assert.Equal(link.CannotFireMarkPoint.X, at.X);
-            Assert.Equal(link.CannotFireMarkPoint.Y, at.Y);
+            Assert.Equal(link.MidPoint.X, at.X);
+            Assert.Equal(link.MidPoint.Y, at.Y);
         }
         finally { window.Close(); }
     }

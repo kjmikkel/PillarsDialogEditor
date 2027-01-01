@@ -17,6 +17,12 @@ public partial class ConnectionViewModel : ObservableObject
     public ConnectorViewModel Source { get; }
     public ConnectorViewModel Target { get; }
 
+    /// A link of a removed node that only the old version has (GitHub issue 414), drawn by Compare Versions.
+    /// It is not part of the conversation: link order, shadowing and BuildSnapshot all leave it out.
+    public bool IsRemoved { get; init; }
+
+    public string? LinkToolTip => IsRemoved ? Loc.Get("ToolTip_LinkRemoved") : FadedToolTip;
+
     private string _questionNodeTextDisplay;
     private int    _randomWeight;
     private IReadOnlyList<ConditionNode> _conditions = [];
@@ -75,6 +81,7 @@ public partial class ConnectionViewModel : ObservableObject
         OnPropertyChanged(nameof(CannotFireToolTip));
         OnPropertyChanged(nameof(IsFaded));
         OnPropertyChanged(nameof(FadedToolTip));
+        OnPropertyChanged(nameof(LinkToolTip));
     }
 
     /// True when the assumed game state rules this link out: its own conditions, or those on
@@ -100,6 +107,7 @@ public partial class ConnectionViewModel : ObservableObject
             OnPropertyChanged(nameof(IsShadowed));
             OnPropertyChanged(nameof(IsFaded));
             OnPropertyChanged(nameof(FadedToolTip));
+            OnPropertyChanged(nameof(LinkToolTip));
         }
     }
 
@@ -145,9 +153,9 @@ public partial class ConnectionViewModel : ObservableObject
     /// Where the number sits: a point on this link's own curve near the source (see <see cref="LinkLabelGeometry"/>).
     public LayoutPoint LinkPositionLabelPoint => LinkLabelGeometry.LabelPoint(Source.Anchor, Target.Anchor);
 
-    /// Where the ✕ of a link that cannot fire sits (GitHub issue 386): the middle of the link. The curve is
-    /// symmetrical about the midpoint of its ends, so it always passes through it.
-    public LayoutPoint CannotFireMarkPoint =>
+    /// Where the marks of a link sit: the ✕ of one that cannot fire (GitHub issue 386) and the − of a removed one
+    /// (GitHub issue 414). The curve is symmetrical about the midpoint of its ends, so it always passes through it.
+    public LayoutPoint MidPoint =>
         new((Source.Anchor.X + Target.Anchor.X) / 2, (Source.Anchor.Y + Target.Anchor.Y) / 2);
 
     // The canvas attaches these while the link is in Connections and detaches when it leaves. The
@@ -168,16 +176,17 @@ public partial class ConnectionViewModel : ObservableObject
     {
         if (e.PropertyName != nameof(ConnectorViewModel.Anchor)) return;
         OnPropertyChanged(nameof(LinkPositionLabelPoint));
-        OnPropertyChanged(nameof(CannotFireMarkPoint));
+        OnPropertyChanged(nameof(MidPoint));
     }
 
     /// Screen-reader name of the link: its two ends, so a writer can tell the links of a node apart (issue 361).
-    public string AutomationName => Loc.Format("Automation_LinkName", Source.Owner?.NodeId ?? -1, Target.Owner?.NodeId ?? -1);
+    public string AutomationName => Loc.Format(IsRemoved ? "Automation_RemovedLinkName" : "Automation_LinkName", Source.Owner?.NodeId ?? -1, Target.Owner?.NodeId ?? -1);
 
     public string LinkPositionHelpText => Loc.Format("Automation_LinkPosition", _linkPosition, _linkCount);
 
-    /// Help text for the canvas line: the position, but only when the node has an order to speak of.
-    public string? LinkAutomationHelpText => _linkCount >= 2 ? LinkPositionHelpText : null;
+    /// Help text for the canvas line: the position, but only when the node has an order to speak of. A removed
+    /// link has no place in the order, so it says what it is instead.
+    public string? LinkAutomationHelpText => IsRemoved ? LinkToolTip : _linkCount >= 2 ? LinkPositionHelpText : null;
 
     /// Shown only once the writer has set a fact and this link has conditions.
     public bool ShowConditionVerdict => ConditionVerdictFormat.Applies(_assumedState, _conditions);

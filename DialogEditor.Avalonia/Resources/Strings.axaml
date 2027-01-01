@@ -654,6 +654,9 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="Automation_LinkPosition">Link {0} of {1}</sys:String>
     <!-- Translator note: screen-reader name of a link on the canvas. {0} = the number of the node the link leaves, {1} = the number of the node it points to. -->
     <sys:String x:Key="Automation_LinkName">Link from node {0} to node {1}</sys:String>
+    <!-- Translator note: the same, for a link that Compare Versions shows as removed. {0} and {1} as above. -->
+    <sys:String x:Key="Automation_RemovedLinkName">Removed link from node {0} to node {1}</sys:String>
+    <sys:String x:Key="ToolTip_LinkRemoved">This link was removed: it starts or ends at a line that is no longer in the conversation.</sys:String>
 
     <!-- ─── Script editor row buttons ─────────────────────────────────────── -->
     <sys:String x:Key="ToolTip_MoveScriptUp">Move this script up within its section</sys:String>
@@ -1118,6 +1121,7 @@ Saving records your edits to the open project — game files are not touched unt
     <sys:String x:Key="DiffHelp_Added">Green — a line that was added.</sys:String>
     <sys:String x:Key="DiffHelp_Changed">Orange — a line that was changed.</sys:String>
     <sys:String x:Key="DiffHelp_Removed">Red — a line that was removed.</sys:String>
+    <sys:String x:Key="DiffHelp_RemovedLink">Dotted, with a − in the middle — a link to or from a removed line. It is no longer there.</sys:String>
     <sys:String x:Key="DiffHelp_CompareHeader">Comparing two versions</sys:String>
     <sys:String x:Key="DiffHelp_CompareBody">Pick two versions of your dialogue at the top. The list shows every conversation that differs between them; click one to see it.</sys:String>
     <sys:String x:Key="DiffHelp_ViewsHeader">The two views</sys:String>

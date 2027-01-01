@@ -721,6 +721,116 @@ public class DiffViewModelTests : IDisposable
         Assert.True(nodes.Single(n => n.NodeId == 8).Location.X > nodes.Single(n => n.NodeId == 7).Location.X);
     }
 
+    // ── Links of removed nodes (GitHub issue 414) ─────────────────────────────
+
+    private static NodeEditSnapshot Linked(int id, params int[] to) =>
+        NodeT(id) with { Links = [.. to.Select(t => new LinkEditSnapshot(id, t, 1, "", false))] };
+
+    private static string Describe(ConnectionViewModel c) =>
+        $"{c.Source.Owner!.NodeId}→{c.Target.Owner!.NodeId}";
+
+    [Fact]
+    public void OldLinksOfRemovedNodes_AreDrawnAsRemoved()
+    {
+        // 7 and 3 are in both versions; 8 and 9 only in the old one.
+        var vm = OpenDiff(Patch([Linked(7, 8), Linked(8, 9), Linked(9, 3)], []), Patch([Linked(7)], []));
+
+        var links = vm.DiffCanvas!.Connections;
+        Assert.Equal(["7→8", "8→9", "9→3"], links.Select(Describe).Order());
+        Assert.All(links, l => Assert.True(l.IsRemoved));
+    }
+
+    [Fact]
+    public void RemovedLinks_LeaveTheLiveLinksOfTheSameNodeAsTheyWere()
+    {
+        var vm = OpenDiff(Patch([Linked(7, 8, 1, 3), Linked(8)], []), Patch([Linked(7, 1, 3)], []));
+
+        var links = vm.DiffCanvas!.Connections;
+        var live  = links.Where(l => !l.IsRemoved).ToList();
+        Assert.Equal(["7→1", "7→3"], live.Select(Describe));
+        Assert.Equal([(1, 2), (2, 2)], live.Select(l => (l.LinkPosition, l.LinkCount)));
+        // The live 7→1 always passes, so it hides 7→3 in the game. A removed link is not in that race.
+        Assert.Equal(1, live[1].ShadowedByNodeId);
+        var removed = Assert.Single(links, l => l.IsRemoved);
+        Assert.False(removed.IsFaded);
+        Assert.Equal(1, removed.LinkCount);
+    }
+
+    [Fact]
+    public void LinkOfANodeThatRevertedToTheBaseGame_IsDrawnOnceAndStaysLive()
+    {
+        // Node 2 is still in the conversation, so its links are too, although the diff calls it Removed.
+        var vm = OpenDiff(Patch([Linked(7), Linked(2, 7)], []), Patch([Linked(7, 2)], []));
+
+        Assert.Equal(DiffStatus.Removed, vm.DiffCanvas!.Nodes.Single(n => n.NodeId == 2).DiffStatus);
+        Assert.False(Assert.Single(vm.DiffCanvas.Connections).IsRemoved);
+    }
+
+    [Fact]
+    public void RemovedLinks_AreNeverPartOfTheConversationsData()
+    {
+        var vm = OpenDiff(Patch([Linked(7, 8, 3), Linked(8, 3)], []), Patch([Linked(7, 3)], []));
+
+        Assert.Equal(3, vm.DiffCanvas!.Connections.Count);
+        var saved = vm.DiffCanvas.BuildSnapshot().Nodes.SelectMany(n => n.Links);
+        Assert.Equal([(7, 3)], saved.Select(l => (l.FromNodeId, l.ToNodeId)));
+        Assert.False(vm.DiffCanvas.IsEditable);
+        Assert.False(vm.DiffCanvas.IsModified);
+    }
+
+    [Fact]
+    public void AppliedPreview_ShowsTheResult_SoItDrawsNoRemovedLinks()
+    {
+        var vm = OpenDiff(Patch([Linked(7, 8), Linked(8, 3)], []), Patch([Linked(7)], []));
+
+        foreach (var row in vm.Groups.Single().Nodes) row.IsSelected = true;
+        vm.CanvasMode = CanvasMode.AppliedPreview;
+
+        Assert.DoesNotContain(vm.DiffCanvas!.Nodes, n => n.NodeId == 8);
+        Assert.Empty(vm.DiffCanvas.Connections);
+    }
+
+    [Fact]
+    public void ScreenReaders_HearThatALinkIsRemoved()
+    {
+        var vm = OpenDiff(Patch([Linked(7, 8, 3), Linked(8)], []), Patch([Linked(7, 3)], []));
+
+        var links = vm.DiffCanvas!.Connections;
+        Assert.Equal("Automation_LinkName", links.Single(l => !l.IsRemoved).AutomationName);
+        var removed = links.Single(l => l.IsRemoved);
+        Assert.Equal("Automation_RemovedLinkName", removed.AutomationName);
+        Assert.Equal("ToolTip_LinkRemoved", removed.LinkToolTip);
+        Assert.Equal("ToolTip_LinkRemoved", removed.LinkAutomationHelpText);
+    }
+
+    // Links are painted in collection order, and links into one node share an arrowhead: a removed one
+    // painted last turned the live one's arrowhead red.
+    [Fact]
+    public void RemovedLinks_ArePaintedUnderTheLiveOnes_ButComeLastFromTheKeyboard()
+    {
+        var vm = OpenDiff(Patch([Linked(7, 8, 3), Linked(8, 3)], []), Patch([Linked(7, 3)], []));
+        var canvas = vm.DiffCanvas!;
+
+        Assert.Equal([true, true, false], canvas.Connections.Select(l => l.IsRemoved));
+
+        canvas.SelectNode(canvas.Nodes.Single(n => n.NodeId == 7));
+        Assert.True(canvas.TryFocusLink(forward: true));
+        Assert.Equal("7→3", Describe(canvas.FocusedLink!));
+        Assert.True(canvas.TryFocusLink(forward: true));
+        Assert.Equal("7→8", Describe(canvas.FocusedLink!));
+    }
+
+    [Fact]
+    public void SelectingARemovedNode_HighlightsItsRemovedLinks()
+    {
+        var vm = OpenDiff(Patch([Linked(7, 8), Linked(8, 9), Linked(9, 3)], []), Patch([Linked(7)], []));
+
+        vm.DiffCanvas!.SelectNode(vm.DiffCanvas.Nodes.Single(n => n.NodeId == 9));
+
+        Assert.Equal(["8→9", "9→3"],
+            vm.DiffCanvas.Connections.Where(l => l.IsHighlighted).Select(Describe).Order());
+    }
+
     // ── Test D — selecting a removed (ghost) node shows the removed placeholder ─
 
     [Fact]

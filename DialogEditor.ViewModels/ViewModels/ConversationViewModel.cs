@@ -104,7 +104,7 @@ public partial class ConversationViewModel : ObservableObject
     public void RefreshAllShadowing()
     {
         // One pass: GroupBy keeps Connections order within each source's group.
-        foreach (var group in Connections.Where(c => c.Source.Owner is not null)
+        foreach (var group in LiveConnections.Where(c => c.Source.Owner is not null)
                                          .GroupBy(c => c.Source.Owner!).ToList())
             ApplyShadowing(group.Key, group.ToList());
     }
@@ -112,7 +112,7 @@ public partial class ConversationViewModel : ObservableObject
     /// Recomputes which of the source node's links an earlier link hides. Link order is
     /// the order in <see cref="Connections"/>, which is what BuildSnapshot saves.
     public void RefreshShadowing(NodeViewModel source)
-        => ApplyShadowing(source, Connections.Where(c => c.Source.Owner == source).ToList());
+        => ApplyShadowing(source, LiveConnections.Where(c => c.Source.Owner == source).ToList());
 
     private void ApplyShadowing(NodeViewModel source, IReadOnlyList<ConnectionViewModel> links)
     {
@@ -133,13 +133,13 @@ public partial class ConversationViewModel : ObservableObject
     // Same triggers as shadowing: the numbers are the links' order in Connections.
     public void RefreshAllLinkPositions()
     {
-        foreach (var group in Connections.Where(c => c.Source.Owner is not null)
+        foreach (var group in LiveConnections.Where(c => c.Source.Owner is not null)
                                          .GroupBy(c => c.Source.Owner!).ToList())
             ApplyLinkPositions(group.ToList());
     }
 
     private void RefreshLinkPositions(NodeViewModel source)
-        => ApplyLinkPositions(Connections.Where(c => c.Source.Owner == source).ToList());
+        => ApplyLinkPositions(LiveConnections.Where(c => c.Source.Owner == source).ToList());
 
     private static void ApplyLinkPositions(IReadOnlyList<ConnectionViewModel> links)
     {
@@ -240,6 +240,11 @@ public partial class ConversationViewModel : ObservableObject
 
     public ObservableCollection<NodeViewModel>       Nodes       { get; } = [];
     public ObservableCollection<ConnectionViewModel> Connections { get; } = [];
+
+    /// The links the conversation really has. Compare Versions also puts removed ones in
+    /// <see cref="Connections"/> so they are drawn and can be walked with the keyboard (GitHub issue 414);
+    /// anything about link order or saved data must read this instead.
+    private IEnumerable<ConnectionViewModel> LiveConnections => Connections.Where(c => !c.IsRemoved);
     public ObservableCollection<AnnotationViewModel> Annotations { get; } = [];
 
     private void OnNodeTextChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -407,12 +412,12 @@ public partial class ConversationViewModel : ObservableObject
 
     /// <summary>
     /// Steps focus through the selected node's outgoing links in the game's order, wrapping at
-    /// the ends. Returns false (and changes nothing) with no selection or no links.
+    /// the ends. Removed links (Compare Versions) come after the live ones. Returns false (and changes nothing) with no selection or no links.
     /// </summary>
     public bool TryFocusLink(bool forward)
     {
         if (SelectedNode is null) return false;
-        var links = Connections.Where(c => c.Source == SelectedNode.Output).ToList();
+        var links = Connections.Where(c => c.Source == SelectedNode.Output).OrderBy(c => c.IsRemoved).ToList();
         if (links.Count == 0) return false;
 
         var index = FocusedLink is null ? -1 : links.IndexOf(FocusedLink);
@@ -1113,7 +1118,7 @@ public partial class ConversationViewModel : ObservableObject
     public ConversationEditSnapshot BuildSnapshot() =>
         new(Nodes.Select(n =>
         {
-            var links = Connections
+            var links = LiveConnections
                 .Where(c => c.Source.Owner == n)
                 .Select(c => new LinkEditSnapshot(
                     n.NodeId,
